@@ -116,6 +116,48 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
+    .stores-bar {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--blue);
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .stores-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-store-ext {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--navy-2);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .btn-store-ext:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+
     .tabs { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; }
 
     .tab-btn {
@@ -190,15 +232,24 @@
 
     .prod-photo {
       width: 100%;
-      height: 124px;
+      height: 156px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
       border: 1px solid #e2e8f0;
       position: relative;
+      overflow: hidden;
+    }
+
+    .prod-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+      display: block;
     }
 
     .prod-sku {
@@ -208,6 +259,9 @@
       font-size: 10px;
       font-weight: 700;
       color: #64748b;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2px 6px;
+      border-radius: 5px;
     }
 
     .prod-top {
@@ -357,6 +411,8 @@
       cursor: pointer;
       font-weight: 700;
       font-size: 12px;
+      text-decoration: none;
+      display: inline-block;
     }
 
     .btn-wpp-step {
@@ -523,6 +579,19 @@
       </div>
     </div>
 
+    <!-- LINKS DIRETOS PARA CATÁLOGOS OFICIAIS NO PARAGUAI -->
+    <div class="stores-bar">
+      <div>
+        <div style="font-size:13px; font-weight:800; color:var(--navy);">Consulte qualquer produto direto nas lojas do Paraguai:</div>
+        <div class="small-note">Escolha o item no site oficial da loja, veja o preço em US$ e peça pela aba <strong>2. Fazer Pedido / Cofre</strong>.</div>
+      </div>
+      <div class="stores-links">
+        <a class="btn-store-ext" href="https://megaeletronicos.com/" target="_blank" rel="noopener noreferrer">Mega Eletrônicos PY ↗</a>
+        <a class="btn-store-ext" href="https://atacadoconnect.com/" target="_blank" rel="noopener noreferrer">Atacado Connect PY ↗</a>
+        <a class="btn-store-ext" href="https://cellshop.com/" target="_blank" rel="noopener noreferrer">Cellshop PY ↗</a>
+      </div>
+    </div>
+
     <div class="tabs">
       <button type="button" class="tab-btn active" onclick="openTab('vitrine', this)">1. Vitrine em Destaque</button>
       <button type="button" class="tab-btn" onclick="openTab('comprador', this)">2. Fazer Pedido / Cofre</button>
@@ -556,13 +625,16 @@
         <h2 style="margin:0 0 14px; font-size:19px;">Receber em Sua Casa — Cofre Tio Patinhas</h2>
 
         <div class="field">
-          <label>Loja no Paraguai</label>
-          <select id="store" onchange="toggleCustomStore()">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <label>Loja no Paraguai</label>
+            <a id="storeSiteQuickLink" class="btn-mini" href="https://atacadoconnect.com/" target="_blank" rel="noopener noreferrer">Abrir site da loja ↗</a>
+          </div>
+          <select id="store" onchange="onStoreChange()">
             <option>Atacado Connect</option>
+            <option>Mega Eletrônicos</option>
             <option>Cellshop</option>
             <option>Nissei</option>
             <option>Shopping China</option>
-            <option>Mega Eletrônicos</option>
             <option>Outra Loja</option>
           </select>
         </div>
@@ -672,10 +744,10 @@
           <label>Loja *</label>
           <select id="cmpStore">
             <option>Atacado Connect</option>
+            <option>Mega Eletrônicos</option>
             <option>Cellshop</option>
             <option>Nissei</option>
             <option>Shopping China</option>
-            <option>Mega Eletrônicos</option>
           </select>
         </div>
         <div class="field" style="margin:0;">
@@ -854,48 +926,46 @@
   </div>
 
   <script>
-    const ARTWORK = {
-      phone: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="18" y="8" width="28" height="48" rx="6" fill="#0b1d3a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="32" cy="49" r="2.2" fill="#f59e0b"/><rect x="22" y="13" width="20" height="31" rx="2" fill="#38bdf8" fill-opacity="0.28"/></svg>`,
-      laptop: `<svg width="76" height="68" viewBox="0 0 76 64" fill="none"><rect x="14" y="12" width="48" height="32" rx="4" fill="#0b1d3a" stroke="#2563eb" stroke-width="2.5"/><rect x="18" y="16" width="40" height="24" rx="2" fill="#93c5fd" fill-opacity="0.35"/><path d="M8 48H68L63 53H13L8 48Z" fill="#f59e0b"/></svg>`,
-      game: `<svg width="76" height="68" viewBox="0 0 76 64" fill="none"><rect x="12" y="20" width="52" height="26" rx="13" fill="#0b1d3a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="25" cy="33" r="3" fill="#38bdf8"/><circle cx="51" cy="30" r="2.5" fill="#22c55e"/><circle cx="55" cy="35" r="2.5" fill="#f59e0b"/></svg>`,
-      perfume: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="20" y="22" width="24" height="30" rx="6" fill="#132e5c" stroke="#f59e0b" stroke-width="2.5"/><rect x="27" y="12" width="10" height="7" rx="2" fill="#f59e0b"/><circle cx="32" cy="37" r="6" fill="#fef3c7" fill-opacity="0.7"/></svg>`,
-      home: `<svg width="72" height="68" viewBox="0 0 72 64" fill="none"><path d="M14 30L36 13L58 30V51H14V30Z" fill="#0b1d3a" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/><rect x="30" y="36" width="12" height="15" rx="2" fill="#38bdf8"/></svg>`
+    const STORE_URLS = {
+      "Atacado Connect": "https://atacadoconnect.com/",
+      "Mega Eletrônicos": "https://megaeletronicos.com/",
+      "Cellshop": "https://cellshop.com/"
     };
 
     const CATALOG = [
-      { sku: "1464603", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Glacial", priceUsd: 1630.00 },
-      { sku: "1464627", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Prata", priceUsd: 1620.00 },
-      { sku: "1464498", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Preto", priceUsd: 1620.00 },
-      { sku: "1430868", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9\" - Preto", priceUsd: 1405.00 },
-      { sku: "1430844", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9\" - Bordô", priceUsd: 1450.00 },
-      { sku: "1463248", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone Duo 256GB 12GB RAM Tela 7.6\" - Céu Noturno", priceUsd: 2300.00 },
-      { sku: "1464450", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Samsung Galaxy Z Fold8 5G 256GB 12GB 8.0\" - Graphite", priceUsd: 1495.00 },
-      { sku: "1464344", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Samsung Galaxy A57 5G Dual SIM 256GB 8GB 6.7\" - Azul", priceUsd: 445.00 },
-      { sku: "1461800", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Xiaomi Poco X8 Pro Max 5G 256GB 12GB RAM 6.83\" - Azul", priceUsd: 468.00 },
-      { sku: "1463217", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Xiaomi Redmi Note 17 Pro 5G 256GB 8GB 6.83\" - Preto", priceUsd: 316.00 },
-      { sku: "1462630", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Samsung Galaxy A08 Dual SIM 128GB 4GB 6.7\" - Azul", priceUsd: 163.00 },
-      { sku: "1463231", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Motorola Moto G06 256GB 4GB RAM Tela 6.9\" - Verde", priceUsd: 135.00 },
+      { sku: "1464603", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Glacial", priceUsd: 1630.00 },
+      { sku: "1464627", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Prata", priceUsd: 1620.00 },
+      { sku: "1464498", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Preto", priceUsd: 1620.00 },
+      { sku: "1430868", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9\" - Preto", priceUsd: 1405.00 },
+      { sku: "1430844", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9\" - Bordô", priceUsd: 1450.00 },
+      { sku: "1463248", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone Duo 256GB 12GB RAM Tela 7.6\" - Céu Noturno", priceUsd: 2300.00 },
+      { sku: "1464450", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy Z Fold8 5G 256GB 12GB 8.0\" - Graphite", priceUsd: 1495.00 },
+      { sku: "1464344", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy A57 5G Dual SIM 256GB 8GB 6.7\" - Azul", priceUsd: 445.00 },
+      { sku: "1461800", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Xiaomi Poco X8 Pro Max 5G 256GB 12GB RAM 6.83\" - Azul", priceUsd: 468.00 },
+      { sku: "1463217", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Xiaomi Redmi Note 17 Pro 5G 256GB 8GB 6.83\" - Preto", priceUsd: 316.00 },
+      { sku: "1462630", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy A08 Dual SIM 128GB 4GB 6.7\" - Azul", priceUsd: 163.00 },
+      { sku: "1463231", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Motorola Moto G06 256GB 4GB RAM Tela 6.9\" - Verde", priceUsd: 135.00 },
 
-      { sku: "1301458", category: "Games & VR", icon: "game", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 4K Edição Digital 825GB", priceUsd: 920.00 },
-      { sku: "1299328", category: "Games & VR", icon: "game", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 1TB + Bundle Fortnite", priceUsd: 935.00 },
-      { sku: "1404241", category: "Games & VR", icon: "game", store: "Atacado Connect", name: "Console Sony PlayStation 5 Pro 4K Edição Digital 2TB", priceUsd: 1210.00 },
-      { sku: "1464597", category: "Games & VR", icon: "game", store: "Atacado Connect", name: "Óculos Realidade Virtual Meta Quest 3S 128GB", priceUsd: 340.00 },
-      { sku: "1451788", category: "Games & VR", icon: "game", store: "Atacado Connect", name: "Óculos Realidade Virtual Meta Quest 3S 256GB", priceUsd: 455.00 },
+      { sku: "1301458", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 4K Edição Digital 825GB", priceUsd: 920.00 },
+      { sku: "1299328", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 1TB + Bundle Fortnite", priceUsd: 935.00 },
+      { sku: "1404241", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Pro 4K Edição Digital 2TB", priceUsd: 1210.00 },
+      { sku: "1464597", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Óculos Realidade Virtual Meta Quest 3S 128GB", priceUsd: 340.00 },
+      { sku: "1451788", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Óculos Realidade Virtual Meta Quest 3S 256GB", priceUsd: 455.00 },
 
-      { sku: "1393941", category: "Informática & Energia", icon: "laptop", store: "Atacado Connect", name: "Notebook Gamer Asus TUF A16 Ryzen 9 RTX 5070 16GB/512GB", priceUsd: 2510.00 },
-      { sku: "1359114", category: "Informática & Energia", icon: "laptop", store: "Atacado Connect", name: "Apple iMac M4 16GB 512GB SSD Tela 24\" 4.5K - Verde", priceUsd: 1835.00 },
-      { sku: "1246100", category: "Informática & Energia", icon: "laptop", store: "Atacado Connect", name: "Apple Pencil Pro para iPad - Branco", priceUsd: 104.00 },
-      { sku: "1350562", category: "Informática & Energia", icon: "home", store: "Atacado Connect", name: "Estação de Energia Portátil Oukitel P5000 Pro 3600W", priceUsd: 2344.00 },
+      { sku: "1393941", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Notebook Gamer Asus TUF A16 Ryzen 9 RTX 5070 16GB/512GB", priceUsd: 2510.00 },
+      { sku: "1359114", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Apple iMac M4 16GB 512GB SSD Tela 24\" 4.5K - Verde", priceUsd: 1835.00 },
+      { sku: "1246100", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Apple Pencil Pro para iPad - Branco", priceUsd: 104.00 },
+      { sku: "1350562", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Estação de Energia Portátil Oukitel P5000 Pro 3600W", priceUsd: 2344.00 },
 
-      { sku: "1429053", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume Lattafa Queen of Roses EDP Feminino 100ml", priceUsd: 30.00 },
-      { sku: "1464306", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume FAAN Qasida Bakhur EDP Unissex 100ml", priceUsd: 28.00 },
-      { sku: "1464313", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume FAAN Qasida Queen EDP Feminino 100ml", priceUsd: 28.00 },
-      { sku: "1464283", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume FAAN Demure Nexus EDP Masculino 100ml", priceUsd: 20.00 },
-      { sku: "1464320", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume FAAN Mashair 24K Gold EDP Unissex 100ml", priceUsd: 20.00 },
-      { sku: "1464184", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume Hamidi Shirin Yum Pistachio EDP Unissex 100ml", priceUsd: 21.00 },
-      { sku: "1464207", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume Hamidi Shirin Vanilla Addict EDP Feminino 100ml", priceUsd: 21.00 },
-      { sku: "1464221", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume Hamidi Envy Rose Gold EDP Unissex 100ml", priceUsd: 21.00 },
-      { sku: "1464177", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume Hamidi Ishq Absolute EDP Unissex 100ml", priceUsd: 21.00 }
+      { sku: "1429053", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume Lattafa Queen of Roses EDP Feminino 100ml", priceUsd: 30.00 },
+      { sku: "1464306", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume FAAN Qasida Bakhur EDP Unissex 100ml", priceUsd: 28.00 },
+      { sku: "1464313", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume FAAN Qasida Queen EDP Feminino 100ml", priceUsd: 28.00 },
+      { sku: "1464283", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume FAAN Demure Nexus EDP Masculino 100ml", priceUsd: 20.00 },
+      { sku: "1464320", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume FAAN Mashair 24K Gold EDP Unissex 100ml", priceUsd: 20.00 },
+      { sku: "1464184", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume Hamidi Shirin Yum Pistachio EDP Unissex 100ml", priceUsd: 21.00 },
+      { sku: "1464207", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume Hamidi Shirin Vanilla Addict EDP Feminino 100ml", priceUsd: 21.00 },
+      { sku: "1464221", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume Hamidi Envy Rose Gold EDP Unissex 100ml", priceUsd: 21.00 },
+      { sku: "1464177", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume Hamidi Ishq Absolute EDP Unissex 100ml", priceUsd: 21.00 }
     ];
 
     const categories = ["Todos", ...Array.from(new Set(CATALOG.map(p => p.category)))];
@@ -960,17 +1030,21 @@
 
       grid.innerHTML = filtered.map(item => {
         const brlWithService = item.priceUsd * 1.25 * rate;
-        const art = ARTWORK[item.icon] || ARTWORK.phone;
+        const storeUrl = STORE_URLS[item.store] || "https://atacadoconnect.com/";
+        const imgHtml = item.imgUrl
+          ? `<img src="${item.imgUrl}" alt="${item.name.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span style="display:none; font-size:11.5px; font-weight:700; color:#64748b; padding:10px; text-align:center;">Foto em breve — Cód. ${item.sku || ""}</span>`
+          : `<span style="font-size:11.5px; font-weight:700; color:#64748b; padding:10px; text-align:center;">Ver no catálogo oficial<br>Cód. ${item.sku || ""}</span>`;
+
         return `
           <div class="prod-card">
             <div>
               <div class="prod-photo">
-                ${art}
+                ${imgHtml}
                 ${item.sku ? `<span class="prod-sku">Cód. ${item.sku}</span>` : ""}
               </div>
               <div class="prod-top">
                 <span>${item.category}</span>
-                <span class="prod-store">${item.store}</span>
+                <a class="prod-store" href="${storeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${item.store} ↗</a>
               </div>
               <h3 class="prod-title">${item.name}</h3>
               <div class="price-usd-small">Loja: ${fmtUsd(item.priceUsd)} (+25% serviço)</div>
@@ -990,10 +1064,10 @@
       const hasOpt = Array.from(storeSelect.options).some(o => o.value === store);
       if (hasOpt) {
         storeSelect.value = store;
-        toggleCustomStore();
+        onStoreChange();
       } else {
         storeSelect.value = "Outra Loja";
-        toggleCustomStore();
+        onStoreChange();
         document.getElementById("customStore").value = store;
       }
       document.getElementById("productName").value = productName;
@@ -1005,9 +1079,16 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function toggleCustomStore() {
+    function onStoreChange() {
       const val = document.getElementById("store").value;
       document.getElementById("customStoreBox").classList.toggle("hidden", val !== "Outra Loja");
+      const quickLink = document.getElementById("storeSiteQuickLink");
+      if (STORE_URLS[val]) {
+        quickLink.href = STORE_URLS[val];
+        quickLink.classList.remove("hidden");
+      } else {
+        quickLink.classList.add("hidden");
+      }
     }
 
     async function lookupCep() {
@@ -1467,24 +1548,4 @@
         msg.textContent = target.status === "BLOQUEADO"
           ? "Código incorreto. Limite de 5 tentativas atingido — pedido bloqueado."
           : `Código incorreto (${target.attempts}/5 tentativas).`;
-        return;
-      }
-
-      target.status = "ENTREGUE_LIBERADO";
-      renderOrderReceipt(target);
-      document.getElementById("revOrderId").value = target.id;
-      if (target.buyerPhone) document.getElementById("revBuyerPhone").value = target.buyerPhone;
-      updateReviewInviteLink();
-      msg.classList.add("ok");
-      msg.textContent = `Operação encerrada! Código validado após conferência do cliente — Cofre Tio Patinhas liberou ${fmtBrl(target.lockedNetBrl)} ao freteiro (1% da plataforma: ${fmtBrl(target.lockedPlatBrl)}). Vá na aba 7. Pós-Venda e Avaliação para pedir o feedback.`;
-      document.getElementById("lookupCode").value = "";
-    }
-
-    renderCategoryPills();
-    refreshAll();
-    buildTrackingLinks();
-    updateReviewInviteLink();
-    renderReviews();
-  </script>
-</body>
-</html>
+        return
