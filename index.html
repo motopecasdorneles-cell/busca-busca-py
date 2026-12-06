@@ -81,6 +81,15 @@
       border-radius: 999px;
     }
 
+    .badge-warn {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
     .brand-sub { margin: 5px 0 0; color: #cbd5e1; font-size: 13.5px; }
 
     .btn-wpp {
@@ -157,14 +166,14 @@
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
       gap: 16px;
     }
 
     .prod-card {
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
       background: #fff;
       display: flex;
       flex-direction: column;
@@ -177,6 +186,28 @@
     .prod-card:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .prod-photo {
+      width: 100%;
+      height: 124px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      border: 1px solid #e2e8f0;
+      position: relative;
+    }
+
+    .prod-sku {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
     }
 
     .prod-top {
@@ -199,17 +230,13 @@
 
     .prod-title {
       margin: 6px 0 4px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text);
       line-height: 1.3;
     }
 
-    .price-usd-small {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .price-usd-small { font-size: 13px; color: var(--muted); font-weight: 600; }
 
     .price-brl-big {
       font-size: 22px;
@@ -219,6 +246,8 @@
       letter-spacing: -0.3px;
     }
 
+    .safe-mini { font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
     .btn-home-cta {
       width: 100%;
       background: linear-gradient(180deg, #22c55e 0%, var(--green-dark) 100%);
@@ -227,9 +256,10 @@
       border-radius: 10px;
       padding: 11px 12px;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
+      line-height: 1.25;
     }
 
     .btn-home-cta:hover { filter: brightness(1.05); }
@@ -352,6 +382,7 @@
       font-weight: 700;
       font-size: 13px;
       margin-top: 8px;
+      margin-right: 6px;
     }
 
     .btn-link-pay {
@@ -396,6 +427,14 @@
       border-radius: 10px;
       background: #eff6ff;
       border: 1.5px solid #93c5fd;
+    }
+
+    .email-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
     }
 
     .track-box {
@@ -485,7 +524,7 @@
     </div>
 
     <div class="tabs">
-      <button type="button" class="tab-btn active" onclick="openTab('vitrine', this)">1. Vitrine Inicial (40 Produtos)</button>
+      <button type="button" class="tab-btn active" onclick="openTab('vitrine', this)">1. Vitrine em Destaque</button>
       <button type="button" class="tab-btn" onclick="openTab('comprador', this)">2. Fazer Pedido / Cofre</button>
       <button type="button" class="tab-btn" onclick="openTab('comparador', this)">3. Comparador de Preços</button>
       <button type="button" class="tab-btn" onclick="openTab('rastreio', this)">4. Rastreio WhatsApp</button>
@@ -494,17 +533,17 @@
       <button type="button" class="tab-btn" onclick="openTab('posvenda', this)">7. Pós-Venda e Avaliação</button>
     </div>
 
-    <!-- ABA 1: VITRINE INICIAL COM 40 PRODUTOS -->
+    <!-- ABA 1: VITRINE INICIAL -->
     <div id="tab-vitrine" class="card">
-      <span class="section-tag">Vitrine Inicial — Top 40 Mais Buscados</span>
-      <h2 style="margin:0 0 6px; font-size:21px;">Produtos em Destaque do Paraguai</h2>
+      <span class="section-tag">Destaques do Paraguai</span>
+      <h2 style="margin:0 0 6px; font-size:21px;">Escolha Seu Produto e Receba em Casa</h2>
       <p class="small-note" style="margin:0 0 14px;">
-        O valor em <strong>US$</strong> mostra a referência da loja e o valor em <strong>R$</strong> em destaque já inclui +25% de serviço na taxa pré-definida. Clique em <strong>"Quer receber em sua casa? Clique aqui"</strong> para ir direto ao pedido.
+        Preços atualizados em <strong>US$</strong> e valor final em <strong>R$</strong> em destaque (já com +25% de serviço) pela custódia do <strong>Cofre Tio Patinhas</strong>.
       </p>
 
       <div class="showcase-controls">
         <div class="cat-pills" id="catPills"></div>
-        <input type="text" id="prodSearch" placeholder="Buscar entre os 40 produtos..." style="min-width:240px;" oninput="renderShowcase()" />
+        <input type="text" id="prodSearch" placeholder="Buscar produto, marca ou código..." style="min-width:240px;" oninput="renderShowcase()" />
       </div>
 
       <div id="productsGrid" class="products-grid"></div>
@@ -519,10 +558,10 @@
         <div class="field">
           <label>Loja no Paraguai</label>
           <select id="store" onchange="toggleCustomStore()">
+            <option>Atacado Connect</option>
             <option>Cellshop</option>
             <option>Nissei</option>
             <option>Shopping China</option>
-            <option>Atacado Games</option>
             <option>Mega Eletrônicos</option>
             <option>Outra Loja</option>
           </select>
@@ -535,12 +574,12 @@
 
         <div class="field">
           <label>Produto / modelo *</label>
-          <input type="text" id="productName" required placeholder="Ex.: iPhone 16 Pro 256GB" />
+          <input type="text" id="productName" required placeholder="Ex.: Apple iPhone 18 Pro Max 512GB" />
         </div>
 
         <div class="field">
           <label>Valor do produto em Dólar (US$) *</label>
-          <input type="number" id="priceUsd" step="0.01" min="0.01" required placeholder="Ex.: 900.00" oninput="updateSimulation()" />
+          <input type="number" id="priceUsd" step="0.01" min="0.01" required placeholder="Ex.: 1620.00" oninput="updateSimulation()" />
         </div>
 
         <div class="field">
@@ -564,7 +603,7 @@
           </div>
         </div>
 
-        <h3 style="margin:12px 0 8px; font-size:15px; color:var(--navy-2);">Endereço de Entrega (CEP Automático)</h3>
+        <h3 style="margin:12px 0 8px; font-size:15px; color:var(--navy-2);">Dados do Comprador e Endereço de Entrega</h3>
         <div class="row-2">
           <div class="field">
             <label>Quem vai receber *</label>
@@ -574,6 +613,11 @@
             <label>Telefone / WhatsApp *</label>
             <input type="text" id="recipientPhone" required placeholder="Ex.: 45999999999" />
           </div>
+        </div>
+
+        <div class="field">
+          <label>E-mail do comprador (para receber confirmação e código autenticador) *</label>
+          <input type="email" id="recipientEmail" required placeholder="cliente@email.com" />
         </div>
 
         <div class="row-3">
@@ -596,7 +640,7 @@
           <div class="field"><label>Complemento / Ref.</label><input type="text" id="complement" /></div>
         </div>
 
-        <button type="submit" class="btn-primary">Gerar Pagamento e Travar Valor no Cofre</button>
+        <button type="submit" class="btn-primary">Informar Pagamento e Travar Valor no Cofre</button>
       </form>
 
       <div>
@@ -608,7 +652,7 @@
           <p id="simCardFee" style="margin:6px 0; font-size:14px;">Taxa cartão parcelado (+5%): R$ 0,00</p>
           <div id="simTotal" class="total-highlight">Total no Cofre: US$ 0.00 → R$ 0,00</div>
           <p id="simSplit" style="margin:6px 0; font-size:13px; color:var(--muted); font-weight:600;">Repasse freteiro (99%): R$ 0,00 | Plataforma (1%): R$ 0,00</p>
-          <p class="small-note" style="margin:8px 0 0;">Após gerar o pagamento, o valor em R$ fica congelado e não sofre alteração com variação do dólar.</p>
+          <p class="small-note" style="margin:8px 0 0;">O código autenticador só é liberado ao cliente após o financeiro confirmar o pagamento.</p>
         </div>
 
         <div id="orderReceipt" class="card hidden" style="margin-top:18px; border:2px solid var(--navy);"></div>
@@ -627,20 +671,20 @@
         <div class="field" style="margin:0;">
           <label>Loja *</label>
           <select id="cmpStore">
+            <option>Atacado Connect</option>
             <option>Cellshop</option>
             <option>Nissei</option>
             <option>Shopping China</option>
-            <option>Atacado Games</option>
             <option>Mega Eletrônicos</option>
           </select>
         </div>
         <div class="field" style="margin:0;">
           <label>Produto *</label>
-          <input type="text" id="cmpProduct" required placeholder="Ex.: iPhone 16 Pro 256GB" />
+          <input type="text" id="cmpProduct" required placeholder="Ex.: Apple iPhone 18 Pro Max 512GB" />
         </div>
         <div class="field" style="margin:0;">
           <label>Preço (US$) *</label>
-          <input type="number" id="cmpPrice" step="0.01" min="0.01" required placeholder="890.00" />
+          <input type="number" id="cmpPrice" step="0.01" min="0.01" required placeholder="1620.00" />
         </div>
         <button type="submit" class="btn-primary" style="width:auto; padding:10px 16px;">+ Comparar</button>
       </form>
@@ -725,12 +769,12 @@
       <span class="section-tag">Liberação Segura</span>
       <h2 style="margin:0 0 8px; font-size:20px;">Baixa de Entrega — Cofre Tio Patinhas</h2>
       <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
-        Informe o número do pedido e o código de 4 dígitos dado pelo comprador na entrega em mãos.
+        Informe o número do pedido e o código autenticador de 4 dígitos dado pelo comprador após conferir o produto.
       </p>
       <form onsubmit="confirmDelivery(event)">
         <div class="field"><label>Número do pedido *</label><input type="text" id="lookupId" required placeholder="Ex.: BBPY-123456" /></div>
-        <div class="field"><label>Código de 4 dígitos do comprador *</label><input type="text" id="lookupCode" maxlength="4" required placeholder="0000" style="font-size:20px; letter-spacing:5px; font-weight:700;" /></div>
-        <button type="submit" class="btn-green">Validar Código e Liberar Pagamento (99%)</button>
+        <div class="field"><label>Código autenticador de 4 dígitos do comprador *</label><input type="text" id="lookupCode" maxlength="4" required placeholder="0000" style="font-size:20px; letter-spacing:5px; font-weight:700;" /></div>
+        <button type="submit" class="btn-green">Validar Código e Encerrar Operação (99%)</button>
       </form>
       <div id="baixaMsg" class="msg hidden"></div>
     </div>
@@ -810,48 +854,637 @@
   </div>
 
   <script>
-    // Top 40 produtos mais buscados do Paraguai (edite ou substitua quando receber os arquivos das lojas)
-    const CATALOG_40 = [
-      { category: "Celulares", store: "Cellshop", name: "iPhone 16 Pro Max 256GB", priceUsd: 1149.00 },
-      { category: "Celulares", store: "Cellshop", name: "iPhone 16 Pro 128GB", priceUsd: 949.00 },
-      { category: "Celulares", store: "Nissei", name: "iPhone 16 128GB", priceUsd: 779.00 },
-      { category: "Celulares", store: "Nissei", name: "iPhone 15 128GB", priceUsd: 659.00 },
-      { category: "Celulares", store: "Cellshop", name: "Samsung Galaxy S25 Ultra 256GB", priceUsd: 1099.00 },
-      { category: "Celulares", store: "Nissei", name: "Samsung Galaxy S24 FE 128GB", priceUsd: 469.00 },
-      { category: "Celulares", store: "Mega Eletrônicos", name: "Xiaomi Redmi Note 14 Pro 256GB", priceUsd: 259.00 },
-      { category: "Celulares", store: "Mega Eletrônicos", name: "Poco X6 Pro 5G 256GB", priceUsd: 299.00 },
+    const ARTWORK = {
+      phone: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="18" y="8" width="28" height="48" rx="6" fill="#0b1d3a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="32" cy="49" r="2.2" fill="#f59e0b"/><rect x="22" y="13" width="20" height="31" rx="2" fill="#38bdf8" fill-opacity="0.28"/></svg>`,
+      laptop: `<svg width="76" height="68" viewBox="0 0 76 64" fill="none"><rect x="14" y="12" width="48" height="32" rx="4" fill="#0b1d3a" stroke="#2563eb" stroke-width="2.5"/><rect x="18" y="16" width="40" height="24" rx="2" fill="#93c5fd" fill-opacity="0.35"/><path d="M8 48H68L63 53H13L8 48Z" fill="#f59e0b"/></svg>`,
+      game: `<svg width="76" height="68" viewBox="0 0 76 64" fill="none"><rect x="12" y="20" width="52" height="26" rx="13" fill="#0b1d3a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="25" cy="33" r="3" fill="#38bdf8"/><circle cx="51" cy="30" r="2.5" fill="#22c55e"/><circle cx="55" cy="35" r="2.5" fill="#f59e0b"/></svg>`,
+      perfume: `<svg width="68" height="68" viewBox="0 0 64 64" fill="none"><rect x="20" y="22" width="24" height="30" rx="6" fill="#132e5c" stroke="#f59e0b" stroke-width="2.5"/><rect x="27" y="12" width="10" height="7" rx="2" fill="#f59e0b"/><circle cx="32" cy="37" r="6" fill="#fef3c7" fill-opacity="0.7"/></svg>`,
+      home: `<svg width="72" height="68" viewBox="0 0 72 64" fill="none"><path d="M14 30L36 13L58 30V51H14V30Z" fill="#0b1d3a" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/><rect x="30" y="36" width="12" height="15" rx="2" fill="#38bdf8"/></svg>`
+    };
 
-      { category: "Notebooks & Tablets", store: "Nissei", name: "MacBook Air M3 13\" 8GB/256GB", priceUsd: 929.00 },
-      { category: "Notebooks & Tablets", store: "Cellshop", name: "MacBook Pro M3 14\" 16GB/512GB", priceUsd: 1599.00 },
-      { category: "Notebooks & Tablets", store: "Nissei", name: "iPad 10ª Geração 64GB Wi-Fi", priceUsd: 339.00 },
-      { category: "Notebooks & Tablets", store: "Cellshop", name: "iPad Air M2 11\" 128GB", priceUsd: 569.00 },
-      { category: "Notebooks & Tablets", store: "Atacado Games", name: "Notebook Gamer Nitro V15 RTX 3050", priceUsd: 699.00 },
-      { category: "Notebooks & Tablets", store: "Nissei", name: "Galaxy Tab S9 FE 128GB", priceUsd: 389.00 },
+    const CATALOG = [
+      { sku: "1464603", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Glacial", priceUsd: 1630.00 },
+      { sku: "1464627", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Prata", priceUsd: 1620.00 },
+      { sku: "1464498", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Preto", priceUsd: 1620.00 },
+      { sku: "1430868", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9\" - Preto", priceUsd: 1405.00 },
+      { sku: "1430844", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9\" - Bordô", priceUsd: 1450.00 },
+      { sku: "1463248", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Apple iPhone Duo 256GB 12GB RAM Tela 7.6\" - Céu Noturno", priceUsd: 2300.00 },
+      { sku: "1464450", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Samsung Galaxy Z Fold8 5G 256GB 12GB 8.0\" - Graphite", priceUsd: 1495.00 },
+      { sku: "1464344", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Samsung Galaxy A57 5G Dual SIM 256GB 8GB 6.7\" - Azul", priceUsd: 445.00 },
+      { sku: "1461800", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Xiaomi Poco X8 Pro Max 5G 256GB 12GB RAM 6.83\" - Azul", priceUsd: 468.00 },
+      { sku: "1463217", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Xiaomi Redmi Note 17 Pro 5G 256GB 8GB 6.83\" - Preto", priceUsd: 316.00 },
+      { sku: "1462630", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Samsung Galaxy A08 Dual SIM 128GB 4GB 6.7\" - Azul", priceUsd: 163.00 },
+      { sku: "1463231", category: "Smartphones", icon: "phone", store: "Atacado Connect", name: "Motorola Moto G06 256GB 4GB RAM Tela 6.9\" - Verde", priceUsd: 135.00 },
 
-      { category: "Áudio & Smartwatches", store: "Cellshop", name: "AirPods Pro 2ª Geração USB-C", priceUsd: 199.00 },
-      { category: "Áudio & Smartwatches", store: "Nissei", name: "AirPods 4 com Cancelamento de Ruído", priceUsd: 159.00 },
-      { category: "Áudio & Smartwatches", store: "Cellshop", name: "Apple Watch Series 10 42mm", priceUsd: 379.00 },
-      { category: "Áudio & Smartwatches", store: "Cellshop", name: "Apple Watch SE 2ª Geração 40mm", priceUsd: 229.00 },
-      { category: "Áudio & Smartwatches", store: "Atacado Games", name: "JBL Charge 5 Bluetooth", priceUsd: 139.00 },
-      { category: "Áudio & Smartwatches", store: "Atacado Games", name: "JBL PartyBox Encore Essential", priceUsd: 289.00 },
+      { sku: "1301458", category: "Games & VR", icon: "game", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 4K Edição Digital 825GB", priceUsd: 920.00 },
+      { sku: "1299328", category: "Games & VR", icon: "game", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 1TB + Bundle Fortnite", priceUsd: 935.00 },
+      { sku: "1404241", category: "Games & VR", icon: "game", store: "Atacado Connect", name: "Console Sony PlayStation 5 Pro 4K Edição Digital 2TB", priceUsd: 1210.00 },
+      { sku: "1464597", category: "Games & VR", icon: "game", store: "Atacado Connect", name: "Óculos Realidade Virtual Meta Quest 3S 128GB", priceUsd: 340.00 },
+      { sku: "1451788", category: "Games & VR", icon: "game", store: "Atacado Connect", name: "Óculos Realidade Virtual Meta Quest 3S 256GB", priceUsd: 455.00 },
 
-      { category: "Games & Câmeras", store: "Atacado Games", name: "PlayStation 5 Slim Disco 1TB", priceUsd: 469.00 },
-      { category: "Games & Câmeras", store: "Atacado Games", name: "Nintendo Switch OLED 64GB", priceUsd: 319.00 },
-      { category: "Games & Câmeras", store: "Atacado Games", name: "Controle DualSense PS5", priceUsd: 68.00 },
-      { category: "Games & Câmeras", store: "Cellshop", name: "DJI Mini 4K Drone Fly More Combo", priceUsd: 399.00 },
-      { category: "Games & Câmeras", store: "Cellshop", name: "GoPro Hero 13 Black", priceUsd: 369.00 },
-      { category: "Games & Câmeras", store: "Atacado Games", name: "SSD NVMe 1TB Kingston / Samsung", priceUsd: 79.00 },
+      { sku: "1393941", category: "Informática & Energia", icon: "laptop", store: "Atacado Connect", name: "Notebook Gamer Asus TUF A16 Ryzen 9 RTX 5070 16GB/512GB", priceUsd: 2510.00 },
+      { sku: "1359114", category: "Informática & Energia", icon: "laptop", store: "Atacado Connect", name: "Apple iMac M4 16GB 512GB SSD Tela 24\" 4.5K - Verde", priceUsd: 1835.00 },
+      { sku: "1246100", category: "Informática & Energia", icon: "laptop", store: "Atacado Connect", name: "Apple Pencil Pro para iPad - Branco", priceUsd: 104.00 },
+      { sku: "1350562", category: "Informática & Energia", icon: "home", store: "Atacado Connect", name: "Estação de Energia Portátil Oukitel P5000 Pro 3600W", priceUsd: 2344.00 },
 
-      { category: "Perfumes Importados", store: "Shopping China", name: "Sauvage Dior Eau de Parfum 100ml", priceUsd: 128.00 },
-      { category: "Perfumes Importados", store: "Shopping China", name: "Bleu de Chanel Eau de Parfum 100ml", priceUsd: 145.00 },
-      { category: "Perfumes Importados", store: "Shopping China", name: "212 VIP Men Carolina Herrera 100ml", priceUsd: 82.00 },
-      { category: "Perfumes Importados", store: "Shopping China", name: "Good Girl Carolina Herrera 80ml", priceUsd: 98.00 },
-      { category: "Perfumes Importados", store: "Cellshop", name: "Paco Rabanne Phantom 100ml", priceUsd: 89.00 },
-      { category: "Perfumes Importados", store: "Shopping China", name: "Acqua di Giò Profondo 100ml", priceUsd: 112.00 },
-      { category: "Perfumes Importados", store: "Shopping China", name: "Lattafa Khamrah 100ml", priceUsd: 42.00 },
-      { category: "Perfumes Importados", store: "Cellshop", name: "Versace Eros Eau de Toilette 100ml", priceUsd: 74.00 },
+      { sku: "1429053", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume Lattafa Queen of Roses EDP Feminino 100ml", priceUsd: 30.00 },
+      { sku: "1464306", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume FAAN Qasida Bakhur EDP Unissex 100ml", priceUsd: 28.00 },
+      { sku: "1464313", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume FAAN Qasida Queen EDP Feminino 100ml", priceUsd: 28.00 },
+      { sku: "1464283", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume FAAN Demure Nexus EDP Masculino 100ml", priceUsd: 20.00 },
+      { sku: "1464320", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume FAAN Mashair 24K Gold EDP Unissex 100ml", priceUsd: 20.00 },
+      { sku: "1464184", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume Hamidi Shirin Yum Pistachio EDP Unissex 100ml", priceUsd: 21.00 },
+      { sku: "1464207", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume Hamidi Shirin Vanilla Addict EDP Feminino 100ml", priceUsd: 21.00 },
+      { sku: "1464221", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume Hamidi Envy Rose Gold EDP Unissex 100ml", priceUsd: 21.00 },
+      { sku: "1464177", category: "Perfumes", icon: "perfume", store: "Atacado Connect", name: "Perfume Hamidi Ishq Absolute EDP Unissex 100ml", priceUsd: 21.00 }
+    ];
 
-      { category: "Casa & Utilidades", store: "Shopping China", name: "Cafeteira Nespresso Vertuo Pop", priceUsd: 119.00 },
-      { category: "Casa & Utilidades", store: "Nissei", name: "Robô Aspirador Xiaomi Vacuum S20", priceUsd: 189.00 },
-      { category: "Casa & Utilidades", store: "Shopping China", name: "Dyson Airwrap / Secador Profissional", priceUsd: 449.00 },
-      { category: "Casa & Utilidades", store: "Shopping China", name: "Stanley Quencher 40oz (1,18L)", priceUsd:
+    const categories = ["Todos", ...Array.from(new Set(CATALOG.map(p => p.category)))];
+    let selectedCategory = "Todos";
+
+    const orders = [];
+    const offers = [];
+    const reviews = [];
+    let lastCepConsulted = "";
+
+    function fmtUsd(v) { return "US$ " + Number(v || 0).toFixed(2); }
+    function fmtBrl(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+
+    function openTab(tab, btn) {
+      ["vitrine", "comprador", "comparador", "rastreio", "freteiro", "baixa", "posvenda"].forEach(t => {
+        document.getElementById("tab-" + t).classList.add("hidden");
+      });
+      document.getElementById("tab-" + tab).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      if (tab === "rastreio") buildTrackingLinks();
+      if (tab === "posvenda") {
+        updateReviewInviteLink();
+        renderReviews();
+      }
+    }
+
+    function renderCategoryPills() {
+      const box = document.getElementById("catPills");
+      box.innerHTML = categories.map(cat => `
+        <button type="button" class="cat-pill ${selectedCategory === cat ? "active" : ""}" onclick="selectCategory(${JSON.stringify(cat)})">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryPills();
+      renderShowcase();
+    }
+
+    function renderShowcase() {
+      const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
+      const q = (document.getElementById("prodSearch").value || "").trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+
+      const filtered = CATALOG.filter(item => {
+        const matchCat = selectedCategory === "Todos" || item.category === selectedCategory;
+        const matchText = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.store.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          (item.sku && item.sku.includes(q));
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="small-note">Nenhum produto encontrado para o filtro atual.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const brlWithService = item.priceUsd * 1.25 * rate;
+        const art = ARTWORK[item.icon] || ARTWORK.phone;
+        return `
+          <div class="prod-card">
+            <div>
+              <div class="prod-photo">
+                ${art}
+                ${item.sku ? `<span class="prod-sku">Cód. ${item.sku}</span>` : ""}
+              </div>
+              <div class="prod-top">
+                <span>${item.category}</span>
+                <span class="prod-store">${item.store}</span>
+              </div>
+              <h3 class="prod-title">${item.name}</h3>
+              <div class="price-usd-small">Loja: ${fmtUsd(item.priceUsd)} (+25% serviço)</div>
+              <div class="price-brl-big">${fmtBrl(brlWithService)}</div>
+              <div class="safe-mini">Custódia Cofre Tio Patinhas</div>
+            </div>
+            <button type="button" class="btn-home-cta" onclick='goToOrderFromShowcase(${JSON.stringify(item.store)}, ${JSON.stringify(item.name)}, ${item.priceUsd})'>
+              Compre agora e receba em casa com total segurança
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function goToOrderFromShowcase(store, productName, priceUsd) {
+      const storeSelect = document.getElementById("store");
+      const hasOpt = Array.from(storeSelect.options).some(o => o.value === store);
+      if (hasOpt) {
+        storeSelect.value = store;
+        toggleCustomStore();
+      } else {
+        storeSelect.value = "Outra Loja";
+        toggleCustomStore();
+        document.getElementById("customStore").value = store;
+      }
+      document.getElementById("productName").value = productName;
+      document.getElementById("priceUsd").value = Number(priceUsd).toFixed(2);
+      updateSimulation();
+
+      const buyerTabBtn = Array.from(document.querySelectorAll(".tab-btn")).find(b => b.textContent.includes("Fazer Pedido"));
+      openTab("comprador", buyerTabBtn);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleCustomStore() {
+      const val = document.getElementById("store").value;
+      document.getElementById("customStoreBox").classList.toggle("hidden", val !== "Outra Loja");
+    }
+
+    async function lookupCep() {
+      const rawCep = document.getElementById("cep").value.replace(/\D/g, "");
+      const statusEl = document.getElementById("cepStatus");
+      if (rawCep.length !== 8) {
+        statusEl.textContent = "Digite os 8 números do CEP para preencher automaticamente.";
+        return;
+      }
+      if (rawCep === lastCepConsulted) return;
+      lastCepConsulted = rawCep;
+      statusEl.textContent = "Buscando CEP...";
+
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${rawCep}/json/`);
+        const data = await res.json();
+        if (data.erro) {
+          statusEl.textContent = "CEP não encontrado. Preencha os campos manualmente.";
+          return;
+        }
+        document.getElementById("street").value = data.logradouro || "";
+        document.getElementById("neighborhood").value = data.bairro || "";
+        document.getElementById("city").value = data.localidade || "";
+        document.getElementById("uf").value = (data.uf || "").toUpperCase();
+        statusEl.textContent = "Endereço preenchido automaticamente via CEP!";
+      } catch {
+        statusEl.textContent = "Não foi possível consultar o CEP agora. Preencha manualmente.";
+      }
+    }
+
+    function computeTotals(priceUsd, rate, paymentMethod) {
+      const baseUsd = Math.max(0, Number(priceUsd) || 0);
+      const serviceUsd = baseUsd * 0.25;
+      const subtotalUsd = baseUsd + serviceUsd;
+      const subtotalBrl = subtotalUsd * rate;
+      const cardFeeBrl = paymentMethod === "cartao_parcelado" ? subtotalBrl * 0.05 : 0;
+      const totalBrl = subtotalBrl + cardFeeBrl;
+      const netFreteiroBrl = totalBrl * 0.99;
+      const platformFeeBrl = totalBrl * 0.01;
+      return { baseUsd, serviceUsd, subtotalUsd, subtotalBrl, cardFeeBrl, totalBrl, netFreteiroBrl, platformFeeBrl };
+    }
+
+    function updateSimulation() {
+      const price = Math.max(0, parseFloat(document.getElementById("priceUsd").value) || 0);
+      const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
+      const method = document.getElementById("paymentMethod").value;
+      const t = computeTotals(price, rate, method);
+
+      document.getElementById("simProduct").textContent = `Produto: ${fmtUsd(t.baseUsd)} (${fmtBrl(t.baseUsd * rate)})`;
+      document.getElementById("simFee").textContent = `Taxa de serviço (+25%): ${fmtUsd(t.serviceUsd)} (${fmtBrl(t.serviceUsd * rate)})`;
+      document.getElementById("simCardFee").textContent = `Taxa cartão parcelado (+5%): ${fmtBrl(t.cardFeeBrl)}`;
+      document.getElementById("simTotal").textContent = `Total no Cofre: ${fmtUsd(t.subtotalUsd)} → ${fmtBrl(t.totalBrl)}`;
+      document.getElementById("simSplit").textContent = `Repasse freteiro (99%): ${fmtBrl(t.netFreteiroBrl)} | Plataforma (1%): ${fmtBrl(t.platformFeeBrl)}`;
+    }
+
+    function normalizeBrPhone(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "5545991573102";
+      if (digits.startsWith("55")) return digits;
+      return "55" + digits;
+    }
+
+    function buildTrackingLinks() {
+      const orderId = (document.getElementById("trkOrderId").value || "BBPY-000000").trim().toUpperCase();
+      const phone = normalizeBrPhone(document.getElementById("trkBuyerPhone").value);
+      const forecast = (document.getElementById("trkForecast").value || "em breve").trim();
+      const courier = (document.getElementById("trkCourier").value || "Nosso freteiro").trim();
+
+      const msgOnWay = `Busca Busca PY — Pedido ${orderId}: ${courier} retirou o seu pedido e já está a caminho. Previsão de entrega: ${forecast}. (Cofre Tio Patinhas)`;
+      const msgArrived = `Busca Busca PY — Pedido ${orderId}: Seu pedido chegou! ${courier} está pronto para realizar a entrega. Tenha em mãos o seu código autenticador de 4 dígitos para liberar no Cofre Tio Patinhas.`;
+
+      document.getElementById("trackPreview").innerHTML =
+        `<strong>1) A caminho:</strong> "${msgOnWay}"<br><br><strong>2) Chegou:</strong> "${msgArrived}"`;
+
+      document.getElementById("trackButtons").innerHTML = `
+        <a class="btn-wpp-step" href="https://wa.me/${phone}?text=${encodeURIComponent(msgOnWay)}" target="_blank" rel="noopener noreferrer">Enviar WhatsApp: A Caminho / Previsão</a>
+        <a class="btn-wpp-step" href="https://wa.me/${phone}?text=${encodeURIComponent(msgArrived)}" target="_blank" rel="noopener noreferrer">Enviar WhatsApp: Seu Pedido Chegou</a>
+      `;
+    }
+
+    function updateReviewInviteLink() {
+      const orderId = (document.getElementById("revOrderId").value || "BBPY-000000").trim().toUpperCase();
+      const phone = normalizeBrPhone(document.getElementById("revBuyerPhone").value);
+      const inviteText = `Busca Busca PY — Pós-venda do pedido ${orderId}: Como foi sua experiência? Avalie de 1 a 5: 1) Produto, 2) Prazo de entrega e 3) Atendimento do freteiro.`;
+      document.getElementById("reviewInvitePreview").textContent = `"${inviteText}"`;
+      document.getElementById("reviewInviteBtn").innerHTML = `
+        <a class="btn-wpp-step" href="https://wa.me/${phone}?text=${encodeURIComponent(inviteText)}" target="_blank" rel="noopener noreferrer">Enviar Convite de Avaliação no WhatsApp</a>
+      `;
+    }
+
+    function saveReview(e) {
+      e.preventDefault();
+      const orderId = document.getElementById("revOrderId").value.trim().toUpperCase();
+      const productScore = Number(document.getElementById("revProduct").value);
+      const deadlineScore = Number(document.getElementById("revDeadline").value);
+      const courierScore = Number(document.getElementById("revCourier").value);
+      const comment = document.getElementById("revComment").value.trim();
+
+      reviews.unshift({
+        orderId,
+        productScore,
+        deadlineScore,
+        courierScore,
+        avg: ((productScore + deadlineScore + courierScore) / 3).toFixed(1),
+        comment
+      });
+
+      document.getElementById("revComment").value = "";
+      renderReviews();
+    }
+
+    function renderReviews() {
+      const statsEl = document.getElementById("reviewStats");
+      const listEl = document.getElementById("reviewList");
+
+      if (!reviews.length) {
+        statsEl.textContent = "Média geral: — (0 avaliações)";
+        listEl.innerHTML = `<p class="small-note">Nenhuma avaliação registrada ainda.</p>`;
+        return;
+      }
+
+      const avgProd = (reviews.reduce((s, r) => s + r.productScore, 0) / reviews.length).toFixed(1);
+      const avgDead = (reviews.reduce((s, r) => s + r.deadlineScore, 0) / reviews.length).toFixed(1);
+      const avgCour = (reviews.reduce((s, r) => s + r.courierScore, 0) / reviews.length).toFixed(1);
+      const avgAll = ((Number(avgProd) + Number(avgDead) + Number(avgCour)) / 3).toFixed(1);
+
+      statsEl.textContent = `Média geral: ${avgAll} ★ (${reviews.length} avaliação${reviews.length > 1 ? "ões" : ""})`;
+
+      listEl.innerHTML = `
+        <p style="margin:6px 0 12px; font-size:13px; color:var(--muted);">
+          <strong>Produto:</strong> ${avgProd} ★ | <strong>Prazo:</strong> ${avgDead} ★ | <strong>Freteiro:</strong> ${avgCour} ★
+        </p>
+      ` + reviews.map(r => `
+        <div class="review-item">
+          <div style="display:flex; justify-content:space-between;">
+            <strong>Pedido ${r.orderId}</strong>
+            <span class="badge-best">Média ${r.avg} ★</span>
+          </div>
+          <p style="margin:6px 0 2px;">Produto: <strong>${r.productScore}★</strong> • Prazo: <strong>${r.deadlineScore}★</strong> • Freteiro: <strong>${r.courierScore}★</strong></p>
+          ${r.comment ? `<p style="margin:4px 0 0; color:var(--muted);">"${r.comment}"</p>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function addOffer(e) {
+      e.preventDefault();
+      const store = document.getElementById("cmpStore").value;
+      const product = document.getElementById("cmpProduct").value.trim();
+      const priceUsd = Math.max(0, parseFloat(document.getElementById("cmpPrice").value) || 0);
+      if (!product || priceUsd <= 0) return;
+
+      offers.push({ store, product, priceUsd });
+      document.getElementById("cmpPrice").value = "";
+      renderComparator();
+    }
+
+    function useOfferInOrder(idx) {
+      const item = offers[idx];
+      if (!item) return;
+      goToOrderFromShowcase(item.store, item.product, item.priceUsd);
+    }
+
+    function renderComparator() {
+      const filter = (document.getElementById("cmpFilter").value || "").trim().toLowerCase();
+      const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
+      const tbody = document.getElementById("cmpBody");
+
+      const list = offers
+        .map((o, idx) => ({ ...o, idx }))
+        .filter(o => !filter || o.product.toLowerCase().includes(filter) || o.store.toLowerCase().includes(filter))
+        .sort((a, b) => a.priceUsd - b.priceUsd);
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Nenhuma oferta cadastrada ainda. Adicione os preços encontrados nas lojas do Paraguai acima.</td></tr>`;
+        return;
+      }
+
+      const cheapestUsd = list[0].priceUsd;
+
+      tbody.innerHTML = list.map(o => {
+        const totalUsd = o.priceUsd * 1.25;
+        const totalBrl = totalUsd * rate;
+        const isBest = o.priceUsd === cheapestUsd;
+        return `
+          <tr class="${isBest ? "best-row" : ""}">
+            <td><strong>${o.store}</strong> ${isBest ? '<span class="badge-best">Menor preço</span>' : ""}</td>
+            <td>${o.product}</td>
+            <td>${fmtUsd(o.priceUsd)}</td>
+            <td>${fmtUsd(totalUsd)}</td>
+            <td><strong>${fmtBrl(totalBrl)}</strong></td>
+            <td><button type="button" class="btn-mini" onclick="useOfferInOrder(${o.idx})">Pedir este</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function refreshAll() {
+      renderShowcase();
+      updateSimulation();
+      renderComparator();
+    }
+
+    function crc16Ccitt(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let bit = 0; bit < 8; bit++) {
+          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+          crc &= 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function emvField(id, value) {
+      const v = String(value);
+      return id + String(v.length).padStart(2, "0") + v;
+    }
+
+    function buildPixPayload(pixKey, merchantName, merchantCity, amountBrl, txid) {
+      const cleanKey = (pixKey || "45991573102").trim();
+      const gui = emvField("00", "br.gov.bcb.pix");
+      const keyField = emvField("01", cleanKey);
+      const merchantAccountInfo = emvField("26", gui + keyField);
+
+      const cleanMerchant = (merchantName || "COFRE TIO PATINHAS")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z0-9 ]/g, "").substring(0, 25).toUpperCase() || "COFRE TIO PATINHAS";
+
+      const cleanCity = (merchantCity || "FOZ DO IGUACU")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^A-Za-z0-9 ]/g, "").substring(0, 15).toUpperCase() || "FOZ DO IGUACU";
+
+      const amountStr = Number(amountBrl || 0).toFixed(2);
+      const addDataField = emvField("62", emvField("05", (txid || "BBPY").replace(/[^A-Za-z0-9]/g, "").substring(0, 25) || "BBPY"));
+
+      const payloadWithoutCrc =
+        emvField("00", "01") +
+        merchantAccountInfo +
+        emvField("52", "0000") +
+        emvField("53", "986") +
+        emvField("54", amountStr) +
+        emvField("58", "BR") +
+        emvField("59", cleanMerchant) +
+        emvField("60", cleanCity) +
+        addDataField +
+        "6304";
+
+      return payloadWithoutCrc + crc16Ccitt(payloadWithoutCrc);
+    }
+
+    function copyText(text, labelMsg) {
+      navigator.clipboard?.writeText(text);
+      alert(labelMsg || "Copiado com sucesso!");
+    }
+
+    function buildBuyerEmailBody(order) {
+      return [
+        `Olá, ${order.recipientName || "cliente"}!`,
+        ``,
+        `O financeiro confirmou o pagamento do seu pedido ${order.id} no Cofre Tio Patinhas (${fmtBrl(order.lockedBrl)} — ${order.product}).`,
+        ``,
+        `SEU CÓDIGO AUTENTICADOR DE 4 DÍGITOS: ${order.code}`,
+        ``,
+        `ATENÇÃO IMPORTANTE — LEIA ANTES DE ENTREGAR:`,
+        `Este código é a sua CHAVE de liberação no Cofre Tio Patinhas.`,
+        `NÃO PASSE NEM INFORME este código ao freteiro antes de conferir pessoalmente e ter certeza de que o produto está tudo em ordem (modelo, lacre/estado e funcionamento).`,
+        `Assim que você informar esse número na entrega, a operação é encerrada e o pagamento é liberado.`,
+        ``,
+        `Busca Busca PY — buscabuscapy.com.br`
+      ].join("\n");
+    }
+
+    function confirmFinancialPayment(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = "PAGO_CODIGO_LIBERADO";
+      renderOrderReceipt(order);
+    }
+
+    function createOrder(e) {
+      e.preventDefault();
+      const price = Math.max(0, parseFloat(document.getElementById("priceUsd").value) || 0);
+      const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
+      const method = document.getElementById("paymentMethod").value;
+      if (price <= 0) return;
+
+      const t = computeTotals(price, rate, method);
+      const storeSel = document.getElementById("store").value;
+      const storeName = storeSel === "Outra Loja" ? (document.getElementById("customStore").value.trim() || "Outra Loja") : storeSel;
+
+      const orderId = "BBPY-" + Math.floor(100000 + Math.random() * 900000);
+      const recipientName = document.getElementById("recipientName").value.trim();
+      const buyerPhone = document.getElementById("recipientPhone").value.trim();
+      const buyerEmail = document.getElementById("recipientEmail").value.trim();
+      const pixKey = document.getElementById("pixKeyConfig").value.trim() || "45991573102";
+      const cardBaseUrl = document.getElementById("cardLinkConfig").value.trim();
+
+      const methodLabel =
+        method === "pix" ? "Pix (0% extra)" :
+        method === "cartao_vista" ? "Cartão à vista (0% extra)" :
+        "Cartão parcelado (+5% taxa da operadora)";
+
+      const pixCode = buildPixPayload(pixKey, "COFRE TIO PATINHAS", "FOZ DO IGUACU", t.totalBrl, orderId);
+
+      const cardUrl = cardBaseUrl
+        ? `${cardBaseUrl}${cardBaseUrl.includes("?") ? "&" : "?"}pedido=${encodeURIComponent(orderId)}&valor=${t.totalBrl.toFixed(2)}&modalidade=${method}`
+        : `https://wa.me/5545991573102?text=${encodeURIComponent(`Olá! Quero link de pagamento no cartão (${methodLabel}) para o pedido ${orderId} no valor congelado de ${fmtBrl(t.totalBrl)}.`)}`;
+
+      const order = {
+        id: orderId,
+        store: storeName,
+        product: document.getElementById("productName").value.trim(),
+        recipientName,
+        buyerPhone,
+        buyerEmail,
+        method,
+        methodLabel,
+        pixKey,
+        pixCode,
+        cardUrl,
+        city: document.getElementById("city").value.trim(),
+        uf: document.getElementById("uf").value.trim().toUpperCase(),
+        street: document.getElementById("street").value.trim(),
+        number: document.getElementById("number").value.trim(),
+        lockedRate: rate,
+        lockedBrl: t.totalBrl,
+        lockedNetBrl: t.netFreteiroBrl,
+        lockedPlatBrl: t.platformFeeBrl,
+        code: String(Math.floor(1000 + Math.random() * 9000)),
+        attempts: 0,
+        status: "AGUARDANDO_CONFIRMACAO_FINANCEIRO"
+      };
+
+      orders.unshift(order);
+      document.getElementById("lookupId").value = order.id;
+      document.getElementById("trkOrderId").value = order.id;
+      document.getElementById("revOrderId").value = order.id;
+      if (buyerPhone) {
+        document.getElementById("trkBuyerPhone").value = buyerPhone;
+        document.getElementById("revBuyerPhone").value = buyerPhone;
+      }
+      buildTrackingLinks();
+      updateReviewInviteLink();
+      renderOrderReceipt(order);
+    }
+
+    function renderOrderReceipt(order) {
+      const paymentBlockHtml = order.method === "pix"
+        ? `
+          <div class="pay-box">
+            <div style="font-size:12px; font-weight:800; color:#1e3a8a;">PAGAMENTO VIA PIX — COFRE TIO PATINHAS</div>
+            <p style="margin:5px 0; font-size:13px;">Chave Pix: <strong>${order.pixKey}</strong> | Valor congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
+            <textarea readonly rows="3" style="width:100%; font-size:12px;">${order.pixCode}</textarea>
+            <button type="button" class="btn-copy" onclick="copyText(${JSON.stringify(order.pixCode)}, 'Código Pix copiado!')">Copiar Código Pix (Copia e Cola)</button>
+          </div>
+        `
+        : `
+          <div class="pay-box">
+            <div style="font-size:12px; font-weight:800; color:#1e3a8a;">PAGAMENTO NO CARTÃO — ${order.methodLabel.toUpperCase()}</div>
+            <p style="margin:5px 0; font-size:13px;">Valor total congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
+            <a class="btn-link-pay" href="${order.cardUrl}" target="_blank" rel="noopener noreferrer">Abrir Link de Pagamento no Cartão</a>
+          </div>
+        `;
+
+      const isPaidConfirmed = order.status === "PAGO_CODIGO_LIBERADO" || order.status === "ENTREGUE_LIBERADO";
+      const emailSubject = `Pagamento Confirmado + Código Autenticador — Pedido ${order.id} (Busca Busca PY)`;
+      const emailBody = buildBuyerEmailBody(order);
+      const mailtoHref = `mailto:${encodeURIComponent(order.buyerEmail || "")}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      const wppCodeHref = `https://wa.me/${normalizeBrPhone(order.buyerPhone)}?text=${encodeURIComponent(emailBody)}`;
+
+      const authSectionHtml = !isPaidConfirmed
+        ? `
+          <div class="code-box">
+            <div style="font-size:12px; font-weight:800; color:#92400e;">STATUS: AGUARDANDO CONFIRMAÇÃO DO FINANCEIRO</div>
+            <p style="margin:6px 0 10px; font-size:13px; color:#78350f;">
+              O cliente informou o pagamento. Assim que o financeiro confirmar o recebimento, o sistema libera o código autenticador de 4 dígitos e prepara o e-mail de confirmação com o alerta de segurança.
+            </p>
+            <button type="button" class="btn-green" onclick="confirmFinancialPayment(${JSON.stringify(order.id)})">
+              Financeiro: Confirmar Pagamento e Liberar Código ao Cliente
+            </button>
+          </div>
+        `
+        : `
+          <div class="code-box">
+            <div style="font-size:12px; font-weight:800; color:#92400e;">PAGAMENTO CONFIRMADO — CÓDIGO AUTENTICADOR DO CLIENTE</div>
+            <div class="code-big">${order.code}</div>
+            <p style="margin:6px 0 0; font-size:12.5px; color:#78350f; font-weight:700;">
+              Instrução obrigatória ao cliente: este código é sua chave! Não passe nem informe antes de ter certeza de que o produto está tudo em ordem, pois após informar o número a operação termina.
+            </p>
+          </div>
+          <div class="email-box">
+            <div style="font-size:12px; font-weight:800; color:var(--navy);">E-MAIL DE CONFIRMAÇÃO + INSTRUÇÕES (${order.buyerEmail || "sem e-mail"})</div>
+            <textarea readonly rows="7" style="width:100%; font-size:12px; margin-top:6px;">${emailBody}</textarea>
+            <div style="margin-top:8px; flex-wrap:wrap;">
+              <a class="btn-link-pay" href="${mailtoHref}">Enviar E-mail Agora</a>
+              <button type="button" class="btn-copy" onclick="copyText(${JSON.stringify(emailBody)}, 'Texto do e-mail com o código copiado!')">Copiar Texto do E-mail</button>
+              <a class="btn-wpp-step" href="${wppCodeHref}" target="_blank" rel="noopener noreferrer">Enviar também no WhatsApp</a>
+            </div>
+          </div>
+        `;
+
+      const badgeClass = isPaidConfirmed ? "badge-best" : "badge-warn";
+      const box = document.getElementById("orderReceipt");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:16px;">Pedido ${order.id}</strong>
+          <span class="${badgeClass}">${order.status}</span>
+        </div>
+        <p style="margin:8px 0 4px; font-size:14px;"><strong>Valor Congelado em R$:</strong> ${fmtBrl(order.lockedBrl)} (${order.methodLabel} | câmbio travado: ${fmtBrl(order.lockedRate)}/US$)</p>
+        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Comprador: ${order.recipientName} — ${order.buyerEmail || "—"}</p>
+        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Loja: ${order.store} — ${order.product}</p>
+        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Destino: ${order.street}, ${order.number} — ${order.city}/${order.uf}</p>
+        ${paymentBlockHtml}
+        ${authSectionHtml}
+      `;
+    }
+
+    function registerFreteiro(e) {
+      e.preventDefault();
+      document.getElementById("freteiroMsg").classList.remove("hidden");
+    }
+
+    function confirmDelivery(e) {
+      e.preventDefault();
+      const id = document.getElementById("lookupId").value.trim().toUpperCase();
+      const code = document.getElementById("lookupCode").value.trim();
+      const msg = document.getElementById("baixaMsg");
+      msg.className = "msg";
+
+      const target = orders.find(o => o.id === id);
+      if (!target) {
+        msg.classList.add("err");
+        msg.textContent = "Pedido não encontrado. Verifique o número (ex.: BBPY-123456).";
+        return;
+      }
+      if (target.status === "AGUARDANDO_CONFIRMACAO_FINANCEIRO") {
+        msg.classList.add("err");
+        msg.textContent = "O financeiro ainda não confirmou o pagamento deste pedido. Confirme o pagamento na aba 2 antes de liberar.";
+        return;
+      }
+      if (target.status === "ENTREGUE_LIBERADO") {
+        msg.classList.add("info");
+        msg.textContent = `Operação já encerrada e paga (${fmtBrl(target.lockedNetBrl)}).`;
+        return;
+      }
+      if (target.status === "BLOQUEADO") {
+        msg.classList.add("err");
+        msg.textContent = "Pedido bloqueado por excesso de tentativas incorretas.";
+        return;
+      }
+      if (target.code !== code) {
+        target.attempts += 1;
+        if (target.attempts >= 5) target.status = "BLOQUEADO";
+        msg.classList.add("err");
+        msg.textContent = target.status === "BLOQUEADO"
+          ? "Código incorreto. Limite de 5 tentativas atingido — pedido bloqueado."
+          : `Código incorreto (${target.attempts}/5 tentativas).`;
+        return;
+      }
+
+      target.status = "ENTREGUE_LIBERADO";
+      renderOrderReceipt(target);
+      document.getElementById("revOrderId").value = target.id;
+      if (target.buyerPhone) document.getElementById("revBuyerPhone").value = target.buyerPhone;
+      updateReviewInviteLink();
+      msg.classList.add("ok");
+      msg.textContent = `Operação encerrada! Código validado após conferência do cliente — Cofre Tio Patinhas liberou ${fmtBrl(target.lockedNetBrl)} ao freteiro (1% da plataforma: ${fmtBrl(target.lockedPlatBrl)}). Vá na aba 7. Pós-Venda e Avaliação para pedir o feedback.`;
+      document.getElementById("lookupCode").value = "";
+    }
+
+    renderCategoryPills();
+    refreshAll();
+    buildTrackingLinks();
+    updateReviewInviteLink();
+    renderReviews();
+  </script>
+</body>
+</html>
