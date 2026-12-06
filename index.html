@@ -33,10 +33,7 @@
       color: var(--text);
     }
 
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1060px; margin: 0 auto; }
 
     header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
@@ -52,11 +49,7 @@
       border-bottom: 3px solid var(--gold);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
 
     .brand-title {
       margin: 0;
@@ -79,11 +72,16 @@
       letter-spacing: 0.5px;
     }
 
-    .brand-sub {
-      margin: 5px 0 0;
-      color: #cbd5e1;
-      font-size: 13.5px;
+    .badge-best {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
     }
+
+    .brand-sub { margin: 5px 0 0; color: #cbd5e1; font-size: 13.5px; }
 
     .btn-wpp {
       background: linear-gradient(180deg, #22c55e 0%, var(--green) 100%);
@@ -94,12 +92,6 @@
       font-weight: 700;
       font-size: 14px;
       box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn-wpp:hover {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
     }
 
     .config-bar {
@@ -115,12 +107,7 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
-    .tabs {
-      display: flex;
-      gap: 10px;
-      margin: 18px 0;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; }
 
     .tab-btn {
       padding: 11px 16px;
@@ -132,18 +119,12 @@
       font-weight: 700;
       font-size: 14px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--navy-2);
     }
 
     .tab-btn.active {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #fff;
       border-color: var(--navy);
-      box-shadow: 0 6px 16px rgba(11, 29, 58, 0.22);
     }
 
     .grid {
@@ -196,7 +177,6 @@
       font-weight: 400;
       color: var(--text);
       background: #fff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -216,10 +196,7 @@
       cursor: pointer;
       font-size: 15px;
       margin-top: 4px;
-      box-shadow: 0 8px 18px rgba(11, 29, 58, 0.22);
     }
-
-    .btn-primary:hover { filter: brightness(1.06); }
 
     .btn-green {
       width: 100%;
@@ -232,7 +209,17 @@
       cursor: pointer;
       font-size: 15px;
       margin-top: 4px;
-      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-mini {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
     }
 
     .btn-copy {
@@ -312,13 +299,17 @@
     .info { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
     .small-note { font-size: 12px; color: var(--muted); font-weight: 400; }
     .hidden { display: none; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--navy); font-size: 12px; text-transform: uppercase; background: #f8fafc; }
+    tr.best-row { background: #f0fdf4; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <!-- Logo SVG Busca Busca PY + Cofre Tio Patinhas -->
         <svg width="52" height="52" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Busca Busca PY">
           <rect width="56" height="56" rx="14" fill="#1e3a8a"/>
           <rect x="6" y="6" width="44" height="44" rx="10" stroke="#f59e0b" stroke-width="2.5"/>
@@ -344,7 +335,7 @@
     <div class="config-bar">
       <div class="field" style="margin:0;">
         <label>Taxa US$ pré-definida (BRL/USD)</label>
-        <input type="number" id="exchangeRate" step="0.01" min="0.01" value="6.00" oninput="updateSimulation()" />
+        <input type="number" id="exchangeRate" step="0.01" min="0.01" value="6.00" oninput="refreshAll()" />
       </div>
       <div class="field" style="margin:0;">
         <label>Chave Pix do Cofre Tio Patinhas</label>
@@ -358,8 +349,9 @@
 
     <div class="tabs">
       <button type="button" class="tab-btn active" onclick="openTab('comprador', this)">1. Fazer Pedido (Comprador)</button>
-      <button type="button" class="tab-btn" onclick="openTab('freteiro', this)">2. Sou Freteiro (Beta Grátis)</button>
-      <button type="button" class="tab-btn" onclick="openTab('baixa', this)">3. Confirmar Entrega (Código)</button>
+      <button type="button" class="tab-btn" onclick="openTab('comparador', this)">2. Comparador de Preços (Lojas PY)</button>
+      <button type="button" class="tab-btn" onclick="openTab('freteiro', this)">3. Sou Freteiro (Beta Grátis)</button>
+      <button type="button" class="tab-btn" onclick="openTab('baixa', this)">4. Confirmar Entrega (Código)</button>
     </div>
 
     <!-- ABA 1: COMPRADOR -->
@@ -467,7 +459,59 @@
       </div>
     </div>
 
-    <!-- ABA 2: FRETEIRO -->
+    <!-- ABA 2: COMPARADOR DE PREÇOS -->
+    <div id="tab-comparador" class="card hidden">
+      <span class="section-tag">Pesquisa entre Lojas do Paraguai</span>
+      <h2 style="margin:0 0 8px; font-size:20px;">Comparador de Preços (US$ + 25% → R$)</h2>
+      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
+        Adicione os preços encontrados em diferentes lojas do Paraguai para comparar o menor valor e enviar direto para o pedido.
+      </p>
+
+      <form onsubmit="addOffer(event)" class="row-3" style="grid-template-columns: 1.3fr 2fr 1fr auto; align-items:end;">
+        <div class="field" style="margin:0;">
+          <label>Loja *</label>
+          <select id="cmpStore">
+            <option>Cellshop</option>
+            <option>Nissei</option>
+            <option>Shopping China</option>
+            <option>Atacado Games</option>
+            <option>Mega Eletrônicos</option>
+          </select>
+        </div>
+        <div class="field" style="margin:0;">
+          <label>Produto *</label>
+          <input type="text" id="cmpProduct" required placeholder="Ex.: iPhone 16 Pro 256GB" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label>Preço (US$) *</label>
+          <input type="number" id="cmpPrice" step="0.01" min="0.01" required placeholder="890.00" />
+        </div>
+        <button type="submit" class="btn-primary" style="width:auto; padding:10px 16px;">+ Comparar</button>
+      </form>
+
+      <div class="field" style="margin-top:14px; max-width:340px;">
+        <label>Filtrar por produto</label>
+        <input type="text" id="cmpFilter" placeholder="Buscar produto na lista..." oninput="renderComparator()" />
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Loja</th>
+              <th>Produto</th>
+              <th>Loja (US$)</th>
+              <th>Total +25% (US$)</th>
+              <th>Estimado em R$</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ABA 3: FRETEIRO -->
     <div id="tab-freteiro" class="card hidden" style="max-width:640px;">
       <span class="section-tag">Parceiros de Rota</span>
       <h2 style="margin:0 0 8px; font-size:20px;">Credenciamento de Freteiro — Beta Grátis (R$ 0,00/mês)</h2>
@@ -480,10 +524,10 @@
         <div class="field"><label>Cidades da rota</label><input type="text" id="fRoutes" placeholder="Ex.: Foz do Iguaçu, Cascavel..." /></div>
         <button type="submit" class="btn-primary">Solicitar Credenciamento Gratuito</button>
       </form>
-      <div id="freteiroMsg" class="msg ok hidden">Cadastro enviado! Use a aba <strong>3. Confirmar Entrega (Código)</strong> ao concluir uma entrega.</div>
+      <div id="freteiroMsg" class="msg ok hidden">Cadastro enviado! Use a aba <strong>4. Confirmar Entrega (Código)</strong> ao concluir uma entrega.</div>
     </div>
 
-    <!-- ABA 3: CONFIRMAR ENTREGA -->
+    <!-- ABA 4: CONFIRMAR ENTREGA -->
     <div id="tab-baixa" class="card hidden" style="max-width:540px;">
       <span class="section-tag">Liberação Segura</span>
       <h2 style="margin:0 0 8px; font-size:20px;">Baixa de Entrega — Cofre Tio Patinhas</h2>
@@ -501,13 +545,14 @@
 
   <script>
     const orders = [];
+    const offers = [];
     let lastCepConsulted = "";
 
     function fmtUsd(v) { return "US$ " + Number(v || 0).toFixed(2); }
     function fmtBrl(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
     function openTab(tab, btn) {
-      ["comprador", "freteiro", "baixa"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
+      ["comprador", "comparador", "freteiro", "baixa"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
       document.getElementById("tab-" + tab).classList.remove("hidden");
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
@@ -569,6 +614,77 @@
       document.getElementById("simCardFee").textContent = `Taxa cartão parcelado (+5%): ${fmtBrl(t.cardFeeBrl)}`;
       document.getElementById("simTotal").textContent = `Total no Cofre: ${fmtUsd(t.subtotalUsd)} → ${fmtBrl(t.totalBrl)}`;
       document.getElementById("simSplit").textContent = `Repasse freteiro (99%): ${fmtBrl(t.netFreteiroBrl)} | Plataforma (1%): ${fmtBrl(t.platformFeeBrl)}`;
+    }
+
+    function addOffer(e) {
+      e.preventDefault();
+      const store = document.getElementById("cmpStore").value;
+      const product = document.getElementById("cmpProduct").value.trim();
+      const priceUsd = Math.max(0, parseFloat(document.getElementById("cmpPrice").value) || 0);
+      if (!product || priceUsd <= 0) return;
+
+      offers.push({ store, product, priceUsd });
+      document.getElementById("cmpPrice").value = "";
+      renderComparator();
+    }
+
+    function useOfferInOrder(idx) {
+      const item = offers[idx];
+      if (!item) return;
+      const storeSelect = document.getElementById("store");
+      const hasOption = Array.from(storeSelect.options).some(o => o.value === item.store);
+      if (hasOption) {
+        storeSelect.value = item.store;
+        toggleCustomStore();
+      } else {
+        storeSelect.value = "Outra Loja";
+        toggleCustomStore();
+        document.getElementById("customStore").value = item.store;
+      }
+      document.getElementById("productName").value = item.product;
+      document.getElementById("priceUsd").value = item.priceUsd.toFixed(2);
+      updateSimulation();
+      const firstTabBtn = document.querySelector(".tab-btn");
+      openTab("comprador", firstTabBtn);
+    }
+
+    function renderComparator() {
+      const filter = (document.getElementById("cmpFilter").value || "").trim().toLowerCase();
+      const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
+      const tbody = document.getElementById("cmpBody");
+
+      const list = offers
+        .map((o, idx) => ({ ...o, idx }))
+        .filter(o => !filter || o.product.toLowerCase().includes(filter) || o.store.toLowerCase().includes(filter))
+        .sort((a, b) => a.priceUsd - b.priceUsd);
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Nenhuma oferta cadastrada ainda. Adicione os preços encontrados nas lojas do Paraguai acima.</td></tr>`;
+        return;
+      }
+
+      const cheapestUsd = list[0].priceUsd;
+
+      tbody.innerHTML = list.map(o => {
+        const totalUsd = o.priceUsd * 1.25;
+        const totalBrl = totalUsd * rate;
+        const isBest = o.priceUsd === cheapestUsd;
+        return `
+          <tr class="${isBest ? "best-row" : ""}">
+            <td><strong>${o.store}</strong> ${isBest ? '<span class="badge-best">Menor preço</span>' : ""}</td>
+            <td>${o.product}</td>
+            <td>${fmtUsd(o.priceUsd)}</td>
+            <td>${fmtUsd(totalUsd)}</td>
+            <td><strong>${fmtBrl(totalBrl)}</strong></td>
+            <td><button type="button" class="btn-mini" onclick="useOfferInOrder(${o.idx})">Pedir este</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function refreshAll() {
+      updateSimulation();
+      renderComparator();
     }
 
     function crc16Ccitt(str) {
@@ -756,7 +872,7 @@
       document.getElementById("lookupCode").value = "";
     }
 
-    updateSimulation();
+    refreshAll();
   </script>
 </body>
 </html>
