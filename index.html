@@ -81,15 +81,6 @@
       border-radius: 999px;
     }
 
-    .badge-warn {
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
     .brand-sub { margin: 5px 0 0; color: #cbd5e1; font-size: 13.5px; }
 
     .btn-wpp {
@@ -113,13 +104,12 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
     .stores-bar {
       margin-top: 14px;
       padding: 14px 16px;
-      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      background: var(--card);
       border: 1px solid var(--border);
       border-left: 5px solid var(--blue);
       border-radius: 14px;
@@ -128,14 +118,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
-    .stores-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .stores-links { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .btn-store-ext {
       display: inline-flex;
@@ -148,14 +133,6 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
-      border: 1px solid var(--navy-2);
-      transition: transform 0.12s ease, background 0.12s ease;
-    }
-
-    .btn-store-ext:hover {
-      background: var(--blue);
-      border-color: var(--blue);
-      transform: translateY(-1px);
     }
 
     .banner-strip {
@@ -195,7 +172,6 @@
       cursor: pointer;
       font-weight: 700;
       font-size: 13.5px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .tab-btn.active {
@@ -248,17 +224,11 @@
       justify-content: space-between;
       gap: 12px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .prod-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
     }
 
     .prod-photo {
       width: 100%;
-      height: 150px;
+      height: 120px;
       border-radius: 10px;
       background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
       display: flex;
@@ -267,15 +237,8 @@
       margin-bottom: 10px;
       border: 1px solid #e2e8f0;
       position: relative;
-      overflow: hidden;
-    }
-
-    .prod-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 8px;
-      display: block;
+      padding: 10px;
+      text-align: center;
     }
 
     .prod-sku {
@@ -306,6 +269,7 @@
       padding: 2px 8px;
       border-radius: 6px;
       font-size: 11px;
+      text-decoration: none;
     }
 
     .prod-title {
@@ -323,7 +287,6 @@
       font-weight: 900;
       color: var(--green-dark);
       margin-top: 2px;
-      letter-spacing: -0.3px;
     }
 
     .btn-home-cta {
@@ -336,14 +299,11 @@
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
-      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
     }
-
-    .btn-home-cta:hover { filter: brightness(1.05); }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 20px;
       align-items: start;
     }
@@ -380,7 +340,6 @@
     }
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .row-3 { display: grid; grid-template-columns: 1fr 2fr 78px; gap: 10px; }
 
     input, select, textarea {
       padding: 9px 11px;
@@ -388,27 +347,20 @@
       border-radius: 8px;
       font-size: 14px;
       font-family: "Segoe UI", Arial, sans-serif;
-      font-weight: 400;
       color: var(--text);
       background: #fff;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
     .btn-primary {
       width: 100%;
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
       color: #fff;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border: none;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 14.5px;
       margin-top: 4px;
     }
 
@@ -416,12 +368,12 @@
       width: 100%;
       background: linear-gradient(180deg, #22c55e 0%, var(--green-dark) 100%);
       color: #fff;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border: none;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 15px;
+      font-size: 14.5px;
       margin-top: 4px;
     }
 
@@ -429,69 +381,14 @@
       background: #f1f5f9;
       color: var(--navy);
       border: 1px solid #cbd5e1;
-      padding: 9px 13px;
+      padding: 8px 12px;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 700;
       font-size: 13px;
     }
 
-    .btn-mini {
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      padding: 7px 11px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 12px;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .btn-wpp-step {
-      display: inline-block;
-      background: var(--green);
-      color: #fff;
-      text-decoration: none;
-      padding: 9px 13px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      margin-right: 8px;
-      margin-top: 6px;
-    }
-
-    .btn-copy {
-      background: var(--navy);
-      color: #fff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13px;
-      margin-top: 8px;
-      margin-right: 6px;
-    }
-
-    .btn-link-pay {
-      display: inline-block;
-      margin-top: 8px;
-      background: var(--blue);
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13.5px;
-    }
-
-    .mode-switch {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .mode-switch { display: flex; gap: 8px; margin-bottom: 14px; }
 
     .mode-btn {
       flex: 1;
@@ -512,16 +409,10 @@
     }
 
     .logged-box {
-      margin-top: 14px;
       padding: 14px;
       border-radius: 10px;
       background: #f0fdf4;
       border: 1.5px solid #86efac;
-    }
-
-    .summary {
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border-top: 4px solid var(--blue);
     }
 
     .total-highlight {
@@ -530,91 +421,30 @@
       color: #14532d;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       margin: 10px 0;
     }
 
-    .code-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      background: var(--gold-soft);
-      border: 1.5px solid var(--gold);
-    }
-
-    .pay-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      background: #eff6ff;
-      border: 1.5px solid #93c5fd;
-    }
-
-    .email-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-    }
-
-    .track-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      background: #f0fdf4;
-      border: 1.5px solid #86efac;
-    }
-
-    .review-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 10px;
-      background: #f8fafc;
-      font-size: 13.5px;
-    }
-
-    .code-big {
-      font-size: 30px;
-      font-weight: 900;
-      letter-spacing: 7px;
-      margin-top: 4px;
-      color: var(--navy);
-    }
-
     .msg {
-      margin-top: 14px;
-      padding: 12px 14px;
+      margin-top: 12px;
+      padding: 11px 14px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
     }
 
     .ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .info { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
-    .small-note { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .small-note { font-size: 12px; color: var(--muted); }
     .hidden { display: none; }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--navy); font-size: 12px; text-transform: uppercase; background: #f8fafc; }
-    tr.best-row { background: #f0fdf4; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <svg width="52" height="52" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Busca Busca PY">
-          <rect width="56" height="56" rx="14" fill="#1e3a8a"/>
-          <rect x="6" y="6" width="44" height="44" rx="10" stroke="#f59e0b" stroke-width="2.5"/>
-          <circle cx="28" cy="28" r="10" fill="#f59e0b"/>
-          <circle cx="28" cy="28" r="4.5" fill="#0b1d3a"/>
-          <path d="M14 16L20 22M42 40L36 34" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
         <div>
           <h1 class="brand-title">
             BUSCA BUSCA PY
@@ -631,15 +461,15 @@
 
     <div class="config-bar">
       <div class="field" style="margin:0;">
-        <label>Taxa US$ pré-definida (BRL/USD)</label>
-        <input type="number" id="exchangeRate" step="0.01" min="0.01" value="6.00" oninput="refreshAll()" />
+        <label for="exchangeRate">Taxa US$ pré-definida (BRL/USD)</label>
+        <input type="number" id="exchangeRate" step="0.01" min="0.01" value="6.00" oninput="renderShowcase(); updateSimulation();" />
       </div>
       <div class="field" style="margin:0;">
-        <label>Chave Pix do Cofre Tio Patinhas</label>
-        <input type="text" id="pixKeyConfig" value="45991573102" placeholder="CPF, CNPJ, e-mail, cel ou aleatória" />
+        <label for="pixKeyConfig">Chave Pix do Cofre Tio Patinhas</label>
+        <input type="text" id="pixKeyConfig" value="45991573102" />
       </div>
       <div class="field" style="margin:0;">
-        <label>Link base de pagamento Cartão (opcional)</label>
+        <label for="cardLinkConfig">Link base de pagamento Cartão (opcional)</label>
         <input type="url" id="cardLinkConfig" placeholder="https://link-do-seu-cartao.com" />
       </div>
     </div>
@@ -657,17 +487,15 @@
       </div>
     </div>
 
-    <div class="tabs">
-      <button type="button" class="tab-btn active" onclick="openTab('vitrine', this)">1. Vitrine em Destaque</button>
-      <button type="button" class="tab-btn" onclick="openTab('comprador', this)">2. Fazer Pedido / Cofre</button>
-      <button type="button" class="tab-btn" onclick="openTab('comparador', this)">3. Comparador de Preços</button>
-      <button type="button" class="tab-btn" onclick="openTab('rastreio', this)">4. Rastreio WhatsApp</button>
-      <button type="button" class="tab-btn" onclick="openTab('freteiro', this)">5. Sou Freteiro (Beta Grátis)</button>
-      <button type="button" class="tab-btn" onclick="openTab('baixa', this)">6. Confirmar Entrega</button>
-      <button type="button" class="tab-btn" onclick="openTab('posvenda', this)">7. Pós-Venda e Avaliação</button>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="vitrine" onclick="openTab('vitrine', this)">1. Vitrine em Destaque</button>
+      <button type="button" class="tab-btn" data-tab="comprador" onclick="openTab('comprador', this)">2. Fazer Pedido / Cofre</button>
+      <button type="button" class="tab-btn" data-tab="freteiro" onclick="openTab('freteiro', this)">5. Sou Freteiro (Beta Grátis)</button>
+      <button type="button" class="tab-btn" data-tab="baixa" onclick="openTab('baixa', this)">6. Confirmar Entrega</button>
     </div>
 
-    <div id="tab-vitrine" class="card">
+    <!-- ABA 1: VITRINE -->
+    <section id="tab-vitrine" class="card">
       <div class="banner-strip">
         <span>COMPRE AGORA E RECEBA EM CASA COM TOTAL SEGURANÇA — CUSTÓDIA COFRE TIO PATINHAS</span>
         <span class="banner-pill">Valor em R$ já com +25% de serviço</span>
@@ -682,216 +510,76 @@
       </div>
 
       <div id="productsGrid" class="products-grid"></div>
-    </div>
+    </section>
 
-    <div id="tab-comprador" class="grid hidden">
+    <!-- ABA 2: PEDIDO / COFRE -->
+    <section id="tab-comprador" class="grid hidden">
       <form id="orderForm" class="card" onsubmit="createOrder(event)">
         <span class="section-tag">Fechamento do Pedido</span>
         <h2 style="margin:0 0 14px; font-size:19px;">Receber em Sua Casa — Cofre Tio Patinhas</h2>
 
         <div class="field">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <label>Loja no Paraguai</label>
-            <a id="storeSiteQuickLink" class="btn-mini" href="https://www.comprasparaguai.com.br/" target="_blank" rel="noopener noreferrer">Abrir site da loja ↗</a>
-          </div>
-          <select id="store" onchange="onStoreChange()">
+          <label for="store">Loja no Paraguai</label>
+          <select id="store">
             <option>Compras Paraguai</option>
             <option>Atacado Connect</option>
             <option>Mega Eletrônicos</option>
             <option>Cellshop</option>
-            <option>Nissei</option>
-            <option>Shopping China</option>
             <option>Outra Loja</option>
           </select>
         </div>
 
-        <div class="field hidden" id="customStoreBox">
-          <label>Nome da loja</label>
-          <input type="text" id="customStore" placeholder="Digite o nome da loja" />
-        </div>
-
         <div class="field">
-          <label>Produto / modelo *</label>
+          <label for="productName">Produto / modelo *</label>
           <input type="text" id="productName" required placeholder="Ex.: Apple iPhone 18 Pro Max 512GB" />
         </div>
 
         <div class="field">
-          <label>Valor do produto em Dólar (US$) *</label>
+          <label for="priceUsd">Valor do produto em Dólar (US$) *</label>
           <input type="number" id="priceUsd" step="0.01" min="0.01" required placeholder="Ex.: 1585.00" oninput="updateSimulation()" />
         </div>
 
-        <div class="field">
-          <label>Forma de pagamento no Cofre Tio Patinhas *</label>
-          <select id="paymentMethod" onchange="updateSimulation()">
-            <option value="pix">Pix (código gerado na hora — 0% taxa extra)</option>
-            <option value="cartao_vista">Cartão à vista (0% taxa extra)</option>
-            <option value="cartao_parcelado">Cartão parcelado (+5% taxa da operadora)</option>
-          </select>
-        </div>
-
-        <h3 style="margin:12px 0 8px; font-size:15px; color:var(--navy-2);">Vendedor de Preferência (Opcional)</h3>
         <div class="row-2">
           <div class="field">
-            <label>Nome do vendedor</label>
-            <input type="text" id="sellerName" placeholder="Ex.: Carlos" />
-          </div>
-          <div class="field">
-            <label>WhatsApp do vendedor</label>
-            <input type="text" id="sellerWhatsapp" placeholder="+595..." />
-          </div>
-        </div>
-
-        <h3 style="margin:12px 0 8px; font-size:15px; color:var(--navy-2);">Dados do Comprador e Endereço de Entrega</h3>
-        <div class="row-2">
-          <div class="field">
-            <label>Quem vai receber *</label>
+            <label for="recipientName">Quem vai receber *</label>
             <input type="text" id="recipientName" required />
           </div>
           <div class="field">
-            <label>Telefone / WhatsApp *</label>
-            <input type="text" id="recipientPhone" required placeholder="Ex.: 45999999999" />
+            <label for="recipientPhone">Telefone / WhatsApp *</label>
+            <input type="text" id="recipientPhone" required placeholder="45999999999" />
           </div>
         </div>
 
-        <div class="field">
-          <label>E-mail do comprador (para receber confirmação e código autenticador) *</label>
-          <input type="email" id="recipientEmail" required placeholder="cliente@email.com" />
-        </div>
-
-        <div class="row-3">
+        <div class="row-2">
           <div class="field">
-            <label>CEP *</label>
-            <input type="text" id="cep" maxlength="9" required placeholder="00000-000" oninput="lookupCep()" />
+            <label for="city">Cidade *</label>
+            <input type="text" id="city" required />
           </div>
-          <div class="field"><label>Cidade *</label><input type="text" id="city" required /></div>
-          <div class="field"><label>UF *</label><input type="text" id="uf" maxlength="2" required /></div>
-        </div>
-        <div id="cepStatus" class="small-note" style="margin-bottom:10px;">Digite o CEP para preencher o endereço automaticamente.</div>
-
-        <div class="row-2">
-          <div class="field"><label>Rua / Avenida *</label><input type="text" id="street" required /></div>
-          <div class="field"><label>Número *</label><input type="text" id="number" required /></div>
+          <div class="field">
+            <label for="uf">UF *</label>
+            <input type="text" id="uf" maxlength="2" required placeholder="PR" />
+          </div>
         </div>
 
-        <div class="row-2">
-          <div class="field"><label>Bairro *</label><input type="text" id="neighborhood" required /></div>
-          <div class="field"><label>Complemento / Ref.</label><input type="text" id="complement" /></div>
-        </div>
-
-        <button type="submit" class="btn-primary">Informar Pagamento e Travar Valor no Cofre</button>
+        <button type="submit" class="btn-primary">Gerar Pedido no Cofre Tio Patinhas</button>
       </form>
 
-      <div>
-        <div class="card summary">
-          <span class="section-tag">Cotação em Tempo Real</span>
-          <h2 style="margin:0 0 12px; font-size:19px;">Simulação Automática (US$ → R$)</h2>
-          <p id="simProduct" style="margin:6px 0; font-size:14px;">Produto: US$ 0.00 (R$ 0,00)</p>
-          <p id="simFee" style="margin:6px 0; font-size:14px;">Taxa de serviço (+25%): US$ 0.00 (R$ 0,00)</p>
-          <p id="simCardFee" style="margin:6px 0; font-size:14px;">Taxa cartão parcelado (+5%): R$ 0,00</p>
-          <div id="simTotal" class="total-highlight">Total no Cofre: US$ 0.00 → R$ 0,00</div>
-          <p id="simSplit" style="margin:6px 0; font-size:13px; color:var(--muted); font-weight:600;">Repasse freteiro (99%): R$ 0,00 | Plataforma (1%): R$ 0,00</p>
-          <p class="small-note" style="margin:8px 0 0;">O código autenticador só é liberado ao cliente após o financeiro confirmar o pagamento.</p>
-        </div>
-
-        <div id="orderReceipt" class="card hidden" style="margin-top:18px; border:2px solid var(--navy);"></div>
+      <div class="card">
+        <span class="section-tag">Simulação</span>
+        <h2 style="margin:0 0 12px; font-size:19px;">Resumo do Valor</h2>
+        <div id="simTotal" class="total-highlight">Total no Cofre: US$ 0.00 → R$ 0,00</div>
+        <p id="simSplit" class="small-note">Repasse freteiro (99%): R$ 0,00 | Plataforma (1%): R$ 0,00</p>
+        <div id="orderResult"></div>
       </div>
-    </div>
-
-    <div id="tab-comparador" class="card hidden">
-      <span class="section-tag">Pesquisa entre Lojas do Paraguai</span>
-      <h2 style="margin:0 0 8px; font-size:20px;">Comparador de Preços (US$ + 25% → R$)</h2>
-      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
-        Adicione os preços encontrados em diferentes lojas do Paraguai para comparar o menor valor e enviar direto para o pedido.
-      </p>
-
-      <form onsubmit="addOffer(event)" class="row-3" style="grid-template-columns: 1.3fr 2fr 1fr auto; align-items:end;">
-        <div class="field" style="margin:0;">
-          <label>Loja *</label>
-          <select id="cmpStore">
-            <option>Compras Paraguai</option>
-            <option>Atacado Connect</option>
-            <option>Mega Eletrônicos</option>
-            <option>Cellshop</option>
-            <option>Nissei</option>
-            <option>Shopping China</option>
-          </select>
-        </div>
-        <div class="field" style="margin:0;">
-          <label>Produto *</label>
-          <input type="text" id="cmpProduct" required placeholder="Ex.: Apple iPhone 18 Pro Max 512GB" />
-        </div>
-        <div class="field" style="margin:0;">
-          <label>Preço (US$) *</label>
-          <input type="number" id="cmpPrice" step="0.01" min="0.01" required placeholder="1585.00" />
-        </div>
-        <button type="submit" class="btn-primary" style="width:auto; padding:10px 16px;">+ Comparar</button>
-      </form>
-
-      <div class="field" style="margin-top:14px; max-width:340px;">
-        <label>Filtrar por produto</label>
-        <input type="text" id="cmpFilter" placeholder="Buscar produto na lista..." oninput="renderComparator()" />
-      </div>
-
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Loja</th>
-              <th>Produto</th>
-              <th>Loja (US$)</th>
-              <th>Total +25% (US$)</th>
-              <th>Estimado em R$</th>
-              <th>Ação</th>
-            </tr>
-          </thead>
-          <tbody id="cmpBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="tab-rastreio" class="card hidden" style="max-width:720px;">
-      <span class="section-tag">Acompanhamento por Etapas</span>
-      <h2 style="margin:0 0 8px; font-size:20px;">Rastreio do Pedido via WhatsApp</h2>
-      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
-        Avise o comprador quando o freteiro retirar e sair a caminho (com previsão de entrega) e quando o pedido chegar para entrega.
-      </p>
-
-      <div class="row-2">
-        <div class="field">
-          <label>Número do pedido</label>
-          <input type="text" id="trkOrderId" placeholder="Ex.: BBPY-123456" oninput="buildTrackingLinks()" />
-        </div>
-        <div class="field">
-          <label>WhatsApp do comprador (DDD + número)</label>
-          <input type="text" id="trkBuyerPhone" placeholder="Ex.: 45999999999" oninput="buildTrackingLinks()" />
-        </div>
-      </div>
-
-      <div class="row-2">
-        <div class="field">
-          <label>Previsão de entrega</label>
-          <input type="text" id="trkForecast" placeholder="Ex.: dia 10/12 (quinta-feira)" oninput="buildTrackingLinks()" />
-        </div>
-        <div class="field">
-          <label>Nome do freteiro (opcional)</label>
-          <input type="text" id="trkCourier" placeholder="Ex.: Marcos" oninput="buildTrackingLinks()" />
-        </div>
-      </div>
-
-      <div id="trackActions" class="track-box">
-        <div style="font-size:13px; font-weight:800; color:#14532d;">MENSAGENS PRONTAS PARA ENVIAR NO WHATSAPP:</div>
-        <p id="trackPreview" style="margin:8px 0; font-size:13.5px; color:#1e293b;"></p>
-        <div id="trackButtons"></div>
-      </div>
-    </div>
+    </section>
 
     <!-- ABA 5: FRETEIRO (CADASTRO E LOGIN COM SENHA) -->
-    <div id="tab-freteiro" class="grid hidden">
+    <section id="tab-freteiro" class="grid hidden">
       <div class="card">
         <span class="section-tag">Portal do Freteiro — Beta Grátis (R$ 0,00/mês)</span>
         <h2 style="margin:0 0 8px; font-size:20px;">Acesso ou Cadastro do Freteiro</h2>
-        <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">
-          Crie seu cadastro com <strong>login e senha</strong> ou entre na sua conta para acompanhar suas rotas e dar baixa nas entregas (<strong>99%</strong> do valor no Cofre Tio Patinhas).
+        <p class="small-note" style="margin:0 0 14px;">
+          Crie seu cadastro com <strong>login e senha</strong> ou entre na sua conta para acompanhar suas rotas e confirmar entregas (<strong>99%</strong> do valor no Cofre Tio Patinhas).
         </p>
 
         <div class="mode-switch">
@@ -901,26 +589,26 @@
 
         <form id="freteiroRegisterForm" onsubmit="registerFreteiro(event)">
           <div class="field">
-            <label>Nome completo *</label>
+            <label for="fName">Nome completo *</label>
             <input type="text" id="fName" required placeholder="Ex.: João da Rota" />
           </div>
           <div class="row-2">
             <div class="field">
-              <label>WhatsApp *</label>
-              <input type="text" id="fWpp" required placeholder="Ex.: 45999999999" />
+              <label for="fWpp">WhatsApp *</label>
+              <input type="text" id="fWpp" required placeholder="45999999999" />
             </div>
             <div class="field">
-              <label>Cidades da rota</label>
-              <input type="text" id="fRoutes" placeholder="Ex.: Foz do Iguaçu, Cascavel..." />
+              <label for="fRoutes">Cidades da rota</label>
+              <input type="text" id="fRoutes" placeholder="Foz do Iguaçu, Cascavel..." />
             </div>
           </div>
           <div class="row-2">
             <div class="field">
-              <label>Login (usuário ou e-mail) *</label>
+              <label for="fLogin">Login (usuário ou e-mail) *</label>
               <input type="text" id="fLogin" required placeholder="Ex.: joaorota" />
             </div>
             <div class="field">
-              <label>Senha *</label>
+              <label for="fPassword">Senha *</label>
               <input type="password" id="fPassword" required minlength="4" placeholder="Crie uma senha" />
             </div>
           </div>
@@ -929,11 +617,11 @@
 
         <form id="freteiroLoginForm" class="hidden" onsubmit="loginFreteiro(event)">
           <div class="field">
-            <label>Login (usuário ou e-mail) *</label>
+            <label for="loginUser">Login (usuário ou e-mail) *</label>
             <input type="text" id="loginUser" required placeholder="Digite seu login" />
           </div>
           <div class="field">
-            <label>Senha *</label>
+            <label for="loginPass">Senha *</label>
             <input type="password" id="loginPass" required placeholder="Digite sua senha" />
           </div>
           <button type="submit" class="btn-green">Entrar na Conta do Freteiro</button>
@@ -942,98 +630,33 @@
         <div id="freteiroMsg" class="msg hidden"></div>
       </div>
 
-      <div class="card summary">
+      <div class="card">
         <span class="section-tag">Sessão do Parceiro</span>
         <h2 style="margin:0 0 10px; font-size:19px;">Status da Conta de Freteiro</h2>
-        <div id="freteiroSessionBox" class="small-note">Nenhum freteiro conectado no momento. Cadastre-se ou faça login ao lado.</div>
+        <div id="freteiroSessionBox"></div>
       </div>
-    </div>
+    </section>
 
-    <div id="tab-baixa" class="card hidden" style="max-width:540px;">
+    <!-- ABA 6: CONFIRMAR ENTREGA -->
+    <section id="tab-baixa" class="card hidden" style="max-width:540px;">
       <span class="section-tag">Liberação Segura</span>
       <h2 style="margin:0 0 8px; font-size:20px;">Baixa de Entrega — Cofre Tio Patinhas</h2>
-      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
+      <p class="small-note" style="margin:0 0 16px;">
         Informe o número do pedido e o código autenticador de 4 dígitos dado pelo comprador após conferir o produto.
       </p>
       <form onsubmit="confirmDelivery(event)">
-        <div class="field"><label>Número do pedido *</label><input type="text" id="lookupId" required placeholder="Ex.: BBPY-123456" /></div>
-        <div class="field"><label>Código autenticador de 4 dígitos do comprador *</label><input type="text" id="lookupCode" maxlength="4" required placeholder="0000" style="font-size:20px; letter-spacing:5px; font-weight:700;" /></div>
+        <div class="field">
+          <label for="lookupId">Número do pedido *</label>
+          <input type="text" id="lookupId" required placeholder="Ex.: BBPY-123456" />
+        </div>
+        <div class="field">
+          <label for="lookupCode">Código autenticador de 4 dígitos *</label>
+          <input type="text" id="lookupCode" maxlength="4" required placeholder="0000" style="font-size:20px; letter-spacing:5px; font-weight:700;" />
+        </div>
         <button type="submit" class="btn-green">Validar Código e Encerrar Operação (99%)</button>
       </form>
       <div id="baixaMsg" class="msg hidden"></div>
-    </div>
-
-    <div id="tab-posvenda" class="grid hidden">
-      <form class="card" onsubmit="saveReview(event)">
-        <span class="section-tag">Pós-Venda</span>
-        <h2 style="margin:0 0 8px; font-size:19px;">Avaliação do Pedido Entregue</h2>
-        <p class="small-note" style="margin:0 0 14px;">Avalie separadamente o produto, o prazo de entrega e o atendimento do freteiro.</p>
-
-        <div class="row-2">
-          <div class="field">
-            <label>Número do pedido *</label>
-            <input type="text" id="revOrderId" required placeholder="Ex.: BBPY-123456" oninput="updateReviewInviteLink()" />
-          </div>
-          <div class="field">
-            <label>WhatsApp do comprador (opcional)</label>
-            <input type="text" id="revBuyerPhone" placeholder="Ex.: 45999999999" oninput="updateReviewInviteLink()" />
-          </div>
-        </div>
-
-        <div class="row-3" style="grid-template-columns: 1fr 1fr 1fr;">
-          <div class="field">
-            <label>Produto (1 a 5) *</label>
-            <select id="revProduct">
-              <option value="5">5 ★ — Perfeito</option>
-              <option value="4">4 ★ — Bom</option>
-              <option value="3">3 ★ — Regular</option>
-              <option value="2">2 ★ — Ruim</option>
-              <option value="1">1 ★ — Péssimo</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Prazo entrega (1 a 5) *</label>
-            <select id="revDeadline">
-              <option value="5">5 ★ — No prazo</option>
-              <option value="4">4 ★ — Quase no prazo</option>
-              <option value="3">3 ★ — Atrasou pouco</option>
-              <option value="2">2 ★ — Atrasou muito</option>
-              <option value="1">1 ★ — Muito atrasado</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Freteiro (1 a 5) *</label>
-            <select id="revCourier">
-              <option value="5">5 ★ — Excelente</option>
-              <option value="4">4 ★ — Muito bom</option>
-              <option value="3">3 ★ — Ok</option>
-              <option value="2">2 ★ — Fraco</option>
-              <option value="1">1 ★ — Ruim</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Comentário do pós-venda (opcional)</label>
-          <textarea id="revComment" rows="2" placeholder="Como foi o produto, a entrega e o atendimento do freteiro?"></textarea>
-        </div>
-
-        <button type="submit" class="btn-primary">Registrar Avaliação do Pós-Venda</button>
-
-        <div id="reviewInviteBox" class="track-box" style="margin-top:14px;">
-          <div style="font-size:12px; font-weight:800; color:#14532d;">PEDIR AVALIAÇÃO NO WHATSAPP APÓS A ENTREGA</div>
-          <p id="reviewInvitePreview" class="small-note" style="margin:6px 0;"></p>
-          <div id="reviewInviteBtn"></div>
-        </div>
-      </form>
-
-      <div class="card summary">
-        <span class="section-tag">Qualidade da Operação</span>
-        <h2 style="margin:0 0 10px; font-size:19px;">Resumo das Avaliações</h2>
-        <div id="reviewStats" class="total-highlight">Média geral: — (0 avaliações)</div>
-        <div id="reviewList"></div>
-      </div>
-    </div>
+    </section>
   </div>
 
   <script>
@@ -1045,166 +668,25 @@
     };
 
     const CATALOG = [
-      { sku: "71208", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 1TB", priceUsd: 2049.99 },
-      { sku: "71155", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 512GB", priceUsd: 1585.00 },
-      { sku: "1430868", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 256GB", priceUsd: 1375.00 },
-      { sku: "56615", category: "Games & VR", imgUrl: "", store: "Compras Paraguai", name: "Óculos Realidade Virtual Meta Quest 3S 128GB", priceUsd: 345.00 },
-      { sku: "1350562", category: "Informática & Energia", imgUrl: "", store: "Compras Paraguai", name: "Estação de Energia Portátil Oukitel P5000 Pro 3600W/5120Wh", priceUsd: 2344.00 },
-      { sku: "LAT-KHAMRAH", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Khamrah EDP Unissex 100ml", priceUsd: 20.00 }
+      { sku: "71208", category: "Smartphones", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 1TB", priceUsd: 2049.99 },
+      { sku: "71155", category: "Smartphones", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 512GB", priceUsd: 1585.00 },
+      { sku: "1430868", category: "Smartphones", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 256GB", priceUsd: 1375.00 },
+      { sku: "56615", category: "Games & VR", store: "Compras Paraguai", name: "Óculos Realidade Virtual Meta Quest 3S 128GB", priceUsd: 345.00 },
+      { sku: "1350562", category: "Informática & Energia", store: "Compras Paraguai", name: "Estação de Energia Portátil Oukitel P5000 Pro 3600W/5120Wh", priceUsd: 2344.00 },
+      { sku: "LAT-KHAMRAH", category: "Perfumes", store: "Compras Paraguai", name: "Perfume Lattafa Khamrah EDP Unissex 100ml", priceUsd: 20.00 }
     ];
 
-    const categories = ["Todos", ...Array.from(new Set(CATALOG.map(p => p.category)))];
+    let categories = ["Todos", ...Array.from(new Set(CATALOG.map(p => p.category)))];
     let selectedCategory = "Todos";
-
     const orders = [];
-    const offers = [];
-    const reviews = [];
-    let lastCepConsulted = "";
 
     const FRETEIROS_KEY = "bbpy_freteiros_v1";
     const FRETEIRO_SESSION_KEY = "bbpy_freteiro_sessao_v1";
 
-    function loadFreteiros() {
-      try {
-        const raw = localStorage.getItem(FRETEIROS_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveFreteiros(list) {
-      try {
-        localStorage.setItem(FRETEIROS_KEY, JSON.stringify(list));
-      } catch {}
-    }
-
-    function getLoggedFreteiro() {
-      try {
-        const raw = localStorage.getItem(FRETEIRO_SESSION_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch {
-        return null;
-      }
-    }
-
-    function setLoggedFreteiro(userObj) {
-      try {
-        if (userObj) {
-          localStorage.setItem(FRETEIRO_SESSION_KEY, JSON.stringify(userObj));
-        } else {
-          localStorage.removeItem(FRETEIRO_SESSION_KEY);
-        }
-      } catch {}
-      renderFreteiroSession();
-    }
-
-    function switchFreteiroMode(mode) {
-      const isReg = mode === "register";
-      document.getElementById("freteiroRegisterForm").classList.toggle("hidden", !isReg);
-      document.getElementById("freteiroLoginForm").classList.toggle("hidden", isReg);
-      document.getElementById("modeRegisterBtn").classList.toggle("active", isReg);
-      document.getElementById("modeLoginBtn").classList.toggle("active", !isReg);
-      document.getElementById("freteiroMsg").classList.add("hidden");
-    }
-
-    function registerFreteiro(e) {
-      e.preventDefault();
-      const name = document.getElementById("fName").value.trim();
-      const wpp = document.getElementById("fWpp").value.trim();
-      const routes = document.getElementById("fRoutes").value.trim();
-      const login = document.getElementById("fLogin").value.trim().toLowerCase();
-      const password = document.getElementById("fPassword").value;
-
-      const msg = document.getElementById("freteiroMsg");
-      msg.className = "msg";
-
-      if (!name || !wpp || !login || !password) {
-        msg.classList.add("err");
-        msg.textContent = "Preencha nome, WhatsApp, login e senha.";
-        msg.classList.remove("hidden");
-        return;
-      }
-
-      const list = loadFreteiros();
-      if (list.some(f => f.login === login)) {
-        msg.classList.add("err");
-        msg.textContent = "Esse login já está em uso. Escolha outro login ou clique em 'Já Tenho Conta (Entrar)'.";
-        msg.classList.remove("hidden");
-        return;
-      }
-
-      const novo = { name, wpp, routes, login, password };
-      list.push(novo);
-      saveFreteiros(list);
-      setLoggedFreteiro({ name, wpp, routes, login });
-
-      msg.classList.add("ok");
-      msg.textContent = `Cadastro criado com sucesso para ${name} (login:${login}). Você já está conectado!`;
-      msg.classList.remove("hidden");
-      document.getElementById("freteiroRegisterForm").reset();
-    }
-
-    function loginFreteiro(e) {
-      e.preventDefault();
-      const login = document.getElementById("loginUser").value.trim().toLowerCase();
-      const password = document.getElementById("loginPass").value;
-      const msg = document.getElementById("freteiroMsg");
-      msg.className = "msg";
-
-      const list = loadFreteiros();
-      const found = list.find(f => f.login === login && f.password === password);
-      if (!found) {
-        msg.classList.add("err");
-        msg.textContent = "Login ou senha inválidos. Verifique os dados ou crie seu cadastro.";
-        msg.classList.remove("hidden");
-        return;
-      }
-
-      setLoggedFreteiro({ name: found.name, wpp: found.wpp, routes: found.routes, login: found.login });
-      msg.classList.add("ok");
-      msg.textContent = `Bem-vindo de volta, ${found.name}!`;
-      msg.classList.remove("hidden");
-      document.getElementById("freteiroLoginForm").reset();
-    }
-
-    function logoutFreteiro() {
-      setLoggedFreteiro(null);
-      const msg = document.getElementById("freteiroMsg");
-      msg.className = "msg info";
-      msg.textContent = "Você saiu da conta do freteiro.";
-      msg.classList.remove("hidden");
-    }
-
-    function renderFreteiroSession() {
-      const box = document.getElementById("freteiroSessionBox");
-      const sess = getLoggedFreteiro();
-      if (!sess) {
-        box.innerHTML = `<p class="small-note" style="margin:0;">Nenhum freteiro conectado no momento. Crie seu cadastro ou faça login ao lado.</p>`;
-        return;
-      }
-
-      const baixaBtn = Array.from(document.querySelectorAll(".tab-btn")).find(b => b.textContent.includes("Confirmar Entrega"));
-      box.innerHTML = `
-        <div class="logged-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <strong>${escapeAttr(sess.name)}</strong>
-            <span class="badge-best">Conectado</span>
-          </div>
-          <p style="margin:6px 0 2px; font-size:13px;"><strong>Login:</strong> ${escapeAttr(sess.login)}</p>
-          <p style="margin:2px 0; font-size:13px;"><strong>WhatsApp:</strong> ${escapeAttr(sess.wpp)}</p>
-          <p style="margin:2px 0 10px; font-size:13px;"><strong>Rotas:</strong> ${escapeAttr(sess.routes || "Não informadas")}</p>
-          <button type="button" class="btn-mini" onclick="openTab('baixa', document.querySelectorAll('.tab-btn')[5])">Ir para Confirmar Entrega (99%)</button>
-          <button type="button" class="btn-secondary" style="margin-left:6px;" onclick="logoutFreteiro()">Sair</button>
-        </div>
-      `;
-    }
-
     function fmtUsd(v) { return "US$ " + Number(v || 0).toFixed(2); }
     function fmtBrl(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
-    function escapeAttr(str) {
+    function esc(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/"/g, "&quot;")
@@ -1213,43 +695,26 @@
         .replace(/>/g, "&gt;");
     }
 
-    function openTab(tab, btn) {
-      ["vitrine", "comprador", "comparador", "rastreio", "freteiro", "baixa", "posvenda"].forEach(t => {
-        const el = document.getElementById("tab-" + t);
-        if (el) el.classList.add("hidden");
+    function openTab(tabName, clickedBtn) {
+      ["vitrine", "comprador", "freteiro", "baixa"].forEach(t => {
+        const sec = document.getElementById("tab-" + t);
+        if (sec) sec.classList.add("hidden");
       });
-      const target = document.getElementById("tab-" + tab);
-      if (target) target.classList.remove("hidden");
+      const activeSec = document.getElementById("tab-" + tabName);
+      if (activeSec) activeSec.classList.remove("hidden");
 
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (btn) {
-        btn.classList.add("active");
-      } else {
-        const matched = Array.from(document.querySelectorAll(".tab-btn")).find(b =>
-          (tab === "vitrine" && b.textContent.includes("Vitrine")) ||
-          (tab === "comprador" && b.textContent.includes("Fazer Pedido")) ||
-          (tab === "comparador" && b.textContent.includes("Comparador")) ||
-          (tab === "rastreio" && b.textContent.includes("Rastreio")) ||
-          (tab === "freteiro" && b.textContent.includes("Freteiro")) ||
-          (tab === "baixa" && b.textContent.includes("Confirmar Entrega")) ||
-          (tab === "posvenda" && b.textContent.includes("Pós-Venda"))
-        );
-        if (matched) matched.classList.add("active");
-      }
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName || btn === clickedBtn);
+      });
 
-      if (tab === "rastreio") buildTrackingLinks();
-      if (tab === "freteiro") renderFreteiroSession();
-      if (tab === "posvenda") {
-        updateReviewInviteLink();
-        renderReviews();
-      }
+      if (tabName === "freteiro") renderFreteiroSession();
     }
 
     function renderCategoryPills() {
       const box = document.getElementById("catPills");
       box.innerHTML = categories.map(cat => {
-        const isAct = selectedCategory === cat ? "active" : "";
-        return `<button type="button" class="cat-pill ${isAct}" data-cat="${escapeAttr(cat)}" onclick="selectCategory(this.dataset.cat)">${escapeAttr(cat)}</button>`;
+        const act = selectedCategory === cat ? "active" : "";
+        return `<button type="button" class="cat-pill ${act}" data-cat="${esc(cat)}" onclick="selectCategory(this.dataset.cat)">${esc(cat)}</button>`;
       }).join("");
     }
 
@@ -1264,48 +729,40 @@
       const q = (document.getElementById("prodSearch").value || "").trim().toLowerCase();
       const grid = document.getElementById("productsGrid");
 
-      const filtered = CATALOG.filter(item => {
+      const list = CATALOG.filter(item => {
         const matchCat = selectedCategory === "Todos" || item.category === selectedCategory;
-        const matchText = !q ||
+        const matchQ = !q ||
           item.name.toLowerCase().includes(q) ||
           item.store.toLowerCase().includes(q) ||
           item.category.toLowerCase().includes(q) ||
-          (item.sku && item.sku.toLowerCase().includes(q));
-        return matchCat && matchText;
+          String(item.sku || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
       });
 
-      if (!filtered.length) {
+      if (!list.length) {
         grid.innerHTML = `<p class="small-note">Nenhum produto encontrado para o filtro atual.</p>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
-        const brlWithService = item.priceUsd * 1.25 * rate;
-        const storeUrl = STORE_URLS[item.store] || "https://www.comprasparaguai.com.br/";
-        const safeName = escapeAttr(item.name);
-        const safeStore = escapeAttr(item.store);
-        const safeCat = escapeAttr(item.category);
-        const safeSku = escapeAttr(item.sku || "");
-
-        const imgHtml = item.imgUrl
-          ? `<img src="${escapeAttr(item.imgUrl)}" alt="${safeName}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span style="display:none; font-size:11.5px; font-weight:700; color:#64748b; padding:10px; text-align:center;">Cód. ${safeSku}</span>`
-          : `<span style="font-size:11.5px; font-weight:700; color:#475569; padding:10px; text-align:center; line-height:1.4;">${safeCat}<br>Cód. ${safeSku}</span>`;
-
+      grid.innerHTML = list.map(item => {
+        const totalBrl = item.priceUsd * 1.25 * rate;
+        const url = STORE_URLS[item.store] || "https://www.comprasparaguai.com.br/";
         return `
           <div class="prod-card">
             <div>
               <div class="prod-photo">
-                ${imgHtml}${item.sku ? `<span class="prod-sku">Cód. ${safeSku}</span>` : ""}
+                <span style="font-size:12px; font-weight:700; color:#475569;">${esc(item.category)}</span>
+                ${item.sku ? `<span class="prod-sku">Cód. ${esc(item.sku)}</span>` : ""}
               </div>
               <div class="prod-top">
-                <span>${safeCat}</span>
-                <a class="prod-store" href="${storeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${safeStore} ↗</a>
+                <span>${esc(item.category)}</span>
+                <a class="prod-store" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.store)} ↗</a>
               </div>
-              <h3 class="prod-title">${safeName}</h3>
+              <h3 class="prod-title">${esc(item.name)}</h3>
               <div class="price-usd-small">Loja: ${fmtUsd(item.priceUsd)} (+25% serviço)</div>
-              <div class="price-brl-big">${fmtBrl(brlWithService)}</div>
+              <div class="price-brl-big">${fmtBrl(totalBrl)}</div>
             </div>
-            <button type="button" class="btn-home-cta" data-store="${safeStore}" data-name="${safeName}" data-usd="${item.priceUsd}" onclick="goToOrderFromShowcase(this.dataset.store, this.dataset.name, Number(this.dataset.usd))">
+            <button type="button" class="btn-home-cta" data-store="${esc(item.store)}" data-name="${esc(item.name)}" data-usd="${item.priceUsd}" onclick="buyFromShowcase(this.dataset.store, this.dataset.name, Number(this.dataset.usd))">
               Compre já
             </button>
           </div>
@@ -1313,426 +770,238 @@
       }).join("");
     }
 
-    function goToOrderFromShowcase(store, productName, priceUsd) {
-      const storeSelect = document.getElementById("store");
-      const hasOpt = Array.from(storeSelect.options).some(o => o.value === store);
-      if (hasOpt) {
-        storeSelect.value = store;
-        onStoreChange();
-      } else {
-        storeSelect.value = "Outra Loja";
-        onStoreChange();
-        document.getElementById("customStore").value = store;
-      }
-      document.getElementById("productName").value = productName;
-      document.getElementById("priceUsd").value = Number(priceUsd).toFixed(2);
+    function buyFromShowcase(store, name, usd) {
+      const storeEl = document.getElementById("store");
+      const exists = Array.from(storeEl.options).some(o => o.value === store);
+      storeEl.value = exists ? store : "Outra Loja";
+      document.getElementById("productName").value = name;
+      document.getElementById("priceUsd").value = Number(usd).toFixed(2);
       updateSimulation();
-
-      const buyerTabBtn = Array.from(document.querySelectorAll(".tab-btn")).find(b => b.textContent.includes("Fazer Pedido"));
-      openTab("comprador", buyerTabBtn);
+      openTab("comprador");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function onStoreChange() {
-      const val = document.getElementById("store").value;
-      document.getElementById("customStoreBox").classList.toggle("hidden", val !== "Outra Loja");
-      const quickLink = document.getElementById("storeSiteQuickLink");
-      if (STORE_URLS[val]) {
-        quickLink.href = STORE_URLS[val];
-        quickLink.classList.remove("hidden");
-      } else {
-        quickLink.classList.add("hidden");
-      }
-    }
-
-    async function lookupCep() {
-      const rawCep = document.getElementById("cep").value.replace(/\D/g, "");
-      const statusEl = document.getElementById("cepStatus");
-      if (rawCep.length !== 8) {
-        statusEl.textContent = "Digite os 8 números do CEP para preencher automaticamente.";
-        return;
-      }
-      if (rawCep === lastCepConsulted) return;
-      lastCepConsulted = rawCep;
-      statusEl.textContent = "Buscando CEP...";
-
-      try {
-        const res = await fetch(`https://viacep.com.br/ws/${rawCep}/json/`);
-        const data = await res.json();
-        if (data.erro) {
-          statusEl.textContent = "CEP não encontrado. Preencha os campos manualmente.";
-          return;
-        }
-        document.getElementById("street").value = data.logradouro || "";
-        document.getElementById("neighborhood").value = data.bairro || "";
-        document.getElementById("city").value = data.localidade || "";
-        document.getElementById("uf").value = (data.uf || "").toUpperCase();
-        statusEl.textContent = "Endereço preenchido automaticamente via CEP!";
-      } catch {
-        statusEl.textContent = "Não foi possível consultar o CEP agora. Preencha manualmente.";
-      }
-    }
-
-    function computeTotals(priceUsd, rate, paymentMethod) {
-      const baseUsd = Math.max(0, Number(priceUsd) || 0);
-      const serviceUsd = baseUsd * 0.25;
-      const subtotalUsd = baseUsd + serviceUsd;
-      const subtotalBrl = subtotalUsd * rate;
-      const cardFeeBrl = paymentMethod === "cartao_parcelado" ? subtotalBrl * 0.05 : 0;
-      const totalBrl = subtotalBrl + cardFeeBrl;
-      const netFreteiroBrl = totalBrl * 0.99;
-      const platformFeeBrl = totalBrl * 0.01;
-      return { baseUsd, serviceUsd, subtotalUsd, subtotalBrl, cardFeeBrl, totalBrl, netFreteiroBrl, platformFeeBrl };
-    }
-
     function updateSimulation() {
-      const price = Math.max(0, parseFloat(document.getElementById("priceUsd").value) || 0);
+      const usd = Math.max(0, parseFloat(document.getElementById("priceUsd").value) || 0);
       const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
-      const method = document.getElementById("paymentMethod").value;
-      const t = computeTotals(price, rate, method);
-
-      document.getElementById("simProduct").textContent = `Produto: ${fmtUsd(t.baseUsd)} (${fmtBrl(t.baseUsd * rate)})`;
-      document.getElementById("simFee").textContent = `Taxa de serviço (+25%): ${fmtUsd(t.serviceUsd)} (${fmtBrl(t.serviceUsd * rate)})`;
-      document.getElementById("simCardFee").textContent = `Taxa cartão parcelado (+5%): ${fmtBrl(t.cardFeeBrl)}`;
-      document.getElementById("simTotal").textContent = `Total no Cofre: ${fmtUsd(t.subtotalUsd)} →${fmtBrl(t.totalBrl)}`;
-      document.getElementById("simSplit").textContent = `Repasse freteiro (99%): ${fmtBrl(t.netFreteiroBrl)} \vert{} Plataforma (1\%):${fmtBrl(t.platformFeeBrl)}`;
-    }
-
-    function normalizeBrPhone(raw) {
-      const digits = String(raw || "").replace(/\D/g, "");
-      if (!digits) return "5545991573102";
-      if (digits.startsWith("55")) return digits;
-      return "55" + digits;
-    }
-
-    function buildTrackingLinks() {
-      const orderId = (document.getElementById("trkOrderId").value || "BBPY-000000").trim().toUpperCase();
-      const phone = normalizeBrPhone(document.getElementById("trkBuyerPhone").value);
-      const forecast = (document.getElementById("trkForecast").value || "em breve").trim();
-      const courier = (document.getElementById("trkCourier").value || "Nosso freteiro").trim();
-
-      const msgOnWay = `Busca Busca PY — Pedido ${orderId}:${courier} retirou o seu pedido e já está a caminho. Previsão de entrega: ${forecast}. (Cofre Tio Patinhas)`;
-      const msgArrived = `Busca Busca PY — Pedido ${orderId}: Seu pedido chegou!${courier} está pronto para realizar a entrega. Tenha em mãos o seu código autenticador de 4 dígitos para liberar no Cofre Tio Patinhas.`;
-
-      document.getElementById("trackPreview").innerHTML =
-        `<strong>1) A caminho:</strong> "${escapeAttr(msgOnWay)}"<br><br><strong>2) Chegou:</strong> "${escapeAttr(msgArrived)}"`;
-
-      document.getElementById("trackButtons").innerHTML = `
-        <a class="btn-wpp-step" href="https://wa.me/${phone}?text=${encodeURIComponent(msgOnWay)}" target="_blank" rel="noopener noreferrer">Enviar WhatsApp: A Caminho / Previsão</a>
-        <a class="btn-wpp-step" href="https://wa.me/${phone}?text=${encodeURIComponent(msgArrived)}" target="_blank" rel="noopener noreferrer">Enviar WhatsApp: Seu Pedido Chegou</a>
-      `;
-    }
-
-    function updateReviewInviteLink() {
-      const orderId = (document.getElementById("revOrderId").value || "BBPY-000000").trim().toUpperCase();
-      const phone = normalizeBrPhone(document.getElementById("revBuyerPhone").value);
-      const inviteText = `Busca Busca PY — Pós-venda do pedido ${orderId}: Como foi sua experiência? Avalie de 1 a 5: 1) Produto, 2) Prazo de entrega e 3) Atendimento do freteiro.`;
-      document.getElementById("reviewInvitePreview").textContent = `"${inviteText}"`;
-      document.getElementById("reviewInviteBtn").innerHTML = `
-        <a class="btn-wpp-step" href="https://wa.me/${phone}?text=${encodeURIComponent(inviteText)}" target="_blank" rel="noopener noreferrer">Enviar Convite de Avaliação no WhatsApp</a>
-      `;
-    }
-
-    function saveReview(e) {
-      e.preventDefault();
-      const orderId = document.getElementById("revOrderId").value.trim().toUpperCase();
-      const productScore = Number(document.getElementById("revProduct").value);
-      const deadlineScore = Number(document.getElementById("revDeadline").value);
-      const courierScore = Number(document.getElementById("revCourier").value);
-      const comment = document.getElementById("revComment").value.trim();
-
-      reviews.unshift({
-        orderId,
-        productScore,
-        deadlineScore,
-        courierScore,
-        avg: ((productScore + deadlineScore + courierScore) / 3).toFixed(1),
-        comment
-      });
-
-      document.getElementById("revComment").value = "";
-      renderReviews();
-    }
-
-    function renderReviews() {
-      const statsEl = document.getElementById("reviewStats");
-      const listEl = document.getElementById("reviewList");
-
-      if (!reviews.length) {
-        statsEl.textContent = "Média geral: — (0 avaliações)";
-        listEl.innerHTML = `<p class="small-note">Nenhuma avaliação registrada ainda.</p>`;
-        return;
-      }
-
-      const avgProd = (reviews.reduce((s, r) => s + r.productScore, 0) / reviews.length).toFixed(1);
-      const avgDead = (reviews.reduce((s, r) => s + r.deadlineScore, 0) / reviews.length).toFixed(1);
-      const avgCour = (reviews.reduce((s, r) => s + r.courierScore, 0) / reviews.length).toFixed(1);
-      const avgAll = ((Number(avgProd) + Number(avgDead) + Number(avgCour)) / 3).toFixed(1);
-
-      statsEl.textContent = `Média geral: ${avgAll} ★ (${reviews.length} avaliação${reviews.length > 1 ? "ões" : ""})`;
-
-      listEl.innerHTML = `
-        <p style="margin:6px 0 12px; font-size:13px; color:var(--muted);">
-          <strong>Produto:</strong> ${avgProd} ★ | <strong>Prazo:</strong> ${avgDead} ★ \vert{} <strong>Freteiro:</strong>${avgCour} ★
-        </p>
-      ` + reviews.map(r => `
-        <div class="review-item">
-          <div style="display:flex; justify-content:space-between;">
-            <strong>Pedido ${escapeAttr(r.orderId)}</strong>
-            <span class="badge-best">Média ${r.avg} ★</span>
-          </div>
-          <p style="margin:6px 0 2px;">Produto: <strong>${r.productScore}★</strong> • Prazo: <strong>${r.deadlineScore}★</strong> • Freteiro: <strong>${r.courierScore}★</strong></p>${r.comment ? `<p style="margin:4px 0 0; color:var(--muted);">"${escapeAttr(r.comment)}"</p>` : ""}
-        </div>
-      `).join("");
-    }
-
-    function addOffer(e) {
-      e.preventDefault();
-      const store = document.getElementById("cmpStore").value;
-      const product = document.getElementById("cmpProduct").value.trim();
-      const priceUsd = Math.max(0, parseFloat(document.getElementById("cmpPrice").value) || 0);
-      if (!product || priceUsd <= 0) return;
-
-      offers.push({ store, product, priceUsd });
-      document.getElementById("cmpPrice").value = "";
-      renderComparator();
-    }
-
-    function useOfferInOrder(idx) {
-      const item = offers[idx];
-      if (!item) return;
-      goToOrderFromShowcase(item.store, item.product, item.priceUsd);
-    }
-
-    function renderComparator() {
-      const filter = (document.getElementById("cmpFilter").value || "").trim().toLowerCase();
-      const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
-      const tbody = document.getElementById("cmpBody");
-
-      const list = offers
-        .map((o, idx) => ({ ...o, idx }))
-        .filter(o => !filter || o.product.toLowerCase().includes(filter) || o.store.toLowerCase().includes(filter))
-        .sort((a, b) => a.priceUsd - b.priceUsd);
-
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Nenhuma oferta cadastrada ainda. Adicione os preços encontrados nas lojas do Paraguai acima.</td></tr>`;
-        return;
-      }
-
-      const cheapestUsd = list[0].priceUsd;
-
-      tbody.innerHTML = list.map(o => {
-        const totalUsd = o.priceUsd * 1.25;
-        const totalBrl = totalUsd * rate;
-        const isBest = o.priceUsd === cheapestUsd;
-        return `
-          <tr class="${isBest ? "best-row" : ""}">
-            <td><strong>${escapeAttr(o.store)}</strong>${isBest ? '<span class="badge-best">Menor preço</span>' : ""}</td>
-            <td>${escapeAttr(o.product)}</td>
-            <td>${fmtUsd(o.priceUsd)}</td>
-            <td>${fmtUsd(totalUsd)}</td>
-            <td><strong>${fmtBrl(totalBrl)}</strong></td>
-            <td><button type="button" class="btn-mini" onclick="useOfferInOrder(${o.idx})">Pedir este</button></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function refreshAll() {
-      renderShowcase();
-      updateSimulation();
-      renderComparator();
-    }
-
-    function crc16Ccitt(str) {
-      let crc = 0xFFFF;
-      for (let i = 0; i < str.length; i++) {
-        crc ^= str.charCodeAt(i) << 8;
-        for (let bit = 0; bit < 8; bit++) {
-          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
-          crc &= 0xFFFF;
-        }
-      }
-      return crc.toString(16).toUpperCase().padStart(4, "0");
-    }
-
-    function emvField(id, value) {
-      const v = String(value);
-      return id + String(v.length).padStart(2, "0") + v;
-    }
-
-    function buildPixPayload(pixKey, merchantName, merchantCity, amountBrl, txid) {
-      const cleanKey = (pixKey || "45991573102").trim();
-      const gui = emvField("00", "br.gov.bcb.pix");
-      const keyField = emvField("01", cleanKey);
-      const merchantAccountInfo = emvField("26", gui + keyField);
-
-      const cleanMerchant = (merchantName || "COFRE TIO PATINHAS")
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^A-Za-z0-9 ]/g, "").substring(0, 25).toUpperCase() || "COFRE TIO PATINHAS";
-
-      const cleanCity = (merchantCity || "FOZ DO IGUACU")
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^A-Za-z0-9 ]/g, "").substring(0, 15).toUpperCase() || "FOZ DO IGUACU";
-
-      const amountStr = Number(amountBrl || 0).toFixed(2);
-      const addDataField = emvField("62", emvField("05", (txid || "BBPY").replace(/[^A-Za-z0-9]/g, "").substring(0, 25) || "BBPY"));
-
-      const payloadWithoutCrc =
-        emvField("00", "01") +
-        merchantAccountInfo +
-        emvField("52", "0000") +
-        emvField("53", "986") +
-        emvField("54", amountStr) +
-        emvField("58", "BR") +
-        emvField("59", cleanMerchant) +
-        emvField("60", cleanCity) +
-        addDataField +
-        "6304";
-
-      return payloadWithoutCrc + crc16Ccitt(payloadWithoutCrc);
-    }
-
-    function copyText(text, labelMsg) {
-      navigator.clipboard?.writeText(text);
-      alert(labelMsg || "Copiado com sucesso!");
-    }
-
-    function buildBuyerEmailBody(order) {
-      return [
-        `Olá, ${order.recipientName || "cliente"}!`,
-        ``,
-        `O financeiro confirmou o pagamento do seu pedido ${order.id} no Cofre Tio Patinhas (${fmtBrl(order.lockedBrl)} —${order.product}).`,
-        ``,
-        `SEU CÓDIGO AUTENTICADOR DE 4 DÍGITOS: ${order.code}`,
-        ``,
-        `ATENÇÃO IMPORTANTE — LEIA ANTES DE ENTREGAR:`,
-        `Este código é a sua CHAVE de liberação no Cofre Tio Patinhas.`,
-        `NÃO PASSE NEM INFORME este código ao freteiro antes de conferir pessoalmente e ter certeza de que o produto está tudo em ordem (modelo, lacre/estado e funcionamento).`,
-        `Assim que você informar esse número na entrega, a operação é encerrada e o pagamento é liberado.`,
-        ``,
-        `Busca Busca PY — buscabuscapy.com.br`
-      ].join("\n");
-    }
-
-    function confirmFinancialPayment(orderId) {
-      const order = orders.find(o => o.id === orderId);
-      if (!order) return;
-      order.status = "PAGO_CODIGO_LIBERADO";
-      renderOrderReceipt(order);
+      const totalUsd = usd * 1.25;
+      const totalBrl = totalUsd * rate;
+      document.getElementById("simTotal").textContent = `Total no Cofre: ${fmtUsd(totalUsd)} → ${fmtBrl(totalBrl)}`;
+      document.getElementById("simSplit").textContent = `Repasse freteiro (99%): ${fmtBrl(totalBrl * 0.99)} | Plataforma (1%): ${fmtBrl(totalBrl * 0.01)}`;
     }
 
     function createOrder(e) {
       e.preventDefault();
-      const price = Math.max(0, parseFloat(document.getElementById("priceUsd").value) || 0);
+      const usd = Math.max(0, parseFloat(document.getElementById("priceUsd").value) || 0);
       const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
-      const method = document.getElementById("paymentMethod").value;
-      if (price <= 0) return;
+      if (usd <= 0) return;
 
-      const t = computeTotals(price, rate, method);
-      const storeSel = document.getElementById("store").value;
-      const storeName = storeSel === "Outra Loja" ? (document.getElementById("customStore").value.trim() || "Outra Loja") : storeSel;
-
-      const orderId = "BBPY-" + Math.floor(100000 + Math.random() * 900000);
-      const recipientName = document.getElementById("recipientName").value.trim();
-      const buyerPhone = document.getElementById("recipientPhone").value.trim();
-      const buyerEmail = document.getElementById("recipientEmail").value.trim();
-      const pixKey = document.getElementById("pixKeyConfig").value.trim() || "45991573102";
-      const cardBaseUrl = document.getElementById("cardLinkConfig").value.trim();
-
-      const methodLabel =
-        method === "pix" ? "Pix (0% extra)" :
-        method === "cartao_vista" ? "Cartão à vista (0% extra)" :
-        "Cartão parcelado (+5% taxa da operadora)";
-
-      const pixCode = buildPixPayload(pixKey, "COFRE TIO PATINHAS", "FOZ DO IGUACU", t.totalBrl, orderId);
-
-      const cardUrl = cardBaseUrl
-        ? `${cardBaseUrl}${cardBaseUrl.includes("?") ? "&" : "?"}pedido=${encodeURIComponent(orderId)}&valor=${t.totalBrl.toFixed(2)}&modalidade=${method}` : `https://wa.me/5545991573102?text=${encodeURIComponent(`Olá! Quero link de pagamento no cartão (${methodLabel}) para o pedido ${orderId} no valor congelado de ${fmtBrl(t.totalBrl)}.`)}`;
-
+      const totalBrl = usd * 1.25 * rate;
+      const id = "BBPY-" + Math.floor(100000 + Math.random() * 900000);
+      const code = String(Math.floor(1000 + Math.random() * 9000));
       const order = {
-        id: orderId,
-        store: storeName,
+        id,
+        code,
         product: document.getElementById("productName").value.trim(),
-        recipientName,
-        buyerPhone,
-        buyerEmail,
-        method,
-        methodLabel,
-        pixKey,
-        pixCode,
-        cardUrl,
-        city: document.getElementById("city").value.trim(),
-        uf: document.getElementById("uf").value.trim().toUpperCase(),
-        street: document.getElementById("street").value.trim(),
-        number: document.getElementById("number").value.trim(),
-        lockedRate: rate,
-        lockedBrl: t.totalBrl,
-        lockedNetBrl: t.netFreteiroBrl,
-        lockedPlatBrl: t.platformFeeBrl,
-        code: String(Math.floor(1000 + Math.random() * 9000)),
-        attempts: 0,
-        status: "AGUARDANDO_CONFIRMACAO_FINANCEIRO"
+        recipient: document.getElementById("recipientName").value.trim(),
+        totalBrl,
+        netBrl: totalBrl * 0.99,
+        delivered: false
       };
-
       orders.unshift(order);
-      document.getElementById("lookupId").value = order.id;
-      document.getElementById("trkOrderId").value = order.id;
-      document.getElementById("revOrderId").value = order.id;
-      if (buyerPhone) {
-        document.getElementById("trkBuyerPhone").value = buyerPhone;
-        document.getElementById("revBuyerPhone").value = buyerPhone;
-      }
-      buildTrackingLinks();
-      updateReviewInviteLink();
-      renderOrderReceipt(order);
+      document.getElementById("lookupId").value = id;
+
+      document.getElementById("orderResult").innerHTML = `
+        <div class="logged-box" style="margin-top:12px;">
+          <strong>Pedido ${esc(id)} criado!</strong><br>
+          Produto: ${esc(order.product)}<br>
+          Valor no Cofre: <strong>${fmtBrl(totalBrl)}</strong><br>
+          Código autenticador de 4 dígitos (entregar só após conferir): <strong style="font-size:18px;">${esc(code)}</strong>
+        </div>
+      `;
     }
 
-    function renderOrderReceipt(order) {
-      const paymentBlockHtml = order.method === "pix"
-        ? `
-          <div class="pay-box">
-            <div style="font-size:12px; font-weight:800; color:#1e3a8a;">PAGAMENTO VIA PIX — COFRE TIO PATINHAS</div>
-            <p style="margin:5px 0; font-size:13px;">Chave Pix: <strong>${escapeAttr(order.pixKey)}</strong> \vert{} Valor congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
-            <textarea readonly rows="3" style="width:100%; font-size:12px;">${escapeAttr(order.pixCode)}</textarea>
-            <button type="button" class="btn-copy" data-copy="${escapeAttr(order.pixCode)}" onclick="copyText(this.dataset.copy, 'Código Pix copiado!')">Copiar Código Pix (Copia e Cola)</button>
-          </div>
-        `
-        : `
-          <div class="pay-box">
-            <div style="font-size:12px; font-weight:800; color:#1e3a8a;">PAGAMENTO NO CARTÃO — ${escapeAttr(order.methodLabel.toUpperCase())}</div>
-            <p style="margin:5px 0; font-size:13px;">Valor total congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
-            <a class="btn-link-pay" href="${escapeAttr(order.cardUrl)}" target="_blank" rel="noopener noreferrer">Abrir Link de Pagamento no Cartão</a>
-          </div>
-        `;
+    function readFreteiros() {
+      try {
+        const raw = localStorage.getItem(FRETEIROS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
 
-      const isPaidConfirmed = order.status === "PAGO_CODIGO_LIBERADO" || order.status === "ENTREGUE_LIBERADO";
-      const emailSubject = `Pagamento Confirmado + Código Autenticador — Pedido ${order.id} (Busca Busca PY)`; const emailBody = buildBuyerEmailBody(order); const mailtoHref = `mailto:${encodeURIComponent(order.buyerEmail || "")}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-      const wppCodeHref = `https://wa.me/${normalizeBrPhone(order.buyerPhone)}?text=${encodeURIComponent(emailBody)}`;
+    function writeFreteiros(arr) {
+      try { localStorage.setItem(FRETEIROS_KEY, JSON.stringify(arr)); } catch {}
+    }
 
-      const authSectionHtml = !isPaidConfirmed
-        ? `
-          <div class="code-box">
-            <div style="font-size:12px; font-weight:800; color:#92400e;">STATUS: AGUARDANDO CONFIRMAÇÃO DO FINANCEIRO</div>
-            <p style="margin:6px 0 10px; font-size:13px; color:#78350f;">
-              O cliente informou o pagamento. Assim que o financeiro confirmar o recebimento, o sistema libera o código autenticador de 4 dígitos e prepara o e-mail de confirmação com o alerta de segurança.
-            </p>
-            <button type="button" class="btn-green" data-order="${escapeAttr(order.id)}" onclick="confirmFinancialPayment(this.dataset.order)">
-              Financeiro: Confirmar Pagamento e Liberar Código ao Cliente
-            </button>
-          </div>
-        `
-        : `
-          <div class="code-box">
-            <div style="font-size:12px; font-weight:800; color:#92400e;">PAGAMENTO CONFIRMADO — CÓDIGO AUTENTICADOR DO CLIENTE</div>
-            <div class="code-big">${escapeAttr(order.code)}</div>
-            <p style="margin:6px 0 0; font-size:12.5px; color:#78350f; font-weight:700;">
-              Instrução obrigatória ao cliente: este código é sua chave! Não passe nem informe antes de ter certeza de que o produto está tudo em ordem, pois após informar o número a operação termina.
-            </p>
-          </div>
-          <div class="email-box">
-            <div style="font-size:12px; font-weight:800; color:var(--navy);">E-MAIL DE CONFIRMAÇÃO + INSTRUÇÕES (${escapeAttr(order.buyerEmail || "sem e-mail")})</div>
-            <textarea readonly rows="7" style="width:100%; font-size:12px; margin-top:6px;">${escapeAttr(emailBody)}</textarea>
-            <div style="margin-top:8px; flex-wrap:wrap;">
-              <a class="btn-link-pay" href="${escapeAttr(mailtoHref)}">Enviar E-mail Agora</a>
-              <button type="button" class="btn-copy" data-copy="${escapeAttr(emailBody)}" onclick="copyText(this.
+    function readSession() {
+      try {
+        const raw = localStorage.getItem(FRETEIRO_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeSession(obj) {
+      try {
+        if (obj) localStorage.setItem(FRETEIRO_SESSION_KEY, JSON.stringify(obj));
+        else localStorage.removeItem(FRETEIRO_SESSION_KEY);
+      } catch {}
+      renderFreteiroSession();
+    }
+
+    function switchFreteiroMode(mode) {
+      const reg = mode === "register";
+      document.getElementById("freteiroRegisterForm").classList.toggle("hidden", !reg);
+      document.getElementById("freteiroLoginForm").classList.toggle("hidden", reg);
+      document.getElementById("modeRegisterBtn").classList.toggle("active", reg);
+      document.getElementById("modeLoginBtn").classList.toggle("active", !reg);
+      document.getElementById("freteiroMsg").classList.add("hidden");
+    }
+
+    function registerFreteiro(e) {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim();
+      const wpp = document.getElementById("fWpp").value.trim();
+      const routes = document.getElementById("fRoutes").value.trim();
+      const login = document.getElementById("fLogin").value.trim().toLowerCase();
+      const password = document.getElementById("fPassword").value;
+
+      const msg = document.getElementById("freteiroMsg");
+      msg.className = "msg";
+
+      const list = readFreteiros();
+      if (list.some(item => item.login === login)) {
+        msg.classList.add("err");
+        msg.textContent = "Este login já existe. Escolha outro ou clique em 'Já Tenho Conta (Entrar)'.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
+      list.push({ name, wpp, routes, login, password });
+      writeFreteiros(list);
+      writeSession({ name, wpp, routes, login });
+
+      msg.classList.add("ok");
+      msg.textContent = `Cadastro criado! Bem-vindo, ${name} (login: ${login}).`;
+      msg.classList.remove("hidden");
+      document.getElementById("freteiroRegisterForm").reset();
+    }
+
+    function loginFreteiro(e) {
+      e.preventDefault();
+      const login = document.getElementById("loginUser").value.trim().toLowerCase();
+      const password = document.getElementById("loginPass").value;
+      const msg = document.getElementById("freteiroMsg");
+      msg.className = "msg";
+
+      const found = readFreteiros().find(item => item.login === login && item.password === password);
+      if (!found) {
+        msg.classList.add("err");
+        msg.textContent = "Login ou senha incorretos.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
+      writeSession({ name: found.name, wpp: found.wpp, routes: found.routes, login: found.login });
+      msg.classList.add("ok");
+      msg.textContent = `Login realizado! Olá, ${found.name}.`;
+      msg.classList.remove("hidden");
+      document.getElementById("freteiroLoginForm").reset();
+    }
+
+    function logoutFreteiro() {
+      writeSession(null);
+      const msg = document.getElementById("freteiroMsg");
+      msg.className = "msg info";
+      msg.textContent = "Sessão encerrada.";
+      msg.classList.remove("hidden");
+    }
+
+    function renderFreteiroSession() {
+      const box = document.getElementById("freteiroSessionBox");
+      const sess = readSession();
+      if (!sess) {
+        box.innerHTML = `<p class="small-note">Nenhum freteiro logado. Crie seu cadastro ou faça login ao lado.</p>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="logged-box">
+          <strong>${esc(sess.name)}</strong> <span class="badge-best">Conectado</span>
+          <p style="margin:6px 0 2px; font-size:13px;">Login: <strong>${esc(sess.login)}</strong></p>
+          <p style="margin:2px 0; font-size:13px;">WhatsApp: ${esc(sess.wpp)}</p>
+          <p style="margin:2px 0 10px; font-size:13px;">Rotas: ${esc(sess.routes || "Não informadas")}</p>
+          <button type="button" class="btn-secondary" onclick="openTab('baixa')">Confirmar Entrega (99%)</button>
+          <button type="button" class="btn-secondary" onclick="logoutFreteiro()">Sair</button>
+        </div>
+      `;
+    }
+
+    function confirmDelivery(e) {
+      e.preventDefault();
+      const id = document.getElementById("lookupId").value.trim().toUpperCase();
+      const code = document.getElementById("lookupCode").value.trim();
+      const msg = document.getElementById("baixaMsg");
+      msg.className = "msg";
+
+      const target = orders.find(o => o.id === id);
+      if (!target) {
+        msg.classList.add("err");
+        msg.textContent = "Pedido não encontrado.";
+        msg.classList.remove("hidden");
+        return;
+      }
+      if (target.delivered) {
+        msg.classList.add("info");
+        msg.textContent = `Pedido já confirmado (${fmtBrl(target.netBrl)}).`;
+        msg.classList.remove("hidden");
+        return;
+      }
+      if (target.code !== code) {
+        msg.classList.add("err");
+        msg.textContent = "Código autenticador incorreto.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
+      target.delivered = true;
+      msg.classList.add("ok");
+      msg.textContent = `Entrega confirmada! Repasse ao freteiro (99%): ${fmtBrl(target.netBrl)}.`;
+      msg.classList.remove("hidden");
+      document.getElementById("lookupCode").value = "";
+    }
+
+    async function tryLoadCatalogJson() {
+      try {
+        const res = await fetch("./catalogo.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) return;
+        const valid = data.filter(i => i && i.name && Number(i.priceUsd) > 0);
+        if (!valid.length) return;
+
+        CATALOG.length = 0;
+        valid.forEach(i => CATALOG.push({
+          sku: String(i.sku || ""),
+          category: String(i.category || "Outros"),
+          store: String(i.store || "Compras Paraguai"),
+          name: String(i.name),
+          priceUsd: Number(i.priceUsd)
+        }));
+        categories = ["Todos", ...Array.from(new Set(CATALOG.map(p => p.category)))];
+        if (!categories.includes(selectedCategory)) selectedCategory = "Todos";
+        renderCategoryPills();
+        renderShowcase();
+      } catch {}
+    }
+
+    renderCategoryPills();
+    renderShowcase();
+    updateSimulation();
+    renderFreteiroSession();
+    tryLoadCatalogJson();
+  </script>
+</body>
+</html>
