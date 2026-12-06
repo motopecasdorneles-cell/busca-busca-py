@@ -609,6 +609,7 @@
         <div class="small-note">Escolha o item no site oficial da loja, veja o preço em US$ e peça pela aba <strong>2. Fazer Pedido / Cofre</strong>.</div>
       </div>
       <div class="stores-links">
+        <a class="btn-store-ext" href="https://www.comprasparaguai.com.br/" target="_blank" rel="noopener noreferrer">Compras Paraguai ↗</a>
         <a class="btn-store-ext" href="https://megaeletronicos.com/" target="_blank" rel="noopener noreferrer">Mega Eletrônicos PY ↗</a>
         <a class="btn-store-ext" href="https://atacadoconnect.com/" target="_blank" rel="noopener noreferrer">Atacado Connect PY ↗</a>
         <a class="btn-store-ext" href="https://cellshop.com/" target="_blank" rel="noopener noreferrer">Cellshop PY ↗</a>
@@ -676,7 +677,7 @@
 
         <div class="field">
           <label>Valor do produto em Dólar (US$) *</label>
-          <input type="number" id="priceUsd" step="0.01" min="0.01" required placeholder="Ex.: 1620.00" oninput="updateSimulation()" />
+          <input type="number" id="priceUsd" step="0.01" min="0.01" required placeholder="Ex.: 1585.00" oninput="updateSimulation()" />
         </div>
 
         <div class="field">
@@ -781,7 +782,7 @@
         </div>
         <div class="field" style="margin:0;">
           <label>Preço (US$) *</label>
-          <input type="number" id="cmpPrice" step="0.01" min="0.01" required placeholder="1620.00" />
+          <input type="number" id="cmpPrice" step="0.01" min="0.01" required placeholder="1585.00" />
         </div>
         <button type="submit" class="btn-primary" style="width:auto; padding:10px 16px;">+ Comparar</button>
       </form>
@@ -952,45 +953,43 @@
 
   <script>
     const STORE_URLS = {
+      "Compras Paraguai": "https://www.comprasparaguai.com.br/",
       "Atacado Connect": "https://atacadoconnect.com/",
       "Mega Eletrônicos": "https://megaeletronicos.com/",
       "Cellshop": "https://cellshop.com/"
     };
 
     const CATALOG = [
+      { sku: "71208", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 1TB", priceUsd: 2049.99 },
+      { sku: "71155", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 512GB", priceUsd: 1585.00 },
       { sku: "1464603", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9 pol - Glacial", priceUsd: 1630.00 },
       { sku: "1464627", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9 pol - Prata", priceUsd: 1620.00 },
       { sku: "1464498", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9 pol - Preto", priceUsd: 1620.00 },
-      { sku: "1430868", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9 pol - Preto", priceUsd: 1405.00 },
+      { sku: "1430868", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 256GB", priceUsd: 1375.00 },
+      { sku: "IP18P256", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro 256GB", priceUsd: 1280.00 },
       { sku: "1430844", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9 pol - Bordô", priceUsd: 1450.00 },
       { sku: "1463248", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone Duo 256GB 12GB RAM Tela 7.6 pol - Céu Noturno", priceUsd: 2300.00 },
-      { sku: "1464450", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy Z Fold8 5G 256GB 12GB 8.0 pol - Graphite", priceUsd: 1495.00 },
-      { sku: "1464344", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy A57 5G Dual SIM 256GB 8GB 6.7 pol - Azul", priceUsd: 445.00 },
-      { sku: "1461800", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Xiaomi Poco X8 Pro Max 5G 256GB 12GB RAM 6.83 pol - Azul", priceUsd: 468.00 },
-      { sku: "1463217", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Xiaomi Redmi Note 17 Pro 5G 256GB 8GB 6.83 pol - Preto", priceUsd: 316.00 },
-      { sku: "1462630", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy A08 Dual SIM 128GB 4GB 6.7 pol - Azul", priceUsd: 163.00 },
-      { sku: "1463231", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Motorola Moto G06 256GB 4GB RAM Tela 6.9 pol - Verde", priceUsd: 135.00 },
 
+      { sku: "56615", category: "Games & VR", imgUrl: "", store: "Compras Paraguai", name: "Óculos Realidade Virtual Meta Quest 3S 128GB", priceUsd: 345.00 },
+      { sku: "1451788", category: "Games & VR", imgUrl: "", store: "Compras Paraguai", name: "Óculos Realidade Virtual Meta Quest 3S 256GB", priceUsd: 466.99 },
       { sku: "1301458", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 4K Edição Digital 825GB", priceUsd: 920.00 },
       { sku: "1299328", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 1TB + Bundle Fortnite", priceUsd: 935.00 },
       { sku: "1404241", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Pro 4K Edição Digital 2TB", priceUsd: 1210.00 },
-      { sku: "1464597", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Óculos Realidade Virtual Meta Quest 3S 128GB", priceUsd: 340.00 },
-      { sku: "1451788", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Óculos Realidade Virtual Meta Quest 3S 256GB", priceUsd: 455.00 },
 
-      { sku: "1393941", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Notebook Gamer Asus TUF A16 Ryzen 9 RTX 5070 16GB/512GB", priceUsd: 2510.00 },
+      { sku: "1350562", category: "Informática & Energia", imgUrl: "", store: "Compras Paraguai", name: "Estação de Energia Portátil Oukitel P5000 Pro 3600W/5120Wh", priceUsd: 2344.00 },
+      { sku: "IMAC-M4-256", category: "Informática & Energia", imgUrl: "", store: "Compras Paraguai", name: "Apple iMac M4 16GB 256GB SSD Tela 24 pol", priceUsd: 1529.99 },
       { sku: "1359114", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Apple iMac M4 16GB 512GB SSD Tela 24 pol 4.5K - Verde", priceUsd: 1835.00 },
+      { sku: "1393941", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Notebook Gamer Asus TUF A16 Ryzen 9 RTX 5070 16GB/512GB", priceUsd: 2510.00 },
       { sku: "1246100", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Apple Pencil Pro para iPad - Branco", priceUsd: 104.00 },
-      { sku: "1350562", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Estação de Energia Portátil Oukitel P5000 Pro 3600W", priceUsd: 2344.00 },
 
-      { sku: "1429053", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume Lattafa Queen of Roses EDP Feminino 100ml", priceUsd: 30.00 },
-      { sku: "1464306", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume FAAN Qasida Bakhur EDP Unissex 100ml", priceUsd: 28.00 },
-      { sku: "1464313", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume FAAN Qasida Queen EDP Feminino 100ml", priceUsd: 28.00 },
-      { sku: "1464283", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume FAAN Demure Nexus EDP Masculino 100ml", priceUsd: 20.00 },
-      { sku: "1464320", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume FAAN Mashair 24K Gold EDP Unissex 100ml", priceUsd: 20.00 },
-      { sku: "1464184", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume Hamidi Shirin Yum Pistachio EDP Unissex 100ml", priceUsd: 21.00 },
-      { sku: "1464207", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume Hamidi Shirin Vanilla Addict EDP Feminino 100ml", priceUsd: 21.00 },
-      { sku: "1464221", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume Hamidi Envy Rose Gold EDP Unissex 100ml", priceUsd: 21.00 },
-      { sku: "1464177", category: "Perfumes", imgUrl: "", store: "Atacado Connect", name: "Perfume Hamidi Ishq Absolute EDP Unissex 100ml", priceUsd: 21.00 }
+      { sku: "LAT-KHAMRAH", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Khamrah EDP Unissex 100ml", priceUsd: 20.00 },
+      { sku: "LAT-YARA", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Yara EDP Feminino 100ml", priceUsd: 19.50 },
+      { sku: "LAT-ASAD", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Asad EDP Masculino 100ml", priceUsd: 18.89 },
+      { sku: "LAT-AFEEF", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Afeef EDP Unissex 100ml", priceUsd: 45.25 },
+      { sku: "LAT-ATHEERI", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Atheeri EDP Feminino 100ml", priceUsd: 38.00 },
+      { sku: "HAM-ADDICTED", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Hamidi Addicted Intense Parfum 120ml", priceUsd: 23.00 },
+      { sku: "HAM-SHIRIN", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Hamidi Shirin EDP Unissex 100ml", priceUsd: 14.00 },
+      { sku: "HAM-ALYSSA", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Hamidi Alyssa EDP Feminino 100ml", priceUsd: 15.00 }
     ];
 
     const categories = ["Todos", ...Array.from(new Set(CATALOG.map(p => p.category)))];
@@ -1052,7 +1051,7 @@
           item.name.toLowerCase().includes(q) ||
           item.store.toLowerCase().includes(q) ||
           item.category.toLowerCase().includes(q) ||
-          (item.sku && item.sku.includes(q));
+          (item.sku && item.sku.toLowerCase().includes(q));
         return matchCat && matchText;
       });
 
@@ -1063,7 +1062,7 @@
 
       grid.innerHTML = filtered.map(item => {
         const brlWithService = item.priceUsd * 1.25 * rate;
-        const storeUrl = STORE_URLS[item.store] || "https://atacadoconnect.com/";
+        const storeUrl = STORE_URLS[item.store] || "https://www.comprasparaguai.com.br/";
         const safeName = escapeAttr(item.name);
         const safeStore = escapeAttr(item.store);
         const safeCat = escapeAttr(item.category);
