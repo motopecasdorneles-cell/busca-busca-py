@@ -299,6 +299,15 @@
       border: 1.5px solid #86efac;
     }
 
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #f8fafc;
+      font-size: 13.5px;
+    }
+
     .code-big {
       font-size: 30px;
       font-weight: 900;
@@ -374,6 +383,7 @@
       <button type="button" class="tab-btn" onclick="openTab('rastreio', this)">3. Rastreio WhatsApp (Marcos)</button>
       <button type="button" class="tab-btn" onclick="openTab('freteiro', this)">4. Sou Freteiro (Beta Grátis)</button>
       <button type="button" class="tab-btn" onclick="openTab('baixa', this)">5. Confirmar Entrega (Código)</button>
+      <button type="button" class="tab-btn" onclick="openTab('posvenda', this)">6. Pós-Venda e Avaliação</button>
     </div>
 
     <!-- ABA 1: COMPRADOR -->
@@ -481,22 +491,4 @@
       </div>
     </div>
 
-    <!-- ABA 2: COMPARADOR DE PREÇOS -->
-    <div id="tab-comparador" class="card hidden">
-      <span class="section-tag">Pesquisa entre Lojas do Paraguai</span>
-      <h2 style="margin:0 0 8px; font-size:20px;">Comparador de Preços (US$ + 25% → R$)</h2>
-      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
-        Adicione os preços encontrados em diferentes lojas do Paraguai para comparar o menor valor e enviar direto para o pedido.
-      </p>
-
-      <form onsubmit="addOffer(event)" class="row-3" style="grid-template-columns: 1.3fr 2fr 1fr auto; align-items:end;">
-        <div class="field" style="margin:0;">
-          <label>Loja *</label>
-          <select id="cmpStore">
-            <option>Cellshop</option>
-            <option>Nissei</option>
-            <option>Shopping China</option>
-            <option>Atacado Games</option>
-            <option>Mega Eletrônicos</option>
-          </select>
-        </div>
+    <!-- ABA 2:
