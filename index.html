@@ -234,7 +234,7 @@
       width: 100%;
       height: 156px;
       border-radius: 10px;
-      background: #ffffff;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -258,8 +258,8 @@
       right: 8px;
       font-size: 10px;
       font-weight: 700;
-      color: #64748b;
-      background: rgba(255, 255, 255, 0.9);
+      color: #475569;
+      background: rgba(255, 255, 255, 0.92);
       padding: 2px 6px;
       border-radius: 5px;
     }
@@ -933,18 +933,18 @@
     };
 
     const CATALOG = [
-      { sku: "1464603", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Glacial", priceUsd: 1630.00 },
-      { sku: "1464627", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Prata", priceUsd: 1620.00 },
-      { sku: "1464498", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9\" - Preto", priceUsd: 1620.00 },
-      { sku: "1430868", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9\" - Preto", priceUsd: 1405.00 },
-      { sku: "1430844", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9\" - Bordô", priceUsd: 1450.00 },
-      { sku: "1463248", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone Duo 256GB 12GB RAM Tela 7.6\" - Céu Noturno", priceUsd: 2300.00 },
-      { sku: "1464450", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy Z Fold8 5G 256GB 12GB 8.0\" - Graphite", priceUsd: 1495.00 },
-      { sku: "1464344", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy A57 5G Dual SIM 256GB 8GB 6.7\" - Azul", priceUsd: 445.00 },
-      { sku: "1461800", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Xiaomi Poco X8 Pro Max 5G 256GB 12GB RAM 6.83\" - Azul", priceUsd: 468.00 },
-      { sku: "1463217", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Xiaomi Redmi Note 17 Pro 5G 256GB 8GB 6.83\" - Preto", priceUsd: 316.00 },
-      { sku: "1462630", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy A08 Dual SIM 128GB 4GB 6.7\" - Azul", priceUsd: 163.00 },
-      { sku: "1463231", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Motorola Moto G06 256GB 4GB RAM Tela 6.9\" - Verde", priceUsd: 135.00 },
+      { sku: "1464603", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9 pol - Glacial", priceUsd: 1630.00 },
+      { sku: "1464627", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9 pol - Prata", priceUsd: 1620.00 },
+      { sku: "1464498", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9 pol - Preto", priceUsd: 1620.00 },
+      { sku: "1430868", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9 pol - Preto", priceUsd: 1405.00 },
+      { sku: "1430844", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9 pol - Bordô", priceUsd: 1450.00 },
+      { sku: "1463248", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone Duo 256GB 12GB RAM Tela 7.6 pol - Céu Noturno", priceUsd: 2300.00 },
+      { sku: "1464450", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy Z Fold8 5G 256GB 12GB 8.0 pol - Graphite", priceUsd: 1495.00 },
+      { sku: "1464344", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy A57 5G Dual SIM 256GB 8GB 6.7 pol - Azul", priceUsd: 445.00 },
+      { sku: "1461800", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Xiaomi Poco X8 Pro Max 5G 256GB 12GB RAM 6.83 pol - Azul", priceUsd: 468.00 },
+      { sku: "1463217", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Xiaomi Redmi Note 17 Pro 5G 256GB 8GB 6.83 pol - Preto", priceUsd: 316.00 },
+      { sku: "1462630", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Samsung Galaxy A08 Dual SIM 128GB 4GB 6.7 pol - Azul", priceUsd: 163.00 },
+      { sku: "1463231", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Motorola Moto G06 256GB 4GB RAM Tela 6.9 pol - Verde", priceUsd: 135.00 },
 
       { sku: "1301458", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 4K Edição Digital 825GB", priceUsd: 920.00 },
       { sku: "1299328", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 1TB + Bundle Fortnite", priceUsd: 935.00 },
@@ -953,7 +953,7 @@
       { sku: "1451788", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Óculos Realidade Virtual Meta Quest 3S 256GB", priceUsd: 455.00 },
 
       { sku: "1393941", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Notebook Gamer Asus TUF A16 Ryzen 9 RTX 5070 16GB/512GB", priceUsd: 2510.00 },
-      { sku: "1359114", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Apple iMac M4 16GB 512GB SSD Tela 24\" 4.5K - Verde", priceUsd: 1835.00 },
+      { sku: "1359114", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Apple iMac M4 16GB 512GB SSD Tela 24 pol 4.5K - Verde", priceUsd: 1835.00 },
       { sku: "1246100", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Apple Pencil Pro para iPad - Branco", priceUsd: 104.00 },
       { sku: "1350562", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Estação de Energia Portátil Oukitel P5000 Pro 3600W", priceUsd: 2344.00 },
 
@@ -979,6 +979,15 @@
     function fmtUsd(v) { return "US$ " + Number(v || 0).toFixed(2); }
     function fmtBrl(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
     function openTab(tab, btn) {
       ["vitrine", "comprador", "comparador", "rastreio", "freteiro", "baixa", "posvenda"].forEach(t => {
         document.getElementById("tab-" + t).classList.add("hidden");
@@ -995,11 +1004,10 @@
 
     function renderCategoryPills() {
       const box = document.getElementById("catPills");
-      box.innerHTML = categories.map(cat => `
-        <button type="button" class="cat-pill ${selectedCategory === cat ? "active" : ""}" onclick="selectCategory(${JSON.stringify(cat)})">
-          ${cat}
-        </button>
-      `).join("");
+      box.innerHTML = categories.map(cat => {
+        const isAct = selectedCategory === cat ? "active" : "";
+        return `<button type="button" class="cat-pill ${isAct}" data-cat="${escapeAttr(cat)}" onclick="selectCategory(this.dataset.cat)">${escapeAttr(cat)}</button>`;
+      }).join("");
     }
 
     function selectCategory(cat) {
@@ -1031,27 +1039,32 @@
       grid.innerHTML = filtered.map(item => {
         const brlWithService = item.priceUsd * 1.25 * rate;
         const storeUrl = STORE_URLS[item.store] || "https://atacadoconnect.com/";
+        const safeName = escapeAttr(item.name);
+        const safeStore = escapeAttr(item.store);
+        const safeCat = escapeAttr(item.category);
+        const safeSku = escapeAttr(item.sku || "");
+
         const imgHtml = item.imgUrl
-          ? `<img src="${item.imgUrl}" alt="${item.name.replace(/"/g, "&quot;")}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span style="display:none; font-size:11.5px; font-weight:700; color:#64748b; padding:10px; text-align:center;">Foto em breve — Cód. ${item.sku || ""}</span>`
-          : `<span style="font-size:11.5px; font-weight:700; color:#64748b; padding:10px; text-align:center;">Ver no catálogo oficial<br>Cód. ${item.sku || ""}</span>`;
+          ? `<img src="${escapeAttr(item.imgUrl)}" alt="${safeName}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><span style="display:none; font-size:11.5px; font-weight:700; color:#64748b; padding:10px; text-align:center;">Foto em breve — Cód. ${safeSku}</span>`
+          : `<span style="font-size:11.5px; font-weight:700; color:#475569; padding:10px; text-align:center; line-height:1.4;">${safeCat}<br>Cód. ${safeSku}</span>`;
 
         return `
           <div class="prod-card">
             <div>
               <div class="prod-photo">
                 ${imgHtml}
-                ${item.sku ? `<span class="prod-sku">Cód. ${item.sku}</span>` : ""}
+                ${item.sku ? `<span class="prod-sku">Cód. ${safeSku}</span>` : ""}
               </div>
               <div class="prod-top">
-                <span>${item.category}</span>
-                <a class="prod-store" href="${storeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${item.store} ↗</a>
+                <span>${safeCat}</span>
+                <a class="prod-store" href="${storeUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${safeStore} ↗</a>
               </div>
-              <h3 class="prod-title">${item.name}</h3>
+              <h3 class="prod-title">${safeName}</h3>
               <div class="price-usd-small">Loja: ${fmtUsd(item.priceUsd)} (+25% serviço)</div>
               <div class="price-brl-big">${fmtBrl(brlWithService)}</div>
               <div class="safe-mini">Custódia Cofre Tio Patinhas</div>
             </div>
-            <button type="button" class="btn-home-cta" onclick='goToOrderFromShowcase(${JSON.stringify(item.store)}, ${JSON.stringify(item.name)}, ${item.priceUsd})'>
+            <button type="button" class="btn-home-cta" data-store="${safeStore}" data-name="${safeName}" data-usd="${item.priceUsd}" onclick="goToOrderFromShowcase(this.dataset.store, this.dataset.name, Number(this.dataset.usd))">
               Compre agora e receba em casa com total segurança
             </button>
           </div>
@@ -1161,7 +1174,7 @@
       const msgArrived = `Busca Busca PY — Pedido ${orderId}: Seu pedido chegou! ${courier} está pronto para realizar a entrega. Tenha em mãos o seu código autenticador de 4 dígitos para liberar no Cofre Tio Patinhas.`;
 
       document.getElementById("trackPreview").innerHTML =
-        `<strong>1) A caminho:</strong> "${msgOnWay}"<br><br><strong>2) Chegou:</strong> "${msgArrived}"`;
+        `<strong>1) A caminho:</strong> "${escapeAttr(msgOnWay)}"<br><br><strong>2) Chegou:</strong> "${escapeAttr(msgArrived)}"`;
 
       document.getElementById("trackButtons").innerHTML = `
         <a class="btn-wpp-step" href="https://wa.me/${phone}?text=${encodeURIComponent(msgOnWay)}" target="_blank" rel="noopener noreferrer">Enviar WhatsApp: A Caminho / Previsão</a>
@@ -1224,11 +1237,11 @@
       ` + reviews.map(r => `
         <div class="review-item">
           <div style="display:flex; justify-content:space-between;">
-            <strong>Pedido ${r.orderId}</strong>
+            <strong>Pedido ${escapeAttr(r.orderId)}</strong>
             <span class="badge-best">Média ${r.avg} ★</span>
           </div>
           <p style="margin:6px 0 2px;">Produto: <strong>${r.productScore}★</strong> • Prazo: <strong>${r.deadlineScore}★</strong> • Freteiro: <strong>${r.courierScore}★</strong></p>
-          ${r.comment ? `<p style="margin:4px 0 0; color:var(--muted);">"${r.comment}"</p>` : ""}
+          ${r.comment ? `<p style="margin:4px 0 0; color:var(--muted);">"${escapeAttr(r.comment)}"</p>` : ""}
         </div>
       `).join("");
     }
@@ -1274,8 +1287,8 @@
         const isBest = o.priceUsd === cheapestUsd;
         return `
           <tr class="${isBest ? "best-row" : ""}">
-            <td><strong>${o.store}</strong> ${isBest ? '<span class="badge-best">Menor preço</span>' : ""}</td>
-            <td>${o.product}</td>
+            <td><strong>${escapeAttr(o.store)}</strong> ${isBest ? '<span class="badge-best">Menor preço</span>' : ""}</td>
+            <td>${escapeAttr(o.product)}</td>
             <td>${fmtUsd(o.priceUsd)}</td>
             <td>${fmtUsd(totalUsd)}</td>
             <td><strong>${fmtBrl(totalBrl)}</strong></td>
@@ -1441,16 +1454,16 @@
         ? `
           <div class="pay-box">
             <div style="font-size:12px; font-weight:800; color:#1e3a8a;">PAGAMENTO VIA PIX — COFRE TIO PATINHAS</div>
-            <p style="margin:5px 0; font-size:13px;">Chave Pix: <strong>${order.pixKey}</strong> | Valor congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
-            <textarea readonly rows="3" style="width:100%; font-size:12px;">${order.pixCode}</textarea>
-            <button type="button" class="btn-copy" onclick="copyText(${JSON.stringify(order.pixCode)}, 'Código Pix copiado!')">Copiar Código Pix (Copia e Cola)</button>
+            <p style="margin:5px 0; font-size:13px;">Chave Pix: <strong>${escapeAttr(order.pixKey)}</strong> | Valor congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
+            <textarea readonly rows="3" style="width:100%; font-size:12px;">${escapeAttr(order.pixCode)}</textarea>
+            <button type="button" class="btn-copy" data-copy="${escapeAttr(order.pixCode)}" onclick="copyText(this.dataset.copy, 'Código Pix copiado!')">Copiar Código Pix (Copia e Cola)</button>
           </div>
         `
         : `
           <div class="pay-box">
-            <div style="font-size:12px; font-weight:800; color:#1e3a8a;">PAGAMENTO NO CARTÃO — ${order.methodLabel.toUpperCase()}</div>
+            <div style="font-size:12px; font-weight:800; color:#1e3a8a;">PAGAMENTO NO CARTÃO — ${escapeAttr(order.methodLabel.toUpperCase())}</div>
             <p style="margin:5px 0; font-size:13px;">Valor total congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
-            <a class="btn-link-pay" href="${order.cardUrl}" target="_blank" rel="noopener noreferrer">Abrir Link de Pagamento no Cartão</a>
+            <a class="btn-link-pay" href="${escapeAttr(order.cardUrl)}" target="_blank" rel="noopener noreferrer">Abrir Link de Pagamento no Cartão</a>
           </div>
         `;
 
@@ -1467,7 +1480,7 @@
             <p style="margin:6px 0 10px; font-size:13px; color:#78350f;">
               O cliente informou o pagamento. Assim que o financeiro confirmar o recebimento, o sistema libera o código autenticador de 4 dígitos e prepara o e-mail de confirmação com o alerta de segurança.
             </p>
-            <button type="button" class="btn-green" onclick="confirmFinancialPayment(${JSON.stringify(order.id)})">
+            <button type="button" class="btn-green" data-order="${escapeAttr(order.id)}" onclick="confirmFinancialPayment(this.dataset.order)">
               Financeiro: Confirmar Pagamento e Liberar Código ao Cliente
             </button>
           </div>
@@ -1475,18 +1488,18 @@
         : `
           <div class="code-box">
             <div style="font-size:12px; font-weight:800; color:#92400e;">PAGAMENTO CONFIRMADO — CÓDIGO AUTENTICADOR DO CLIENTE</div>
-            <div class="code-big">${order.code}</div>
+            <div class="code-big">${escapeAttr(order.code)}</div>
             <p style="margin:6px 0 0; font-size:12.5px; color:#78350f; font-weight:700;">
               Instrução obrigatória ao cliente: este código é sua chave! Não passe nem informe antes de ter certeza de que o produto está tudo em ordem, pois após informar o número a operação termina.
             </p>
           </div>
           <div class="email-box">
-            <div style="font-size:12px; font-weight:800; color:var(--navy);">E-MAIL DE CONFIRMAÇÃO + INSTRUÇÕES (${order.buyerEmail || "sem e-mail"})</div>
-            <textarea readonly rows="7" style="width:100%; font-size:12px; margin-top:6px;">${emailBody}</textarea>
+            <div style="font-size:12px; font-weight:800; color:var(--navy);">E-MAIL DE CONFIRMAÇÃO + INSTRUÇÕES (${escapeAttr(order.buyerEmail || "sem e-mail")})</div>
+            <textarea readonly rows="7" style="width:100%; font-size:12px; margin-top:6px;">${escapeAttr(emailBody)}</textarea>
             <div style="margin-top:8px; flex-wrap:wrap;">
-              <a class="btn-link-pay" href="${mailtoHref}">Enviar E-mail Agora</a>
-              <button type="button" class="btn-copy" onclick="copyText(${JSON.stringify(emailBody)}, 'Texto do e-mail com o código copiado!')">Copiar Texto do E-mail</button>
-              <a class="btn-wpp-step" href="${wppCodeHref}" target="_blank" rel="noopener noreferrer">Enviar também no WhatsApp</a>
+              <a class="btn-link-pay" href="${escapeAttr(mailtoHref)}">Enviar E-mail Agora</a>
+              <button type="button" class="btn-copy" data-copy="${escapeAttr(emailBody)}" onclick="copyText(this.dataset.copy, 'Texto do e-mail com o código copiado!')">Copiar Texto do E-mail</button>
+              <a class="btn-wpp-step" href="${escapeAttr(wppCodeHref)}" target="_blank" rel="noopener noreferrer">Enviar também no WhatsApp</a>
             </div>
           </div>
         `;
@@ -1496,13 +1509,13 @@
       box.classList.remove("hidden");
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong style="font-size:16px;">Pedido ${order.id}</strong>
-          <span class="${badgeClass}">${order.status}</span>
+          <strong style="font-size:16px;">Pedido ${escapeAttr(order.id)}</strong>
+          <span class="${badgeClass}">${escapeAttr(order.status)}</span>
         </div>
-        <p style="margin:8px 0 4px; font-size:14px;"><strong>Valor Congelado em R$:</strong> ${fmtBrl(order.lockedBrl)} (${order.methodLabel} | câmbio travado: ${fmtBrl(order.lockedRate)}/US$)</p>
-        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Comprador: ${order.recipientName} — ${order.buyerEmail || "—"}</p>
-        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Loja: ${order.store} — ${order.product}</p>
-        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Destino: ${order.street}, ${order.number} — ${order.city}/${order.uf}</p>
+        <p style="margin:8px 0 4px; font-size:14px;"><strong>Valor Congelado em R$:</strong> ${fmtBrl(order.lockedBrl)} (${escapeAttr(order.methodLabel)} | câmbio travado: ${fmtBrl(order.lockedRate)}/US$)</p>
+        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Comprador: ${escapeAttr(order.recipientName)} — ${escapeAttr(order.buyerEmail || "—")}</p>
+        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Loja: ${escapeAttr(order.store)} — ${escapeAttr(order.product)}</p>
+        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Destino: ${escapeAttr(order.street)}, ${escapeAttr(order.number)} — ${escapeAttr(order.city)}/${escapeAttr(order.uf)}</p>
         ${paymentBlockHtml}
         ${authSectionHtml}
       `;
@@ -1548,4 +1561,24 @@
         msg.textContent = target.status === "BLOQUEADO"
           ? "Código incorreto. Limite de 5 tentativas atingido — pedido bloqueado."
           : `Código incorreto (${target.attempts}/5 tentativas).`;
-        return
+        return;
+      }
+
+      target.status = "ENTREGUE_LIBERADO";
+      renderOrderReceipt(target);
+      document.getElementById("revOrderId").value = target.id;
+      if (target.buyerPhone) document.getElementById("revBuyerPhone").value = target.buyerPhone;
+      updateReviewInviteLink();
+      msg.classList.add("ok");
+      msg.textContent = `Operação encerrada! Código validado após conferência do cliente — Cofre Tio Patinhas liberou ${fmtBrl(target.lockedNetBrl)} ao freteiro (1% da plataforma: ${fmtBrl(target.lockedPlatBrl)}). Vá na aba 7. Pós-Venda e Avaliação para pedir o feedback.`;
+      document.getElementById("lookupCode").value = "";
+    }
+
+    renderCategoryPills();
+    refreshAll();
+    buildTrackingLinks();
+    updateReviewInviteLink();
+    renderReviews();
+  </script>
+</body>
+</html>
