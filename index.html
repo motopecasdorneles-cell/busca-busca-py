@@ -25,7 +25,7 @@
     body {
       font-family: "Segoe UI", Arial, sans-serif;
       margin: 0;
-      padding: 20px 14px 40px;
+      padding: 20px 14px 48px;
       background:
         radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 36%),
         radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 40%),
@@ -33,7 +33,7 @@
       color: var(--text);
     }
 
-    .container { max-width: 1060px; margin: 0 auto; }
+    .container { max-width: 1120px; margin: 0 auto; }
 
     header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
@@ -110,14 +110,14 @@
     .tabs { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; }
 
     .tab-btn {
-      padding: 11px 16px;
+      padding: 11px 15px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       cursor: pointer;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
@@ -126,6 +126,113 @@
       color: #fff;
       border-color: var(--navy);
     }
+
+    .showcase-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .cat-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .prod-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .prod-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .prod-store {
+      background: #f1f5f9;
+      color: var(--navy);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    .prod-title {
+      margin: 6px 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .price-usd-small {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .price-brl-big {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--green-dark);
+      margin-top: 2px;
+      letter-spacing: -0.3px;
+    }
+
+    .btn-home-cta {
+      width: 100%;
+      background: linear-gradient(180deg, #22c55e 0%, var(--green-dark) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
+    }
+
+    .btn-home-cta:hover { filter: brightness(1.05); }
 
     .grid {
       display: grid;
@@ -352,7 +459,7 @@
             BUSCA BUSCA PY
             <span class="badge-cofre">Cofre Tio Patinhas</span>
           </h1>
-          <p class="brand-sub">buscabuscapy.com.br — Compras no Paraguai com freteiros e pagamento protegido</p>
+          <p class="brand-sub">buscabuscapy.com.br — Vitrine PY → BR com freteiros e pagamento protegido</p>
         </div>
       </div>
 
@@ -378,19 +485,36 @@
     </div>
 
     <div class="tabs">
-      <button type="button" class="tab-btn active" onclick="openTab('comprador', this)">1. Fazer Pedido (Comprador)</button>
-      <button type="button" class="tab-btn" onclick="openTab('comparador', this)">2. Comparador de Preços (Lojas PY)</button>
-      <button type="button" class="tab-btn" onclick="openTab('rastreio', this)">3. Rastreio WhatsApp (Marcos)</button>
-      <button type="button" class="tab-btn" onclick="openTab('freteiro', this)">4. Sou Freteiro (Beta Grátis)</button>
-      <button type="button" class="tab-btn" onclick="openTab('baixa', this)">5. Confirmar Entrega (Código)</button>
-      <button type="button" class="tab-btn" onclick="openTab('posvenda', this)">6. Pós-Venda e Avaliação</button>
+      <button type="button" class="tab-btn active" onclick="openTab('vitrine', this)">1. Vitrine Inicial (40 Produtos)</button>
+      <button type="button" class="tab-btn" onclick="openTab('comprador', this)">2. Fazer Pedido / Cofre</button>
+      <button type="button" class="tab-btn" onclick="openTab('comparador', this)">3. Comparador de Preços</button>
+      <button type="button" class="tab-btn" onclick="openTab('rastreio', this)">4. Rastreio WhatsApp</button>
+      <button type="button" class="tab-btn" onclick="openTab('freteiro', this)">5. Sou Freteiro (Beta Grátis)</button>
+      <button type="button" class="tab-btn" onclick="openTab('baixa', this)">6. Confirmar Entrega</button>
+      <button type="button" class="tab-btn" onclick="openTab('posvenda', this)">7. Pós-Venda e Avaliação</button>
     </div>
 
-    <!-- ABA 1: COMPRADOR -->
-    <div id="tab-comprador" class="grid">
+    <!-- ABA 1: VITRINE INICIAL COM 40 PRODUTOS -->
+    <div id="tab-vitrine" class="card">
+      <span class="section-tag">Vitrine Inicial — Top 40 Mais Buscados</span>
+      <h2 style="margin:0 0 6px; font-size:21px;">Produtos em Destaque do Paraguai</h2>
+      <p class="small-note" style="margin:0 0 14px;">
+        O valor em <strong>US$</strong> mostra a referência da loja e o valor em <strong>R$</strong> em destaque já inclui +25% de serviço na taxa pré-definida. Clique em <strong>"Quer receber em sua casa? Clique aqui"</strong> para ir direto ao pedido.
+      </p>
+
+      <div class="showcase-controls">
+        <div class="cat-pills" id="catPills"></div>
+        <input type="text" id="prodSearch" placeholder="Buscar entre os 40 produtos..." style="min-width:240px;" oninput="renderShowcase()" />
+      </div>
+
+      <div id="productsGrid" class="products-grid"></div>
+    </div>
+
+    <!-- ABA 2: COMPRADOR / COFRE -->
+    <div id="tab-comprador" class="grid hidden">
       <form id="orderForm" class="card" onsubmit="createOrder(event)">
-        <span class="section-tag">Novo Pedido</span>
-        <h2 style="margin:0 0 14px; font-size:19px;">Produto, Pagamento e Entrega</h2>
+        <span class="section-tag">Fechamento do Pedido</span>
+        <h2 style="margin:0 0 14px; font-size:19px;">Receber em Sua Casa — Cofre Tio Patinhas</h2>
 
         <div class="field">
           <label>Loja no Paraguai</label>
@@ -491,4 +615,243 @@
       </div>
     </div>
 
-    <!-- ABA 2:
+    <!-- ABA 3: COMPARADOR DE PREÇOS -->
+    <div id="tab-comparador" class="card hidden">
+      <span class="section-tag">Pesquisa entre Lojas do Paraguai</span>
+      <h2 style="margin:0 0 8px; font-size:20px;">Comparador de Preços (US$ + 25% → R$)</h2>
+      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
+        Adicione os preços encontrados em diferentes lojas do Paraguai para comparar o menor valor e enviar direto para o pedido.
+      </p>
+
+      <form onsubmit="addOffer(event)" class="row-3" style="grid-template-columns: 1.3fr 2fr 1fr auto; align-items:end;">
+        <div class="field" style="margin:0;">
+          <label>Loja *</label>
+          <select id="cmpStore">
+            <option>Cellshop</option>
+            <option>Nissei</option>
+            <option>Shopping China</option>
+            <option>Atacado Games</option>
+            <option>Mega Eletrônicos</option>
+          </select>
+        </div>
+        <div class="field" style="margin:0;">
+          <label>Produto *</label>
+          <input type="text" id="cmpProduct" required placeholder="Ex.: iPhone 16 Pro 256GB" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label>Preço (US$) *</label>
+          <input type="number" id="cmpPrice" step="0.01" min="0.01" required placeholder="890.00" />
+        </div>
+        <button type="submit" class="btn-primary" style="width:auto; padding:10px 16px;">+ Comparar</button>
+      </form>
+
+      <div class="field" style="margin-top:14px; max-width:340px;">
+        <label>Filtrar por produto</label>
+        <input type="text" id="cmpFilter" placeholder="Buscar produto na lista..." oninput="renderComparator()" />
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Loja</th>
+              <th>Produto</th>
+              <th>Loja (US$)</th>
+              <th>Total +25% (US$)</th>
+              <th>Estimado em R$</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ABA 4: RASTREIO WHATSAPP POR MARCOS -->
+    <div id="tab-rastreio" class="card hidden" style="max-width:720px;">
+      <span class="section-tag">Acompanhamento por Etapas</span>
+      <h2 style="margin:0 0 8px; font-size:20px;">Rastreio do Pedido via WhatsApp</h2>
+      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
+        Avise o comprador quando o freteiro retirar e sair a caminho (com previsão de entrega) e quando o pedido chegar para entrega.
+      </p>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Número do pedido</label>
+          <input type="text" id="trkOrderId" placeholder="Ex.: BBPY-123456" oninput="buildTrackingLinks()" />
+        </div>
+        <div class="field">
+          <label>WhatsApp do comprador (DDD + número)</label>
+          <input type="text" id="trkBuyerPhone" placeholder="Ex.: 45999999999" oninput="buildTrackingLinks()" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Previsão de entrega</label>
+          <input type="text" id="trkForecast" placeholder="Ex.: dia 10/12 (quinta-feira)" oninput="buildTrackingLinks()" />
+        </div>
+        <div class="field">
+          <label>Nome do freteiro (opcional)</label>
+          <input type="text" id="trkCourier" placeholder="Ex.: Marcos" oninput="buildTrackingLinks()" />
+        </div>
+      </div>
+
+      <div id="trackActions" class="track-box">
+        <div style="font-size:13px; font-weight:800; color:#14532d;">MENSAGENS PRONTAS PARA ENVIAR NO WHATSAPP:</div>
+        <p id="trackPreview" style="margin:8px 0; font-size:13.5px; color:#1e293b;"></p>
+        <div id="trackButtons"></div>
+      </div>
+    </div>
+
+    <!-- ABA 5: FRETEIRO -->
+    <div id="tab-freteiro" class="card hidden" style="max-width:640px;">
+      <span class="section-tag">Parceiros de Rota</span>
+      <h2 style="margin:0 0 8px; font-size:20px;">Credenciamento de Freteiro — Beta Grátis (R$ 0,00/mês)</h2>
+      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
+        Mensalidade gratuita na fase inicial (futuramente R$ 200,00/mês). Na entrega, o comprador passa o código de 4 dígitos e você recebe <strong>99%</strong> do valor travado no Cofre Tio Patinhas (<strong>1%</strong> fica para a plataforma).
+      </p>
+      <form onsubmit="registerFreteiro(event)">
+        <div class="field"><label>Nome completo *</label><input type="text" id="fName" required /></div>
+        <div class="field"><label>WhatsApp *</label><input type="text" id="fWpp" required placeholder="+55..." /></div>
+        <div class="field"><label>Cidades da rota</label><input type="text" id="fRoutes" placeholder="Ex.: Foz do Iguaçu, Cascavel..." /></div>
+        <button type="submit" class="btn-primary">Solicitar Credenciamento Gratuito</button>
+      </form>
+      <div id="freteiroMsg" class="msg ok hidden">Cadastro enviado! Use a aba <strong>6. Confirmar Entrega</strong> ao concluir uma entrega.</div>
+    </div>
+
+    <!-- ABA 6: CONFIRMAR ENTREGA -->
+    <div id="tab-baixa" class="card hidden" style="max-width:540px;">
+      <span class="section-tag">Liberação Segura</span>
+      <h2 style="margin:0 0 8px; font-size:20px;">Baixa de Entrega — Cofre Tio Patinhas</h2>
+      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
+        Informe o número do pedido e o código de 4 dígitos dado pelo comprador na entrega em mãos.
+      </p>
+      <form onsubmit="confirmDelivery(event)">
+        <div class="field"><label>Número do pedido *</label><input type="text" id="lookupId" required placeholder="Ex.: BBPY-123456" /></div>
+        <div class="field"><label>Código de 4 dígitos do comprador *</label><input type="text" id="lookupCode" maxlength="4" required placeholder="0000" style="font-size:20px; letter-spacing:5px; font-weight:700;" /></div>
+        <button type="submit" class="btn-green">Validar Código e Liberar Pagamento (99%)</button>
+      </form>
+      <div id="baixaMsg" class="msg hidden"></div>
+    </div>
+
+    <!-- ABA 7: PÓS-VENDA E AVALIAÇÃO -->
+    <div id="tab-posvenda" class="grid hidden">
+      <form class="card" onsubmit="saveReview(event)">
+        <span class="section-tag">Pós-Venda</span>
+        <h2 style="margin:0 0 8px; font-size:19px;">Avaliação do Pedido Entregue</h2>
+        <p class="small-note" style="margin:0 0 14px;">Avalie separadamente o produto, o prazo de entrega e o atendimento do freteiro.</p>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Número do pedido *</label>
+            <input type="text" id="revOrderId" required placeholder="Ex.: BBPY-123456" oninput="updateReviewInviteLink()" />
+          </div>
+          <div class="field">
+            <label>WhatsApp do comprador (opcional)</label>
+            <input type="text" id="revBuyerPhone" placeholder="Ex.: 45999999999" oninput="updateReviewInviteLink()" />
+          </div>
+        </div>
+
+        <div class="row-3" style="grid-template-columns: 1fr 1fr 1fr;">
+          <div class="field">
+            <label>Produto (1 a 5) *</label>
+            <select id="revProduct">
+              <option value="5">5 ★ — Perfeito</option>
+              <option value="4">4 ★ — Bom</option>
+              <option value="3">3 ★ — Regular</option>
+              <option value="2">2 ★ — Ruim</option>
+              <option value="1">1 ★ — Péssimo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Prazo entrega (1 a 5) *</label>
+            <select id="revDeadline">
+              <option value="5">5 ★ — No prazo</option>
+              <option value="4">4 ★ — Quase no prazo</option>
+              <option value="3">3 ★ — Atrasou pouco</option>
+              <option value="2">2 ★ — Atrasou muito</option>
+              <option value="1">1 ★ — Muito atrasado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Freteiro (1 a 5) *</label>
+            <select id="revCourier">
+              <option value="5">5 ★ — Excelente</option>
+              <option value="4">4 ★ — Muito bom</option>
+              <option value="3">3 ★ — Ok</option>
+              <option value="2">2 ★ — Fraco</option>
+              <option value="1">1 ★ — Ruim</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Comentário do pós-venda (opcional)</label>
+          <textarea id="revComment" rows="2" placeholder="Como foi o produto, a entrega e o atendimento do freteiro?"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Registrar Avaliação do Pós-Venda</button>
+
+        <div id="reviewInviteBox" class="track-box" style="margin-top:14px;">
+          <div style="font-size:12px; font-weight:800; color:#14532d;">PEDIR AVALIAÇÃO NO WHATSAPP APÓS A ENTREGA</div>
+          <p id="reviewInvitePreview" class="small-note" style="margin:6px 0;"></p>
+          <div id="reviewInviteBtn"></div>
+        </div>
+      </form>
+
+      <div class="card summary">
+        <span class="section-tag">Qualidade da Operação</span>
+        <h2 style="margin:0 0 10px; font-size:19px;">Resumo das Avaliações</h2>
+        <div id="reviewStats" class="total-highlight">Média geral: — (0 avaliações)</div>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Top 40 produtos mais buscados do Paraguai (edite ou substitua quando receber os arquivos das lojas)
+    const CATALOG_40 = [
+      { category: "Celulares", store: "Cellshop", name: "iPhone 16 Pro Max 256GB", priceUsd: 1149.00 },
+      { category: "Celulares", store: "Cellshop", name: "iPhone 16 Pro 128GB", priceUsd: 949.00 },
+      { category: "Celulares", store: "Nissei", name: "iPhone 16 128GB", priceUsd: 779.00 },
+      { category: "Celulares", store: "Nissei", name: "iPhone 15 128GB", priceUsd: 659.00 },
+      { category: "Celulares", store: "Cellshop", name: "Samsung Galaxy S25 Ultra 256GB", priceUsd: 1099.00 },
+      { category: "Celulares", store: "Nissei", name: "Samsung Galaxy S24 FE 128GB", priceUsd: 469.00 },
+      { category: "Celulares", store: "Mega Eletrônicos", name: "Xiaomi Redmi Note 14 Pro 256GB", priceUsd: 259.00 },
+      { category: "Celulares", store: "Mega Eletrônicos", name: "Poco X6 Pro 5G 256GB", priceUsd: 299.00 },
+
+      { category: "Notebooks & Tablets", store: "Nissei", name: "MacBook Air M3 13\" 8GB/256GB", priceUsd: 929.00 },
+      { category: "Notebooks & Tablets", store: "Cellshop", name: "MacBook Pro M3 14\" 16GB/512GB", priceUsd: 1599.00 },
+      { category: "Notebooks & Tablets", store: "Nissei", name: "iPad 10ª Geração 64GB Wi-Fi", priceUsd: 339.00 },
+      { category: "Notebooks & Tablets", store: "Cellshop", name: "iPad Air M2 11\" 128GB", priceUsd: 569.00 },
+      { category: "Notebooks & Tablets", store: "Atacado Games", name: "Notebook Gamer Nitro V15 RTX 3050", priceUsd: 699.00 },
+      { category: "Notebooks & Tablets", store: "Nissei", name: "Galaxy Tab S9 FE 128GB", priceUsd: 389.00 },
+
+      { category: "Áudio & Smartwatches", store: "Cellshop", name: "AirPods Pro 2ª Geração USB-C", priceUsd: 199.00 },
+      { category: "Áudio & Smartwatches", store: "Nissei", name: "AirPods 4 com Cancelamento de Ruído", priceUsd: 159.00 },
+      { category: "Áudio & Smartwatches", store: "Cellshop", name: "Apple Watch Series 10 42mm", priceUsd: 379.00 },
+      { category: "Áudio & Smartwatches", store: "Cellshop", name: "Apple Watch SE 2ª Geração 40mm", priceUsd: 229.00 },
+      { category: "Áudio & Smartwatches", store: "Atacado Games", name: "JBL Charge 5 Bluetooth", priceUsd: 139.00 },
+      { category: "Áudio & Smartwatches", store: "Atacado Games", name: "JBL PartyBox Encore Essential", priceUsd: 289.00 },
+
+      { category: "Games & Câmeras", store: "Atacado Games", name: "PlayStation 5 Slim Disco 1TB", priceUsd: 469.00 },
+      { category: "Games & Câmeras", store: "Atacado Games", name: "Nintendo Switch OLED 64GB", priceUsd: 319.00 },
+      { category: "Games & Câmeras", store: "Atacado Games", name: "Controle DualSense PS5", priceUsd: 68.00 },
+      { category: "Games & Câmeras", store: "Cellshop", name: "DJI Mini 4K Drone Fly More Combo", priceUsd: 399.00 },
+      { category: "Games & Câmeras", store: "Cellshop", name: "GoPro Hero 13 Black", priceUsd: 369.00 },
+      { category: "Games & Câmeras", store: "Atacado Games", name: "SSD NVMe 1TB Kingston / Samsung", priceUsd: 79.00 },
+
+      { category: "Perfumes Importados", store: "Shopping China", name: "Sauvage Dior Eau de Parfum 100ml", priceUsd: 128.00 },
+      { category: "Perfumes Importados", store: "Shopping China", name: "Bleu de Chanel Eau de Parfum 100ml", priceUsd: 145.00 },
+      { category: "Perfumes Importados", store: "Shopping China", name: "212 VIP Men Carolina Herrera 100ml", priceUsd: 82.00 },
+      { category: "Perfumes Importados", store: "Shopping China", name: "Good Girl Carolina Herrera 80ml", priceUsd: 98.00 },
+      { category: "Perfumes Importados", store: "Cellshop", name: "Paco Rabanne Phantom 100ml", priceUsd: 89.00 },
+      { category: "Perfumes Importados", store: "Shopping China", name: "Acqua di Giò Profondo 100ml", priceUsd: 112.00 },
+      { category: "Perfumes Importados", store: "Shopping China", name: "Lattafa Khamrah 100ml", priceUsd: 42.00 },
+      { category: "Perfumes Importados", store: "Cellshop", name: "Versace Eros Eau de Toilette 100ml", priceUsd: 74.00 },
+
+      { category: "Casa & Utilidades", store: "Shopping China", name: "Cafeteira Nespresso Vertuo Pop", priceUsd: 119.00 },
+      { category: "Casa & Utilidades", store: "Nissei", name: "Robô Aspirador Xiaomi Vacuum S20", priceUsd: 189.00 },
+      { category: "Casa & Utilidades", store: "Shopping China", name: "Dyson Airwrap / Secador Profissional", priceUsd: 449.00 },
+      { category: "Casa & Utilidades", store: "Shopping China", name: "Stanley Quencher 40oz (1,18L)", priceUsd:
