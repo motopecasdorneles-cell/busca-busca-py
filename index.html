@@ -222,6 +222,19 @@
       font-size: 12px;
     }
 
+    .btn-wpp-step {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-right: 8px;
+      margin-top: 6px;
+    }
+
     .btn-copy {
       background: var(--navy);
       color: #fff;
@@ -276,6 +289,14 @@
       border-radius: 10px;
       background: #eff6ff;
       border: 1.5px solid #93c5fd;
+    }
+
+    .track-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
     }
 
     .code-big {
@@ -350,8 +371,9 @@
     <div class="tabs">
       <button type="button" class="tab-btn active" onclick="openTab('comprador', this)">1. Fazer Pedido (Comprador)</button>
       <button type="button" class="tab-btn" onclick="openTab('comparador', this)">2. Comparador de Preços (Lojas PY)</button>
-      <button type="button" class="tab-btn" onclick="openTab('freteiro', this)">3. Sou Freteiro (Beta Grátis)</button>
-      <button type="button" class="tab-btn" onclick="openTab('baixa', this)">4. Confirmar Entrega (Código)</button>
+      <button type="button" class="tab-btn" onclick="openTab('rastreio', this)">3. Rastreio WhatsApp (Marcos)</button>
+      <button type="button" class="tab-btn" onclick="openTab('freteiro', this)">4. Sou Freteiro (Beta Grátis)</button>
+      <button type="button" class="tab-btn" onclick="openTab('baixa', this)">5. Confirmar Entrega (Código)</button>
     </div>
 
     <!-- ABA 1: COMPRADOR -->
@@ -416,7 +438,7 @@
           </div>
           <div class="field">
             <label>Telefone / WhatsApp *</label>
-            <input type="text" id="recipientPhone" required />
+            <input type="text" id="recipientPhone" required placeholder="Ex.: 45999999999" />
           </div>
         </div>
 
@@ -478,401 +500,3 @@
             <option>Mega Eletrônicos</option>
           </select>
         </div>
-        <div class="field" style="margin:0;">
-          <label>Produto *</label>
-          <input type="text" id="cmpProduct" required placeholder="Ex.: iPhone 16 Pro 256GB" />
-        </div>
-        <div class="field" style="margin:0;">
-          <label>Preço (US$) *</label>
-          <input type="number" id="cmpPrice" step="0.01" min="0.01" required placeholder="890.00" />
-        </div>
-        <button type="submit" class="btn-primary" style="width:auto; padding:10px 16px;">+ Comparar</button>
-      </form>
-
-      <div class="field" style="margin-top:14px; max-width:340px;">
-        <label>Filtrar por produto</label>
-        <input type="text" id="cmpFilter" placeholder="Buscar produto na lista..." oninput="renderComparator()" />
-      </div>
-
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Loja</th>
-              <th>Produto</th>
-              <th>Loja (US$)</th>
-              <th>Total +25% (US$)</th>
-              <th>Estimado em R$</th>
-              <th>Ação</th>
-            </tr>
-          </thead>
-          <tbody id="cmpBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- ABA 3: FRETEIRO -->
-    <div id="tab-freteiro" class="card hidden" style="max-width:640px;">
-      <span class="section-tag">Parceiros de Rota</span>
-      <h2 style="margin:0 0 8px; font-size:20px;">Credenciamento de Freteiro — Beta Grátis (R$ 0,00/mês)</h2>
-      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
-        Mensalidade gratuita na fase inicial (futuramente R$ 200,00/mês). Na entrega, o comprador passa o código de 4 dígitos e você recebe <strong>99%</strong> do valor travado no Cofre Tio Patinhas (<strong>1%</strong> fica para a plataforma).
-      </p>
-      <form onsubmit="registerFreteiro(event)">
-        <div class="field"><label>Nome completo *</label><input type="text" id="fName" required /></div>
-        <div class="field"><label>WhatsApp *</label><input type="text" id="fWpp" required placeholder="+55..." /></div>
-        <div class="field"><label>Cidades da rota</label><input type="text" id="fRoutes" placeholder="Ex.: Foz do Iguaçu, Cascavel..." /></div>
-        <button type="submit" class="btn-primary">Solicitar Credenciamento Gratuito</button>
-      </form>
-      <div id="freteiroMsg" class="msg ok hidden">Cadastro enviado! Use a aba <strong>4. Confirmar Entrega (Código)</strong> ao concluir uma entrega.</div>
-    </div>
-
-    <!-- ABA 4: CONFIRMAR ENTREGA -->
-    <div id="tab-baixa" class="card hidden" style="max-width:540px;">
-      <span class="section-tag">Liberação Segura</span>
-      <h2 style="margin:0 0 8px; font-size:20px;">Baixa de Entrega — Cofre Tio Patinhas</h2>
-      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
-        Informe o número do pedido e o código de 4 dígitos dado pelo comprador na entrega em mãos.
-      </p>
-      <form onsubmit="confirmDelivery(event)">
-        <div class="field"><label>Número do pedido *</label><input type="text" id="lookupId" required placeholder="Ex.: BBPY-123456" /></div>
-        <div class="field"><label>Código de 4 dígitos do comprador *</label><input type="text" id="lookupCode" maxlength="4" required placeholder="0000" style="font-size:20px; letter-spacing:5px; font-weight:700;" /></div>
-        <button type="submit" class="btn-green">Validar Código e Liberar Pagamento (99%)</button>
-      </form>
-      <div id="baixaMsg" class="msg hidden"></div>
-    </div>
-  </div>
-
-  <script>
-    const orders = [];
-    const offers = [];
-    let lastCepConsulted = "";
-
-    function fmtUsd(v) { return "US$ " + Number(v || 0).toFixed(2); }
-    function fmtBrl(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
-
-    function openTab(tab, btn) {
-      ["comprador", "comparador", "freteiro", "baixa"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
-      document.getElementById("tab-" + tab).classList.remove("hidden");
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-    }
-
-    function toggleCustomStore() {
-      const val = document.getElementById("store").value;
-      document.getElementById("customStoreBox").classList.toggle("hidden", val !== "Outra Loja");
-    }
-
-    async function lookupCep() {
-      const rawCep = document.getElementById("cep").value.replace(/\D/g, "");
-      const statusEl = document.getElementById("cepStatus");
-      if (rawCep.length !== 8) {
-        statusEl.textContent = "Digite os 8 números do CEP para preencher automaticamente.";
-        return;
-      }
-      if (rawCep === lastCepConsulted) return;
-      lastCepConsulted = rawCep;
-      statusEl.textContent = "Buscando CEP...";
-
-      try {
-        const res = await fetch(`https://viacep.com.br/ws/${rawCep}/json/`);
-        const data = await res.json();
-        if (data.erro) {
-          statusEl.textContent = "CEP não encontrado. Preencha os campos manualmente.";
-          return;
-        }
-        document.getElementById("street").value = data.logradouro || "";
-        document.getElementById("neighborhood").value = data.bairro || "";
-        document.getElementById("city").value = data.localidade || "";
-        document.getElementById("uf").value = (data.uf || "").toUpperCase();
-        statusEl.textContent = "Endereço preenchido automaticamente via CEP!";
-      } catch {
-        statusEl.textContent = "Não foi possível consultar o CEP agora. Preencha manualmente.";
-      }
-    }
-
-    function computeTotals(priceUsd, rate, paymentMethod) {
-      const baseUsd = Math.max(0, Number(priceUsd) || 0);
-      const serviceUsd = baseUsd * 0.25;
-      const subtotalUsd = baseUsd + serviceUsd;
-      const subtotalBrl = subtotalUsd * rate;
-      const cardFeeBrl = paymentMethod === "cartao_parcelado" ? subtotalBrl * 0.05 : 0;
-      const totalBrl = subtotalBrl + cardFeeBrl;
-      const netFreteiroBrl = totalBrl * 0.99;
-      const platformFeeBrl = totalBrl * 0.01;
-      return { baseUsd, serviceUsd, subtotalUsd, subtotalBrl, cardFeeBrl, totalBrl, netFreteiroBrl, platformFeeBrl };
-    }
-
-    function updateSimulation() {
-      const price = Math.max(0, parseFloat(document.getElementById("priceUsd").value) || 0);
-      const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
-      const method = document.getElementById("paymentMethod").value;
-      const t = computeTotals(price, rate, method);
-
-      document.getElementById("simProduct").textContent = `Produto: ${fmtUsd(t.baseUsd)} (${fmtBrl(t.baseUsd * rate)})`;
-      document.getElementById("simFee").textContent = `Taxa de serviço (+25%): ${fmtUsd(t.serviceUsd)} (${fmtBrl(t.serviceUsd * rate)})`;
-      document.getElementById("simCardFee").textContent = `Taxa cartão parcelado (+5%): ${fmtBrl(t.cardFeeBrl)}`;
-      document.getElementById("simTotal").textContent = `Total no Cofre: ${fmtUsd(t.subtotalUsd)} → ${fmtBrl(t.totalBrl)}`;
-      document.getElementById("simSplit").textContent = `Repasse freteiro (99%): ${fmtBrl(t.netFreteiroBrl)} | Plataforma (1%): ${fmtBrl(t.platformFeeBrl)}`;
-    }
-
-    function addOffer(e) {
-      e.preventDefault();
-      const store = document.getElementById("cmpStore").value;
-      const product = document.getElementById("cmpProduct").value.trim();
-      const priceUsd = Math.max(0, parseFloat(document.getElementById("cmpPrice").value) || 0);
-      if (!product || priceUsd <= 0) return;
-
-      offers.push({ store, product, priceUsd });
-      document.getElementById("cmpPrice").value = "";
-      renderComparator();
-    }
-
-    function useOfferInOrder(idx) {
-      const item = offers[idx];
-      if (!item) return;
-      const storeSelect = document.getElementById("store");
-      const hasOption = Array.from(storeSelect.options).some(o => o.value === item.store);
-      if (hasOption) {
-        storeSelect.value = item.store;
-        toggleCustomStore();
-      } else {
-        storeSelect.value = "Outra Loja";
-        toggleCustomStore();
-        document.getElementById("customStore").value = item.store;
-      }
-      document.getElementById("productName").value = item.product;
-      document.getElementById("priceUsd").value = item.priceUsd.toFixed(2);
-      updateSimulation();
-      const firstTabBtn = document.querySelector(".tab-btn");
-      openTab("comprador", firstTabBtn);
-    }
-
-    function renderComparator() {
-      const filter = (document.getElementById("cmpFilter").value || "").trim().toLowerCase();
-      const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
-      const tbody = document.getElementById("cmpBody");
-
-      const list = offers
-        .map((o, idx) => ({ ...o, idx }))
-        .filter(o => !filter || o.product.toLowerCase().includes(filter) || o.store.toLowerCase().includes(filter))
-        .sort((a, b) => a.priceUsd - b.priceUsd);
-
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);">Nenhuma oferta cadastrada ainda. Adicione os preços encontrados nas lojas do Paraguai acima.</td></tr>`;
-        return;
-      }
-
-      const cheapestUsd = list[0].priceUsd;
-
-      tbody.innerHTML = list.map(o => {
-        const totalUsd = o.priceUsd * 1.25;
-        const totalBrl = totalUsd * rate;
-        const isBest = o.priceUsd === cheapestUsd;
-        return `
-          <tr class="${isBest ? "best-row" : ""}">
-            <td><strong>${o.store}</strong> ${isBest ? '<span class="badge-best">Menor preço</span>' : ""}</td>
-            <td>${o.product}</td>
-            <td>${fmtUsd(o.priceUsd)}</td>
-            <td>${fmtUsd(totalUsd)}</td>
-            <td><strong>${fmtBrl(totalBrl)}</strong></td>
-            <td><button type="button" class="btn-mini" onclick="useOfferInOrder(${o.idx})">Pedir este</button></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function refreshAll() {
-      updateSimulation();
-      renderComparator();
-    }
-
-    function crc16Ccitt(str) {
-      let crc = 0xFFFF;
-      for (let i = 0; i < str.length; i++) {
-        crc ^= str.charCodeAt(i) << 8;
-        for (let bit = 0; bit < 8; bit++) {
-          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
-          crc &= 0xFFFF;
-        }
-      }
-      return crc.toString(16).toUpperCase().padStart(4, "0");
-    }
-
-    function emvField(id, value) {
-      const v = String(value);
-      return id + String(v.length).padStart(2, "0") + v;
-    }
-
-    function buildPixPayload(pixKey, merchantName, merchantCity, amountBrl, txid) {
-      const cleanKey = (pixKey || "45991573102").trim();
-      const gui = emvField("00", "br.gov.bcb.pix");
-      const keyField = emvField("01", cleanKey);
-      const merchantAccountInfo = emvField("26", gui + keyField);
-
-      const cleanMerchant = (merchantName || "COFRE TIO PATINHAS")
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^A-Za-z0-9 ]/g, "").substring(0, 25).toUpperCase() || "COFRE TIO PATINHAS";
-
-      const cleanCity = (merchantCity || "FOZ DO IGUACU")
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^A-Za-z0-9 ]/g, "").substring(0, 15).toUpperCase() || "FOZ DO IGUACU";
-
-      const amountStr = Number(amountBrl || 0).toFixed(2);
-      const addDataField = emvField("62", emvField("05", (txid || "BBPY").replace(/[^A-Za-z0-9]/g, "").substring(0, 25) || "BBPY"));
-
-      const payloadWithoutCrc =
-        emvField("00", "01") +
-        merchantAccountInfo +
-        emvField("52", "0000") +
-        emvField("53", "986") +
-        emvField("54", amountStr) +
-        emvField("58", "BR") +
-        emvField("59", cleanMerchant) +
-        emvField("60", cleanCity) +
-        addDataField +
-        "6304";
-
-      return payloadWithoutCrc + crc16Ccitt(payloadWithoutCrc);
-    }
-
-    function copyPixCode(codeText) {
-      navigator.clipboard?.writeText(codeText);
-      alert("Código Pix copiado! Cole no app do seu banco para pagar.");
-    }
-
-    function createOrder(e) {
-      e.preventDefault();
-      const price = Math.max(0, parseFloat(document.getElementById("priceUsd").value) || 0);
-      const rate = Math.max(0.01, parseFloat(document.getElementById("exchangeRate").value) || 6);
-      const method = document.getElementById("paymentMethod").value;
-      if (price <= 0) return;
-
-      const t = computeTotals(price, rate, method);
-      const storeSel = document.getElementById("store").value;
-      const storeName = storeSel === "Outra Loja" ? (document.getElementById("customStore").value.trim() || "Outra Loja") : storeSel;
-
-      const orderId = "BBPY-" + Math.floor(100000 + Math.random() * 900000);
-      const pixKey = document.getElementById("pixKeyConfig").value.trim() || "45991573102";
-      const cardBaseUrl = document.getElementById("cardLinkConfig").value.trim();
-
-      const methodLabel =
-        method === "pix" ? "Pix (0% extra)" :
-        method === "cartao_vista" ? "Cartão à vista (0% extra)" :
-        "Cartão parcelado (+5% taxa da operadora)";
-
-      const pixCode = buildPixPayload(pixKey, "COFRE TIO PATINHAS", "FOZ DO IGUACU", t.totalBrl, orderId);
-
-      const cardUrl = cardBaseUrl
-        ? `${cardBaseUrl}${cardBaseUrl.includes("?") ? "&" : "?"}pedido=${encodeURIComponent(orderId)}&valor=${t.totalBrl.toFixed(2)}&modalidade=${method}`
-        : `https://wa.me/5545991573102?text=${encodeURIComponent(`Olá! Quero link de pagamento no cartão (${methodLabel}) para o pedido ${orderId} no valor congelado de ${fmtBrl(t.totalBrl)}.`)}`;
-
-      const order = {
-        id: orderId,
-        store: storeName,
-        product: document.getElementById("productName").value.trim(),
-        method,
-        methodLabel,
-        pixKey,
-        pixCode,
-        cardUrl,
-        city: document.getElementById("city").value.trim(),
-        uf: document.getElementById("uf").value.trim().toUpperCase(),
-        street: document.getElementById("street").value.trim(),
-        number: document.getElementById("number").value.trim(),
-        lockedRate: rate,
-        lockedBrl: t.totalBrl,
-        lockedNetBrl: t.netFreteiroBrl,
-        lockedPlatBrl: t.platformFeeBrl,
-        code: String(Math.floor(1000 + Math.random() * 9000)),
-        attempts: 0,
-        status: "AGUARDANDO_PAGAMENTO_COFRE"
-      };
-
-      orders.unshift(order);
-      document.getElementById("lookupId").value = order.id;
-
-      const paymentBlockHtml = method === "pix"
-        ? `
-          <div class="pay-box">
-            <div style="font-size:12px; font-weight:800; color:#1e3a8a;">PAGAMENTO VIA PIX — COFRE TIO PATINHAS</div>
-            <p style="margin:5px 0; font-size:13px;">Chave Pix: <strong>${order.pixKey}</strong> | Valor congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
-            <textarea readonly rows="3" style="width:100%; font-size:12px;">${order.pixCode}</textarea>
-            <button type="button" class="btn-copy" onclick="copyPixCode(${JSON.stringify(order.pixCode)})">Copiar Código Pix (Copia e Cola)</button>
-          </div>
-        `
-        : `
-          <div class="pay-box">
-            <div style="font-size:12px; font-weight:800; color:#1e3a8a;">PAGAMENTO NO CARTÃO — ${order.methodLabel.toUpperCase()}</div>
-            <p style="margin:5px 0; font-size:13px;">Valor total congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
-            <a class="btn-link-pay" href="${order.cardUrl}" target="_blank" rel="noopener noreferrer">Abrir Link de Pagamento no Cartão</a>
-          </div>
-        `;
-
-      const box = document.getElementById("orderReceipt");
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:16px;">Pedido ${order.id}</strong>
-          <span class="badge-cofre">${order.status}</span>
-        </div>
-        <p style="margin:8px 0 4px; font-size:14px;"><strong>Valor Congelado em R$:</strong> ${fmtBrl(order.lockedBrl)} (${order.methodLabel} | câmbio travado: ${fmtBrl(order.lockedRate)}/US$)</p>
-        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Loja: ${order.store} — ${order.product}</p>
-        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Destino: ${order.street}, ${order.number} — ${order.city}/${order.uf}</p>
-        ${paymentBlockHtml}
-        <div class="code-box">
-          <div style="font-size:12px; font-weight:800; color:#92400e;">CÓDIGO SECRETO DE ENTREGA (SÓ PARA O COMPRADOR)</div>
-          <div class="code-big">${order.code}</div>
-          <p style="margin:6px 0 0; font-size:12px; color:#78350f;">Entregue este código ao freteiro SOMENTE na entrega física para liberar ${fmtBrl(order.lockedNetBrl)}.</p>
-        </div>
-      `;
-    }
-
-    function registerFreteiro(e) {
-      e.preventDefault();
-      document.getElementById("freteiroMsg").classList.remove("hidden");
-    }
-
-    function confirmDelivery(e) {
-      e.preventDefault();
-      const id = document.getElementById("lookupId").value.trim().toUpperCase();
-      const code = document.getElementById("lookupCode").value.trim();
-      const msg = document.getElementById("baixaMsg");
-      msg.className = "msg";
-
-      const target = orders.find(o => o.id === id);
-      if (!target) {
-        msg.classList.add("err");
-        msg.textContent = "Pedido não encontrado. Verifique o número (ex.: BBPY-123456).";
-        return;
-      }
-      if (target.status === "ENTREGUE_LIBERADO") {
-        msg.classList.add("info");
-        msg.textContent = `Este pedido já foi entregue e liberado (${fmtBrl(target.lockedNetBrl)}).`;
-        return;
-      }
-      if (target.status === "BLOQUEADO") {
-        msg.classList.add("err");
-        msg.textContent = "Pedido bloqueado por excesso de tentativas incorretas.";
-        return;
-      }
-      if (target.code !== code) {
-        target.attempts += 1;
-        if (target.attempts >= 5) target.status = "BLOQUEADO";
-        msg.classList.add("err");
-        msg.textContent = target.status === "BLOQUEADO"
-          ? "Código incorreto. Limite de 5 tentativas atingido — pedido bloqueado."
-          : `Código incorreto (${target.attempts}/5 tentativas).`;
-        return;
-      }
-
-      target.status = "ENTREGUE_LIBERADO";
-      msg.classList.add("ok");
-      msg.textContent = `Entrega confirmada! Cofre Tio Patinhas liberou ${fmtBrl(target.lockedNetBrl)} ao freteiro (1% da plataforma: ${fmtBrl(target.lockedPlatBrl)}).`;
-      document.getElementById("lookupCode").value = "";
-    }
-
-    refreshAll();
-  </script>
-</body>
-</html>
