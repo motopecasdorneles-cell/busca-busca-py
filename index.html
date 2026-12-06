@@ -425,6 +425,17 @@
       margin-top: 4px;
     }
 
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      padding: 9px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
     .btn-mini {
       background: var(--blue);
       color: #fff;
@@ -474,6 +485,38 @@
       border-radius: 8px;
       font-weight: 700;
       font-size: 13.5px;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .logged-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
     }
 
     .summary {
@@ -586,7 +629,6 @@
       </a>
     </header>
 
-    <!-- PAINEL DE TAXA, CHAVE PIX E LINK DE CARTÃO -->
     <div class="config-bar">
       <div class="field" style="margin:0;">
         <label>Taxa US$ pré-definida (BRL/USD)</label>
@@ -602,7 +644,6 @@
       </div>
     </div>
 
-    <!-- LINKS DIRETOS PARA CATÁLOGOS OFICIAIS NO PARAGUAI -->
     <div class="stores-bar">
       <div>
         <div style="font-size:13px; font-weight:800; color:var(--navy);">Consulte qualquer produto direto nas lojas do Paraguai:</div>
@@ -626,7 +667,6 @@
       <button type="button" class="tab-btn" onclick="openTab('posvenda', this)">7. Pós-Venda e Avaliação</button>
     </div>
 
-    <!-- ABA 1: VITRINE INICIAL -->
     <div id="tab-vitrine" class="card">
       <div class="banner-strip">
         <span>COMPRE AGORA E RECEBA EM CASA COM TOTAL SEGURANÇA — CUSTÓDIA COFRE TIO PATINHAS</span>
@@ -644,7 +684,6 @@
       <div id="productsGrid" class="products-grid"></div>
     </div>
 
-    <!-- ABA 2: COMPRADOR / COFRE -->
     <div id="tab-comprador" class="grid hidden">
       <form id="orderForm" class="card" onsubmit="createOrder(event)">
         <span class="section-tag">Fechamento do Pedido</span>
@@ -653,9 +692,10 @@
         <div class="field">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <label>Loja no Paraguai</label>
-            <a id="storeSiteQuickLink" class="btn-mini" href="https://atacadoconnect.com/" target="_blank" rel="noopener noreferrer">Abrir site da loja ↗</a>
+            <a id="storeSiteQuickLink" class="btn-mini" href="https://www.comprasparaguai.com.br/" target="_blank" rel="noopener noreferrer">Abrir site da loja ↗</a>
           </div>
           <select id="store" onchange="onStoreChange()">
+            <option>Compras Paraguai</option>
             <option>Atacado Connect</option>
             <option>Mega Eletrônicos</option>
             <option>Cellshop</option>
@@ -757,7 +797,6 @@
       </div>
     </div>
 
-    <!-- ABA 3: COMPARADOR DE PREÇOS -->
     <div id="tab-comparador" class="card hidden">
       <span class="section-tag">Pesquisa entre Lojas do Paraguai</span>
       <h2 style="margin:0 0 8px; font-size:20px;">Comparador de Preços (US$ + 25% → R$)</h2>
@@ -769,6 +808,7 @@
         <div class="field" style="margin:0;">
           <label>Loja *</label>
           <select id="cmpStore">
+            <option>Compras Paraguai</option>
             <option>Atacado Connect</option>
             <option>Mega Eletrônicos</option>
             <option>Cellshop</option>
@@ -809,7 +849,6 @@
       </div>
     </div>
 
-    <!-- ABA 4: RASTREIO WHATSAPP POR MARCOS -->
     <div id="tab-rastreio" class="card hidden" style="max-width:720px;">
       <span class="section-tag">Acompanhamento por Etapas</span>
       <h2 style="margin:0 0 8px; font-size:20px;">Rastreio do Pedido via WhatsApp</h2>
@@ -846,23 +885,70 @@
       </div>
     </div>
 
-    <!-- ABA 5: FRETEIRO -->
-    <div id="tab-freteiro" class="card hidden" style="max-width:640px;">
-      <span class="section-tag">Parceiros de Rota</span>
-      <h2 style="margin:0 0 8px; font-size:20px;">Credenciamento de Freteiro — Beta Grátis (R$ 0,00/mês)</h2>
-      <p style="margin:0 0 16px; font-size:14px; color:var(--muted);">
-        Mensalidade gratuita na fase inicial (futuramente R$ 200,00/mês). Na entrega, o comprador passa o código de 4 dígitos e você recebe <strong>99%</strong> do valor travado no Cofre Tio Patinhas (<strong>1%</strong> fica para a plataforma).
-      </p>
-      <form onsubmit="registerFreteiro(event)">
-        <div class="field"><label>Nome completo *</label><input type="text" id="fName" required /></div>
-        <div class="field"><label>WhatsApp *</label><input type="text" id="fWpp" required placeholder="+55..." /></div>
-        <div class="field"><label>Cidades da rota</label><input type="text" id="fRoutes" placeholder="Ex.: Foz do Iguaçu, Cascavel..." /></div>
-        <button type="submit" class="btn-primary">Solicitar Credenciamento Gratuito</button>
-      </form>
-      <div id="freteiroMsg" class="msg ok hidden">Cadastro enviado! Use a aba <strong>6. Confirmar Entrega</strong> ao concluir uma entrega.</div>
+    <!-- ABA 5: FRETEIRO (CADASTRO E LOGIN COM SENHA) -->
+    <div id="tab-freteiro" class="grid hidden">
+      <div class="card">
+        <span class="section-tag">Portal do Freteiro — Beta Grátis (R$ 0,00/mês)</span>
+        <h2 style="margin:0 0 8px; font-size:20px;">Acesso ou Cadastro do Freteiro</h2>
+        <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">
+          Crie seu cadastro com <strong>login e senha</strong> ou entre na sua conta para acompanhar suas rotas e dar baixa nas entregas (<strong>99%</strong> do valor no Cofre Tio Patinhas).
+        </p>
+
+        <div class="mode-switch">
+          <button type="button" id="modeRegisterBtn" class="mode-btn active" onclick="switchFreteiroMode('register')">Criar Cadastro</button>
+          <button type="button" id="modeLoginBtn" class="mode-btn" onclick="switchFreteiroMode('login')">Já Tenho Conta (Entrar)</button>
+        </div>
+
+        <form id="freteiroRegisterForm" onsubmit="registerFreteiro(event)">
+          <div class="field">
+            <label>Nome completo *</label>
+            <input type="text" id="fName" required placeholder="Ex.: João da Rota" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>WhatsApp *</label>
+              <input type="text" id="fWpp" required placeholder="Ex.: 45999999999" />
+            </div>
+            <div class="field">
+              <label>Cidades da rota</label>
+              <input type="text" id="fRoutes" placeholder="Ex.: Foz do Iguaçu, Cascavel..." />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Login (usuário ou e-mail) *</label>
+              <input type="text" id="fLogin" required placeholder="Ex.: joaorota" />
+            </div>
+            <div class="field">
+              <label>Senha *</label>
+              <input type="password" id="fPassword" required minlength="4" placeholder="Crie uma senha" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Criar Cadastro e Entrar</button>
+        </form>
+
+        <form id="freteiroLoginForm" class="hidden" onsubmit="loginFreteiro(event)">
+          <div class="field">
+            <label>Login (usuário ou e-mail) *</label>
+            <input type="text" id="loginUser" required placeholder="Digite seu login" />
+          </div>
+          <div class="field">
+            <label>Senha *</label>
+            <input type="password" id="loginPass" required placeholder="Digite sua senha" />
+          </div>
+          <button type="submit" class="btn-green">Entrar na Conta do Freteiro</button>
+        </form>
+
+        <div id="freteiroMsg" class="msg hidden"></div>
+      </div>
+
+      <div class="card summary">
+        <span class="section-tag">Sessão do Parceiro</span>
+        <h2 style="margin:0 0 10px; font-size:19px;">Status da Conta de Freteiro</h2>
+        <div id="freteiroSessionBox" class="small-note">Nenhum freteiro conectado no momento. Cadastre-se ou faça login ao lado.</div>
+      </div>
     </div>
 
-    <!-- ABA 6: CONFIRMAR ENTREGA -->
     <div id="tab-baixa" class="card hidden" style="max-width:540px;">
       <span class="section-tag">Liberação Segura</span>
       <h2 style="margin:0 0 8px; font-size:20px;">Baixa de Entrega — Cofre Tio Patinhas</h2>
@@ -877,7 +963,6 @@
       <div id="baixaMsg" class="msg hidden"></div>
     </div>
 
-    <!-- ABA 7: PÓS-VENDA E AVALIAÇÃO -->
     <div id="tab-posvenda" class="grid hidden">
       <form class="card" onsubmit="saveReview(event)">
         <span class="section-tag">Pós-Venda</span>
@@ -962,34 +1047,10 @@
     const CATALOG = [
       { sku: "71208", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 1TB", priceUsd: 2049.99 },
       { sku: "71155", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 512GB", priceUsd: 1585.00 },
-      { sku: "1464603", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9 pol - Glacial", priceUsd: 1630.00 },
-      { sku: "1464627", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9 pol - Prata", priceUsd: 1620.00 },
-      { sku: "1464498", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 512GB 12GB RAM 6.9 pol - Preto", priceUsd: 1620.00 },
       { sku: "1430868", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro Max 256GB", priceUsd: 1375.00 },
-      { sku: "IP18P256", category: "Smartphones", imgUrl: "", store: "Compras Paraguai", name: "Apple iPhone 18 Pro 256GB", priceUsd: 1280.00 },
-      { sku: "1430844", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone 18 Pro Max 256GB 12GB RAM 6.9 pol - Bordô", priceUsd: 1450.00 },
-      { sku: "1463248", category: "Smartphones", imgUrl: "", store: "Atacado Connect", name: "Apple iPhone Duo 256GB 12GB RAM Tela 7.6 pol - Céu Noturno", priceUsd: 2300.00 },
-
       { sku: "56615", category: "Games & VR", imgUrl: "", store: "Compras Paraguai", name: "Óculos Realidade Virtual Meta Quest 3S 128GB", priceUsd: 345.00 },
-      { sku: "1451788", category: "Games & VR", imgUrl: "", store: "Compras Paraguai", name: "Óculos Realidade Virtual Meta Quest 3S 256GB", priceUsd: 466.99 },
-      { sku: "1301458", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 4K Edição Digital 825GB", priceUsd: 920.00 },
-      { sku: "1299328", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Slim 1TB + Bundle Fortnite", priceUsd: 935.00 },
-      { sku: "1404241", category: "Games & VR", imgUrl: "", store: "Atacado Connect", name: "Console Sony PlayStation 5 Pro 4K Edição Digital 2TB", priceUsd: 1210.00 },
-
       { sku: "1350562", category: "Informática & Energia", imgUrl: "", store: "Compras Paraguai", name: "Estação de Energia Portátil Oukitel P5000 Pro 3600W/5120Wh", priceUsd: 2344.00 },
-      { sku: "IMAC-M4-256", category: "Informática & Energia", imgUrl: "", store: "Compras Paraguai", name: "Apple iMac M4 16GB 256GB SSD Tela 24 pol", priceUsd: 1529.99 },
-      { sku: "1359114", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Apple iMac M4 16GB 512GB SSD Tela 24 pol 4.5K - Verde", priceUsd: 1835.00 },
-      { sku: "1393941", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Notebook Gamer Asus TUF A16 Ryzen 9 RTX 5070 16GB/512GB", priceUsd: 2510.00 },
-      { sku: "1246100", category: "Informática & Energia", imgUrl: "", store: "Atacado Connect", name: "Apple Pencil Pro para iPad - Branco", priceUsd: 104.00 },
-
-      { sku: "LAT-KHAMRAH", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Khamrah EDP Unissex 100ml", priceUsd: 20.00 },
-      { sku: "LAT-YARA", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Yara EDP Feminino 100ml", priceUsd: 19.50 },
-      { sku: "LAT-ASAD", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Asad EDP Masculino 100ml", priceUsd: 18.89 },
-      { sku: "LAT-AFEEF", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Afeef EDP Unissex 100ml", priceUsd: 45.25 },
-      { sku: "LAT-ATHEERI", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Atheeri EDP Feminino 100ml", priceUsd: 38.00 },
-      { sku: "HAM-ADDICTED", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Hamidi Addicted Intense Parfum 120ml", priceUsd: 23.00 },
-      { sku: "HAM-SHIRIN", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Hamidi Shirin EDP Unissex 100ml", priceUsd: 14.00 },
-      { sku: "HAM-ALYSSA", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Hamidi Alyssa EDP Feminino 100ml", priceUsd: 15.00 }
+      { sku: "LAT-KHAMRAH", category: "Perfumes", imgUrl: "", store: "Compras Paraguai", name: "Perfume Lattafa Khamrah EDP Unissex 100ml", priceUsd: 20.00 }
     ];
 
     const categories = ["Todos", ...Array.from(new Set(CATALOG.map(p => p.category)))];
@@ -999,6 +1060,146 @@
     const offers = [];
     const reviews = [];
     let lastCepConsulted = "";
+
+    const FRETEIROS_KEY = "bbpy_freteiros_v1";
+    const FRETEIRO_SESSION_KEY = "bbpy_freteiro_sessao_v1";
+
+    function loadFreteiros() {
+      try {
+        const raw = localStorage.getItem(FRETEIROS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveFreteiros(list) {
+      try {
+        localStorage.setItem(FRETEIROS_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    function getLoggedFreteiro() {
+      try {
+        const raw = localStorage.getItem(FRETEIRO_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function setLoggedFreteiro(userObj) {
+      try {
+        if (userObj) {
+          localStorage.setItem(FRETEIRO_SESSION_KEY, JSON.stringify(userObj));
+        } else {
+          localStorage.removeItem(FRETEIRO_SESSION_KEY);
+        }
+      } catch {}
+      renderFreteiroSession();
+    }
+
+    function switchFreteiroMode(mode) {
+      const isReg = mode === "register";
+      document.getElementById("freteiroRegisterForm").classList.toggle("hidden", !isReg);
+      document.getElementById("freteiroLoginForm").classList.toggle("hidden", isReg);
+      document.getElementById("modeRegisterBtn").classList.toggle("active", isReg);
+      document.getElementById("modeLoginBtn").classList.toggle("active", !isReg);
+      document.getElementById("freteiroMsg").classList.add("hidden");
+    }
+
+    function registerFreteiro(e) {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim();
+      const wpp = document.getElementById("fWpp").value.trim();
+      const routes = document.getElementById("fRoutes").value.trim();
+      const login = document.getElementById("fLogin").value.trim().toLowerCase();
+      const password = document.getElementById("fPassword").value;
+
+      const msg = document.getElementById("freteiroMsg");
+      msg.className = "msg";
+
+      if (!name || !wpp || !login || !password) {
+        msg.classList.add("err");
+        msg.textContent = "Preencha nome, WhatsApp, login e senha.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
+      const list = loadFreteiros();
+      if (list.some(f => f.login === login)) {
+        msg.classList.add("err");
+        msg.textContent = "Esse login já está em uso. Escolha outro login ou clique em 'Já Tenho Conta (Entrar)'.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
+      const novo = { name, wpp, routes, login, password };
+      list.push(novo);
+      saveFreteiros(list);
+      setLoggedFreteiro({ name, wpp, routes, login });
+
+      msg.classList.add("ok");
+      msg.textContent = `Cadastro criado com sucesso para ${name} (login:${login}). Você já está conectado!`;
+      msg.classList.remove("hidden");
+      document.getElementById("freteiroRegisterForm").reset();
+    }
+
+    function loginFreteiro(e) {
+      e.preventDefault();
+      const login = document.getElementById("loginUser").value.trim().toLowerCase();
+      const password = document.getElementById("loginPass").value;
+      const msg = document.getElementById("freteiroMsg");
+      msg.className = "msg";
+
+      const list = loadFreteiros();
+      const found = list.find(f => f.login === login && f.password === password);
+      if (!found) {
+        msg.classList.add("err");
+        msg.textContent = "Login ou senha inválidos. Verifique os dados ou crie seu cadastro.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
+      setLoggedFreteiro({ name: found.name, wpp: found.wpp, routes: found.routes, login: found.login });
+      msg.classList.add("ok");
+      msg.textContent = `Bem-vindo de volta, ${found.name}!`;
+      msg.classList.remove("hidden");
+      document.getElementById("freteiroLoginForm").reset();
+    }
+
+    function logoutFreteiro() {
+      setLoggedFreteiro(null);
+      const msg = document.getElementById("freteiroMsg");
+      msg.className = "msg info";
+      msg.textContent = "Você saiu da conta do freteiro.";
+      msg.classList.remove("hidden");
+    }
+
+    function renderFreteiroSession() {
+      const box = document.getElementById("freteiroSessionBox");
+      const sess = getLoggedFreteiro();
+      if (!sess) {
+        box.innerHTML = `<p class="small-note" style="margin:0;">Nenhum freteiro conectado no momento. Crie seu cadastro ou faça login ao lado.</p>`;
+        return;
+      }
+
+      const baixaBtn = Array.from(document.querySelectorAll(".tab-btn")).find(b => b.textContent.includes("Confirmar Entrega"));
+      box.innerHTML = `
+        <div class="logged-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>${escapeAttr(sess.name)}</strong>
+            <span class="badge-best">Conectado</span>
+          </div>
+          <p style="margin:6px 0 2px; font-size:13px;"><strong>Login:</strong> ${escapeAttr(sess.login)}</p>
+          <p style="margin:2px 0; font-size:13px;"><strong>WhatsApp:</strong> ${escapeAttr(sess.wpp)}</p>
+          <p style="margin:2px 0 10px; font-size:13px;"><strong>Rotas:</strong> ${escapeAttr(sess.routes || "Não informadas")}</p>
+          <button type="button" class="btn-mini" onclick="openTab('baixa', document.querySelectorAll('.tab-btn')[5])">Ir para Confirmar Entrega (99%)</button>
+          <button type="button" class="btn-secondary" style="margin-left:6px;" onclick="logoutFreteiro()">Sair</button>
+        </div>
+      `;
+    }
 
     function fmtUsd(v) { return "US$ " + Number(v || 0).toFixed(2); }
     function fmtBrl(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
@@ -1014,12 +1215,30 @@
 
     function openTab(tab, btn) {
       ["vitrine", "comprador", "comparador", "rastreio", "freteiro", "baixa", "posvenda"].forEach(t => {
-        document.getElementById("tab-" + t).classList.add("hidden");
+        const el = document.getElementById("tab-" + t);
+        if (el) el.classList.add("hidden");
       });
-      document.getElementById("tab-" + tab).classList.remove("hidden");
+      const target = document.getElementById("tab-" + tab);
+      if (target) target.classList.remove("hidden");
+
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      if (btn) {
+        btn.classList.add("active");
+      } else {
+        const matched = Array.from(document.querySelectorAll(".tab-btn")).find(b =>
+          (tab === "vitrine" && b.textContent.includes("Vitrine")) ||
+          (tab === "comprador" && b.textContent.includes("Fazer Pedido")) ||
+          (tab === "comparador" && b.textContent.includes("Comparador")) ||
+          (tab === "rastreio" && b.textContent.includes("Rastreio")) ||
+          (tab === "freteiro" && b.textContent.includes("Freteiro")) ||
+          (tab === "baixa" && b.textContent.includes("Confirmar Entrega")) ||
+          (tab === "posvenda" && b.textContent.includes("Pós-Venda"))
+        );
+        if (matched) matched.classList.add("active");
+      }
+
       if (tab === "rastreio") buildTrackingLinks();
+      if (tab === "freteiro") renderFreteiroSession();
       if (tab === "posvenda") {
         updateReviewInviteLink();
         renderReviews();
@@ -1076,8 +1295,7 @@
           <div class="prod-card">
             <div>
               <div class="prod-photo">
-                ${imgHtml}
-                ${item.sku ? `<span class="prod-sku">Cód. ${safeSku}</span>` : ""}
+                ${imgHtml}${item.sku ? `<span class="prod-sku">Cód. ${safeSku}</span>` : ""}
               </div>
               <div class="prod-top">
                 <span>${safeCat}</span>
@@ -1176,8 +1394,8 @@
       document.getElementById("simProduct").textContent = `Produto: ${fmtUsd(t.baseUsd)} (${fmtBrl(t.baseUsd * rate)})`;
       document.getElementById("simFee").textContent = `Taxa de serviço (+25%): ${fmtUsd(t.serviceUsd)} (${fmtBrl(t.serviceUsd * rate)})`;
       document.getElementById("simCardFee").textContent = `Taxa cartão parcelado (+5%): ${fmtBrl(t.cardFeeBrl)}`;
-      document.getElementById("simTotal").textContent = `Total no Cofre: ${fmtUsd(t.subtotalUsd)} → ${fmtBrl(t.totalBrl)}`;
-      document.getElementById("simSplit").textContent = `Repasse freteiro (99%): ${fmtBrl(t.netFreteiroBrl)} | Plataforma (1%): ${fmtBrl(t.platformFeeBrl)}`;
+      document.getElementById("simTotal").textContent = `Total no Cofre: ${fmtUsd(t.subtotalUsd)} →${fmtBrl(t.totalBrl)}`;
+      document.getElementById("simSplit").textContent = `Repasse freteiro (99%): ${fmtBrl(t.netFreteiroBrl)} \vert{} Plataforma (1\%):${fmtBrl(t.platformFeeBrl)}`;
     }
 
     function normalizeBrPhone(raw) {
@@ -1193,8 +1411,8 @@
       const forecast = (document.getElementById("trkForecast").value || "em breve").trim();
       const courier = (document.getElementById("trkCourier").value || "Nosso freteiro").trim();
 
-      const msgOnWay = `Busca Busca PY — Pedido ${orderId}: ${courier} retirou o seu pedido e já está a caminho. Previsão de entrega: ${forecast}. (Cofre Tio Patinhas)`;
-      const msgArrived = `Busca Busca PY — Pedido ${orderId}: Seu pedido chegou! ${courier} está pronto para realizar a entrega. Tenha em mãos o seu código autenticador de 4 dígitos para liberar no Cofre Tio Patinhas.`;
+      const msgOnWay = `Busca Busca PY — Pedido ${orderId}:${courier} retirou o seu pedido e já está a caminho. Previsão de entrega: ${forecast}. (Cofre Tio Patinhas)`;
+      const msgArrived = `Busca Busca PY — Pedido ${orderId}: Seu pedido chegou!${courier} está pronto para realizar a entrega. Tenha em mãos o seu código autenticador de 4 dígitos para liberar no Cofre Tio Patinhas.`;
 
       document.getElementById("trackPreview").innerHTML =
         `<strong>1) A caminho:</strong> "${escapeAttr(msgOnWay)}"<br><br><strong>2) Chegou:</strong> "${escapeAttr(msgArrived)}"`;
@@ -1255,7 +1473,7 @@
 
       listEl.innerHTML = `
         <p style="margin:6px 0 12px; font-size:13px; color:var(--muted);">
-          <strong>Produto:</strong> ${avgProd} ★ | <strong>Prazo:</strong> ${avgDead} ★ | <strong>Freteiro:</strong> ${avgCour} ★
+          <strong>Produto:</strong> ${avgProd} ★ | <strong>Prazo:</strong> ${avgDead} ★ \vert{} <strong>Freteiro:</strong>${avgCour} ★
         </p>
       ` + reviews.map(r => `
         <div class="review-item">
@@ -1263,8 +1481,7 @@
             <strong>Pedido ${escapeAttr(r.orderId)}</strong>
             <span class="badge-best">Média ${r.avg} ★</span>
           </div>
-          <p style="margin:6px 0 2px;">Produto: <strong>${r.productScore}★</strong> • Prazo: <strong>${r.deadlineScore}★</strong> • Freteiro: <strong>${r.courierScore}★</strong></p>
-          ${r.comment ? `<p style="margin:4px 0 0; color:var(--muted);">"${escapeAttr(r.comment)}"</p>` : ""}
+          <p style="margin:6px 0 2px;">Produto: <strong>${r.productScore}★</strong> • Prazo: <strong>${r.deadlineScore}★</strong> • Freteiro: <strong>${r.courierScore}★</strong></p>${r.comment ? `<p style="margin:4px 0 0; color:var(--muted);">"${escapeAttr(r.comment)}"</p>` : ""}
         </div>
       `).join("");
     }
@@ -1310,7 +1527,7 @@
         const isBest = o.priceUsd === cheapestUsd;
         return `
           <tr class="${isBest ? "best-row" : ""}">
-            <td><strong>${escapeAttr(o.store)}</strong> ${isBest ? '<span class="badge-best">Menor preço</span>' : ""}</td>
+            <td><strong>${escapeAttr(o.store)}</strong>${isBest ? '<span class="badge-best">Menor preço</span>' : ""}</td>
             <td>${escapeAttr(o.product)}</td>
             <td>${fmtUsd(o.priceUsd)}</td>
             <td>${fmtUsd(totalUsd)}</td>
@@ -1385,7 +1602,7 @@
       return [
         `Olá, ${order.recipientName || "cliente"}!`,
         ``,
-        `O financeiro confirmou o pagamento do seu pedido ${order.id} no Cofre Tio Patinhas (${fmtBrl(order.lockedBrl)} — ${order.product}).`,
+        `O financeiro confirmou o pagamento do seu pedido ${order.id} no Cofre Tio Patinhas (${fmtBrl(order.lockedBrl)} —${order.product}).`,
         ``,
         `SEU CÓDIGO AUTENTICADOR DE 4 DÍGITOS: ${order.code}`,
         ``,
@@ -1431,8 +1648,7 @@
       const pixCode = buildPixPayload(pixKey, "COFRE TIO PATINHAS", "FOZ DO IGUACU", t.totalBrl, orderId);
 
       const cardUrl = cardBaseUrl
-        ? `${cardBaseUrl}${cardBaseUrl.includes("?") ? "&" : "?"}pedido=${encodeURIComponent(orderId)}&valor=${t.totalBrl.toFixed(2)}&modalidade=${method}`
-        : `https://wa.me/5545991573102?text=${encodeURIComponent(`Olá! Quero link de pagamento no cartão (${methodLabel}) para o pedido ${orderId} no valor congelado de ${fmtBrl(t.totalBrl)}.`)}`;
+        ? `${cardBaseUrl}${cardBaseUrl.includes("?") ? "&" : "?"}pedido=${encodeURIComponent(orderId)}&valor=${t.totalBrl.toFixed(2)}&modalidade=${method}` : `https://wa.me/5545991573102?text=${encodeURIComponent(`Olá! Quero link de pagamento no cartão (${methodLabel}) para o pedido ${orderId} no valor congelado de ${fmtBrl(t.totalBrl)}.`)}`;
 
       const order = {
         id: orderId,
@@ -1477,7 +1693,7 @@
         ? `
           <div class="pay-box">
             <div style="font-size:12px; font-weight:800; color:#1e3a8a;">PAGAMENTO VIA PIX — COFRE TIO PATINHAS</div>
-            <p style="margin:5px 0; font-size:13px;">Chave Pix: <strong>${escapeAttr(order.pixKey)}</strong> | Valor congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
+            <p style="margin:5px 0; font-size:13px;">Chave Pix: <strong>${escapeAttr(order.pixKey)}</strong> \vert{} Valor congelado: <strong>${fmtBrl(order.lockedBrl)}</strong></p>
             <textarea readonly rows="3" style="width:100%; font-size:12px;">${escapeAttr(order.pixCode)}</textarea>
             <button type="button" class="btn-copy" data-copy="${escapeAttr(order.pixCode)}" onclick="copyText(this.dataset.copy, 'Código Pix copiado!')">Copiar Código Pix (Copia e Cola)</button>
           </div>
@@ -1491,9 +1707,7 @@
         `;
 
       const isPaidConfirmed = order.status === "PAGO_CODIGO_LIBERADO" || order.status === "ENTREGUE_LIBERADO";
-      const emailSubject = `Pagamento Confirmado + Código Autenticador — Pedido ${order.id} (Busca Busca PY)`;
-      const emailBody = buildBuyerEmailBody(order);
-      const mailtoHref = `mailto:${encodeURIComponent(order.buyerEmail || "")}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      const emailSubject = `Pagamento Confirmado + Código Autenticador — Pedido ${order.id} (Busca Busca PY)`; const emailBody = buildBuyerEmailBody(order); const mailtoHref = `mailto:${encodeURIComponent(order.buyerEmail || "")}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
       const wppCodeHref = `https://wa.me/${normalizeBrPhone(order.buyerPhone)}?text=${encodeURIComponent(emailBody)}`;
 
       const authSectionHtml = !isPaidConfirmed
@@ -1521,87 +1735,4 @@
             <textarea readonly rows="7" style="width:100%; font-size:12px; margin-top:6px;">${escapeAttr(emailBody)}</textarea>
             <div style="margin-top:8px; flex-wrap:wrap;">
               <a class="btn-link-pay" href="${escapeAttr(mailtoHref)}">Enviar E-mail Agora</a>
-              <button type="button" class="btn-copy" data-copy="${escapeAttr(emailBody)}" onclick="copyText(this.dataset.copy, 'Texto do e-mail com o código copiado!')">Copiar Texto do E-mail</button>
-              <a class="btn-wpp-step" href="${escapeAttr(wppCodeHref)}" target="_blank" rel="noopener noreferrer">Enviar também no WhatsApp</a>
-            </div>
-          </div>
-        `;
-
-      const badgeClass = isPaidConfirmed ? "badge-best" : "badge-warn";
-      const box = document.getElementById("orderReceipt");
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong style="font-size:16px;">Pedido ${escapeAttr(order.id)}</strong>
-          <span class="${badgeClass}">${escapeAttr(order.status)}</span>
-        </div>
-        <p style="margin:8px 0 4px; font-size:14px;"><strong>Valor Congelado em R$:</strong> ${fmtBrl(order.lockedBrl)} (${escapeAttr(order.methodLabel)} | câmbio travado: ${fmtBrl(order.lockedRate)}/US$)</p>
-        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Comprador: ${escapeAttr(order.recipientName)} — ${escapeAttr(order.buyerEmail || "—")}</p>
-        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Loja: ${escapeAttr(order.store)} — ${escapeAttr(order.product)}</p>
-        <p style="margin:4px 0; font-size:13px; color:var(--muted);">Destino: ${escapeAttr(order.street)}, ${escapeAttr(order.number)} — ${escapeAttr(order.city)}/${escapeAttr(order.uf)}</p>
-        ${paymentBlockHtml}
-        ${authSectionHtml}
-      `;
-    }
-
-    function registerFreteiro(e) {
-      e.preventDefault();
-      document.getElementById("freteiroMsg").classList.remove("hidden");
-    }
-
-    function confirmDelivery(e) {
-      e.preventDefault();
-      const id = document.getElementById("lookupId").value.trim().toUpperCase();
-      const code = document.getElementById("lookupCode").value.trim();
-      const msg = document.getElementById("baixaMsg");
-      msg.className = "msg";
-
-      const target = orders.find(o => o.id === id);
-      if (!target) {
-        msg.classList.add("err");
-        msg.textContent = "Pedido não encontrado. Verifique o número (ex.: BBPY-123456).";
-        return;
-      }
-      if (target.status === "AGUARDANDO_CONFIRMACAO_FINANCEIRO") {
-        msg.classList.add("err");
-        msg.textContent = "O financeiro ainda não confirmou o pagamento deste pedido. Confirme o pagamento na aba 2 antes de liberar.";
-        return;
-      }
-      if (target.status === "ENTREGUE_LIBERADO") {
-        msg.classList.add("info");
-        msg.textContent = `Operação já encerrada e paga (${fmtBrl(target.lockedNetBrl)}).`;
-        return;
-      }
-      if (target.status === "BLOQUEADO") {
-        msg.classList.add("err");
-        msg.textContent = "Pedido bloqueado por excesso de tentativas incorretas.";
-        return;
-      }
-      if (target.code !== code) {
-        target.attempts += 1;
-        if (target.attempts >= 5) target.status = "BLOQUEADO";
-        msg.classList.add("err");
-        msg.textContent = target.status === "BLOQUEADO"
-          ? "Código incorreto. Limite de 5 tentativas atingido — pedido bloqueado."
-          : `Código incorreto (${target.attempts}/5 tentativas).`;
-        return;
-      }
-
-      target.status = "ENTREGUE_LIBERADO";
-      renderOrderReceipt(target);
-      document.getElementById("revOrderId").value = target.id;
-      if (target.buyerPhone) document.getElementById("revBuyerPhone").value = target.buyerPhone;
-      updateReviewInviteLink();
-      msg.classList.add("ok");
-      msg.textContent = `Operação encerrada! Código validado após conferência do cliente — Cofre Tio Patinhas liberou ${fmtBrl(target.lockedNetBrl)} ao freteiro (1% da plataforma: ${fmtBrl(target.lockedPlatBrl)}). Vá na aba 7. Pós-Venda e Avaliação para pedir o feedback.`;
-      document.getElementById("lookupCode").value = "";
-    }
-
-    renderCategoryPills();
-    refreshAll();
-    buildTrackingLinks();
-    updateReviewInviteLink();
-    renderReviews();
-  </script>
-</body>
-</html>
+              <button type="button" class="btn-copy" data-copy="${escapeAttr(emailBody)}" onclick="copyText(this.
